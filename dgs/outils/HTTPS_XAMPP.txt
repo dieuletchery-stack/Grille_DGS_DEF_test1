@@ -1,0 +1,44 @@
+ACTIVER HTTPS SUR XAMPP (Windows) — plateforme DGS / DEF
+=========================================================
+
+Pourquoi : sans HTTPS, le mot de passe tapé à la connexion circule en clair
+sur le réseau (Wi-Fi du bureau, routeur). Avec HTTPS, tout est chiffré.
+
+A. XAMPP contient déjà un certificat de test (localhost)
+-------------------------------------------------------
+1. Ouvrez le panneau XAMPP, cliquez « Config » à côté d'Apache, puis
+   « Apache (httpd-ssl.conf) ». Vérifiez que les lignes suivantes existent :
+       Listen 443
+       SSLCertificateFile "conf/ssl.crt/server.crt"
+       SSLCertificateKeyFile "conf/ssl.key/server.key"
+2. Dans « Apache (httpd.conf) », vérifiez que ces lignes NE commencent PAS par # :
+       LoadModule ssl_module modules/mod_ssl.so
+       Include conf/extra/httpd-ssl.conf
+3. Redémarrez Apache (Stop puis Start).
+4. Ouvrez https://localhost/dgs/ . Le navigateur affiche un avertissement
+   (certificat non reconnu) : c'est normal avec le certificat de test.
+
+B. Certificat pour l'adresse du serveur sur le réseau (recommandé)
+-----------------------------------------------------------------
+Si les agents se connectent avec l'adresse IP du serveur (ex. 192.168.1.10) :
+1. Ouvrez une invite de commandes dans C:\xampp\apache et tapez :
+       makecert.bat
+   Répondez aux questions ; à « Common Name », tapez l'adresse IP ou le nom
+   du serveur (ex. 192.168.1.10). Le script remplace server.crt et server.key.
+2. Redémarrez Apache.
+3. Sur chaque ordinateur des agents, installez le fichier
+   C:\xampp\apache\conf\ssl.crt\server.crt (double-clic > Installer le
+   certificat > Ordinateur local > « Autorités de certification racines de
+   confiance »). L'avertissement disparaît.
+   Si le serveur est accessible par Internet avec un nom de domaine, utilisez
+   plutôt un certificat gratuit Let's Encrypt (outil win-acme).
+
+C. Obliger HTTPS (à faire seulement quand A ou B fonctionne)
+-----------------------------------------------------------
+Dans C:\xampp\htdocs\dgs\.htaccess, enlevez le # devant les 2 lignes
+« RewriteCond %{HTTPS} off » et « RewriteRule ... https:// ... ».
+Toutes les adresses http:// seront alors redirigées vers https://.
+
+Remarque : la position GPS demandée à la connexion fonctionne seulement sur
+https:// ou sur http://localhost. Sur une adresse IP en http://, le
+navigateur refuse la position : HTTPS est donc nécessaire en réseau.

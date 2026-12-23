@@ -1,0 +1,47 @@
+# =====================================================================
+#  Render Blueprint - Plateforme DGS / DEF (MENFP) avec la base sur SUPABASE (PostgreSQL)
+#  Render > New > Blueprint > choisir ce dépôt GitHub.
+#  Render demande alors DB_HOST, DB_USER et DB_PASSWORD (valeurs « sync: false ») :
+#  copiez-les depuis Supabase > Connect > « Session pooler » (voir HEBERGEMENT_RENDER.md).
+#  Aucun mot de passe n'est écrit dans ce fichier.
+#  (Version avec une base MariaDB sur Render : render/render_mariadb.yaml.exemple)
+# =====================================================================
+services:
+  - type: web
+    name: dgs-def
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: virginia
+    healthCheckPath: /dgs/
+    envVars:
+      - key: DB_TYPE
+        value: pgsql
+      - key: DB_HOST            # ex. aws-0-us-east-1.pooler.supabase.com
+        sync: false
+      - key: DB_PORT
+        value: "5432"           # Session pooler (pas 6543)
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER            # ex. postgres.abcdefghijklmnop
+        sync: false
+      - key: DB_PASSWORD        # mot de passe de la base Supabase
+        sync: false
+      - key: DB_SSL
+        value: require
+      - key: DB_SCHEMA
+        value: dgs
+      - key: DGS_DEMO
+        value: "0"              # "1" = ajouter les 12 écoles de démonstration au démarrage (une seule fois)
+      - key: POSITION_OBLIGATOIRE
+        value: "1"
+      - key: EMAIL_MODE         # brevo = codes d'activation par e-mail (le SMTP est bloqué sur Render gratuit)
+        value: brevo
+      - key: BREVO_CLE          # clé API Brevo (xkeysib-...) : Brevo > SMTP & API > API Keys
+        sync: false
+      - key: SMTP_EXPEDITEUR    # adresse d'envoi validée dans Brevo (Senders)
+        sync: false
+      - key: SMTP_NOM_EXPEDITEUR
+        value: Plateforme DGS / DEF - MENFP
+      - key: SMS_FOURNISSEUR
+        value: ""

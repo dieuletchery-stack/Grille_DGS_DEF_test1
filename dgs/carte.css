@@ -1,0 +1,143 @@
+/* Carte des comptes connectés (administrateur) */
+body.ctOuvert{overflow:hidden}
+.ctOv{position:fixed;inset:0;z-index:900;background:rgba(11,42,91,.45);display:flex;align-items:stretch;justify-content:center;padding:18px}
+.ctOv[hidden]{display:none}
+.ctB{background:#F4F2EC;border-radius:16px;width:min(1500px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.ctH{display:flex;align-items:center;gap:14px;padding:16px 22px;background:#0B2A5B;color:#FFFFFF;border-bottom:5px solid #C8102E}
+.ctH h2{margin:0;font-size:21px}.ctH p{margin:3px 0 0;font-size:13.5px;opacity:.85}
+.ctH .ctX{margin-left:auto;background:transparent;color:#FFFFFF;border-color:rgba(255,255,255,.45)}
+.ctC{padding:16px 22px 18px;overflow:auto;flex:1}
+.ctOng{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ctOng button{font:inherit;font-weight:600;font-size:14px;padding:9px 15px;border-radius:9px;border:1px solid #C9D1DE;background:#FFFFFF;color:#0B2A5B;cursor:pointer}
+.ctOng button[aria-selected="true"]{background:#0B2A5B;color:#FFFFFF;border-color:#0B2A5B}
+.ctOng small{margin-left:auto;color:#5A6478;font-size:12.5px}
+.ctK{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.ctK div{background:#FFFFFF;border-left:5px solid #0B2A5B;border-radius:11px;padding:12px 16px}.ctK div.r{border-left-color:#C8102E}
+.ctK b{display:block;font-size:26px;line-height:1.1}.ctK span{font-size:13px;color:#5A6478}
+.ctG{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px}
+.ctCarte,.ctListe{background:#FFFFFF;border:1px solid #E3E7EE;border-radius:14px;padding:14px 14px 10px;position:relative;min-width:0}
+.ctCarte h3,.ctListe h3{margin:0 0 3px;font-size:16px}.ctS{margin:0 0 8px;font-size:12.5px;color:#5A6478}
+#ctMap{display:block;width:100%;height:auto}
+.ctDp{stroke:#FFFFFF;stroke-width:1.6;cursor:pointer;transition:fill .25s,opacity .2s}.ctDp:hover{opacity:.85}.ctDp.sel{stroke:#C8102E;stroke-width:3}
+.ctDp.n0,.ctLeg i.n0{fill:#E6EAF1;background:#E6EAF1}.ctDp.n1,.ctLeg i.n1{fill:#BCC9DF;background:#BCC9DF}.ctDp.n2,.ctLeg i.n2{fill:#8199C2;background:#8199C2}.ctDp.n3,.ctLeg i.n3{fill:#3D5D93;background:#3D5D93}
+.ctLbl{font-size:15px;font-weight:700;fill:#0B2A5B;pointer-events:none;paint-order:stroke;stroke:#FFFFFF;stroke-width:4px;stroke-linejoin:round}
+.ctLbl.cl{fill:#FFFFFF;stroke:#0B2A5B}
+.ctPt{cursor:pointer}.ctPt circle.c{fill:#F08A9A;stroke:#FFFFFF;stroke-width:2.5}
+.ctPt.gps circle.c{fill:#C8102E}.ctPt.ecole circle.c{fill:#FFFFFF;stroke:#C8102E;stroke-width:3}
+.ctPt circle.o{fill:none;stroke:#C8102E;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ctOnde 2s ease-out infinite}
+.ctPt.sel circle.c,.ctPt:hover circle.c{r:10}
+@keyframes ctOnde{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.ctBul{position:absolute;pointer-events:none;background:#0B2A5B;color:#FFFFFF;font-size:13px;line-height:1.45;padding:9px 12px;border-radius:9px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:260px;opacity:0;transition:opacity .15s;z-index:3;left:0;top:0}
+.ctLeg{display:flex;flex-wrap:wrap;gap:5px 15px;font-size:12px;color:#5A6478;margin:6px 4px 2px}
+.ctLeg i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}.ctLeg i.q{border-radius:3px}
+.ctLeg i.g{background:#C8102E}.ctLeg i.f{background:#F08A9A}.ctLeg i.e{background:#FFFFFF;border:3px solid #C8102E;width:12px;height:12px;box-sizing:border-box}
+.ctListe{display:flex;flex-direction:column;max-height:760px}
+.ctF{display:flex;gap:8px;margin-bottom:8px}.ctF select,.ctF input{font:inherit;font-size:13.5px;padding:8px 10px;border:1px solid #C9D1DE;border-radius:8px;min-width:0;flex:1;background:#FFFFFF;color:#0B2A5B}
+.ctItems{overflow:auto;padding-right:3px}
+.ctIt{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:9px;border-radius:11px;border:1px solid transparent;cursor:pointer}
+.ctIt:hover,.ctIt.sel,.ctIt:focus-visible{background:#F1F4F9;border-color:#D7DEEA;outline:none}
+.ctAv{width:36px;height:36px;border-radius:50%;background:#0B2A5B;color:#FFFFFF;display:grid;place-items:center;font-weight:700;font-size:13px;position:relative}
+.ctAv::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#1E9E5A;border:2px solid #FFFFFF}
+.ctIt.off .ctAv{background:#9AA4B5}.ctIt.off .ctAv::after{background:#B9C0CC}
+.ctIt b{display:block;font-size:14px}.ctIt small{display:block;font-size:12px;color:#5A6478}
+.ctTag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#E8EDF5;white-space:nowrap}.ctTag.gps{background:#FCE3E7;color:#9E0C24}
+.ctSep{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#5A6478;text-transform:uppercase;margin:12px 6px 4px}
+.ctVide{color:#5A6478;font-style:italic;text-align:center;padding:24px 8px;margin:0}
+.ctPied{margin:12px 2px 0;font-size:12px;color:#5A6478}
+.ctGmZone{height:620px;border-radius:10px;overflow:hidden}
+.ctGmInfo{padding:10px 8px;line-height:1.55}.ctGmInfo code{background:#EEF1F6;padding:2px 6px;border-radius:5px;font-size:13px}
+@media(max-width:1000px){.ctG{grid-template-columns:1fr}.ctK{grid-template-columns:repeat(2,1fr)}.ctOv{padding:0}.ctB{border-radius:0}}
+@media (prefers-reduced-motion:reduce){.ctPt circle.o{animation:none;display:none}}
+/* Partage de position obligatoire : demande et écran de compte suspendu */
+body.gpsBloque{overflow:hidden}
+.gpsVoile{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(11,42,91,.55);backdrop-filter:blur(3px)}
+.gpsVoile.bloque{background:rgba(11,42,91,.92)}
+.gpsBoite{width:min(460px,100%);background:#FFFFFF;color:#0B2A5B;border-radius:16px;border-top:5px solid #C8102E;padding:24px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.gpsIco{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#FCE3E7;position:relative}
+.gpsIco::before{content:"";position:absolute;left:50%;top:12px;width:20px;height:20px;margin-left:-10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#C8102E}
+.gpsIco::after{content:"";position:absolute;left:50%;top:18px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#FFFFFF}
+.gpsVoile.bloque .gpsIco{background:#C8102E;color:#FFFFFF;font-weight:800;font-size:30px;line-height:56px}
+.gpsVoile.bloque .gpsIco::before,.gpsVoile.bloque .gpsIco::after{display:none}
+.gpsBoite b{display:block;font-size:19px}
+.gpsBoite p{margin:10px 0 18px;font-size:14.5px;line-height:1.55;color:#3E4A60}
+.gpsBt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gpsBt .b{min-height:42px;padding:0 18px}
+@media print{.gpsVoile,.ctOv{display:none!important}}
+/* mode sombre (règles exclues de la conversion automatique des couleurs) */
+html[data-theme="sombre"] .ctDp:not(.notheme){stroke:#0E1422}
+html[data-theme="sombre"] .ctDp.sel:not(.notheme){stroke:#E5506A}
+html[data-theme="sombre"] .ctDp.n0:not(.notheme),html[data-theme="sombre"] .ctLeg i.n0:not(.notheme){fill:#273248;background:#273248}
+html[data-theme="sombre"] .ctDp.n1:not(.notheme),html[data-theme="sombre"] .ctLeg i.n1:not(.notheme){fill:#3B5482;background:#3B5482}
+html[data-theme="sombre"] .ctDp.n2:not(.notheme),html[data-theme="sombre"] .ctLeg i.n2:not(.notheme){fill:#5D7DB8;background:#5D7DB8}
+html[data-theme="sombre"] .ctDp.n3:not(.notheme),html[data-theme="sombre"] .ctLeg i.n3:not(.notheme){fill:#9DB6E3;background:#9DB6E3}
+html[data-theme="sombre"] .ctLbl:not(.notheme){fill:#F4F2EC;stroke:#0E1422}
+html[data-theme="sombre"] .ctLbl.cl:not(.notheme){fill:#0E1422;stroke:#F4F2EC}
+html[data-theme="sombre"] .ctPt circle.c:not(.notheme){stroke:#0E1422}
+/* la fenêtre de confirmation (dont « Quitter la plateforme ? » du bouton Retour du navigateur) passe toujours
+   au-dessus des autres écrans : localisation, compte suspendu, carte des comptes */
+#cfm{z-index:3000!important}
+/* Changement de mot de passe obligatoire */
+body.mdpBloque{overflow:hidden}
+.mdpVoile{position:fixed;inset:0;z-index:2600;background:rgba(11,42,91,.72);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.mdpB{background:#FFFFFF;color:#0B2A5B;width:min(460px,100%);border-radius:16px;border-top:5px solid #C8102E;padding:22px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.mdpIc{width:52px;height:52px;border-radius:50%;background:#FCE3E7;display:grid;place-items:center;margin-bottom:8px}
+.mdpIc svg{width:26px;height:26px;fill:none;stroke:#C8102E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mdpB h2{margin:0 0 6px;font-size:20px}.mdpB>p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#3E4A60}
+.mdpB label{display:block;font-weight:700;font-size:13.5px;margin:10px 0 4px}
+.mdpC{position:relative}.mdpC input{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 44px 10px 12px;border:1px solid #C9D1DE;border-radius:9px;color:#0B2A5B;background:#FFFFFF}
+.mdpOeil{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:#5A6478;cursor:pointer;display:grid;place-items:center}
+.mdpOeil svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.mdpR{margin:12px 0 0;padding-left:20px;font-size:13px;color:#5A6478}
+.mdpErr{min-height:18px;margin:8px 0 0;color:#B00020;font-weight:600;font-size:13.5px}
+.mdpBt{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* ---- v78 : codes d'activation des écoles (activation.js) ---- */
+.acOv .ctB{width:min(1380px,100%)}
+.acaVoies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.acaV{background:#FFFFFF;border-radius:12px;padding:12px 14px;border-left:4px solid #0B2A5B;font-size:13.5px;line-height:1.45;color:#2B3954}
+.acaV:nth-child(2){border-left-color:#C8102E}.acaV:nth-child(3){border-left-color:#E07B00}
+.acaV b{display:block;color:#0B2A5B;font-size:14.5px;margin-bottom:3px}
+.acaBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.acaBar input[type=search]{flex:1 1 260px;min-width:200px;padding:9px 12px;border:1px solid #C9CFDA;border-radius:8px;font:inherit}
+.acaBar select,.acaEssai select,.acaEssai input{padding:8px 10px;border:1px solid #C9CFDA;border-radius:8px;font:inherit;background:#FFFFFF}
+.acaEssai{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#FFFFFF;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
+.acaEssai[hidden]{display:none}.acaEssai input{flex:1 1 220px}
+.acaTab{background:#FFFFFF;border-radius:12px;overflow:auto}
+.acaTab table{width:100%;border-collapse:collapse;font-size:13.5px}
+.acaTab th{position:sticky;top:0;background:#0B2A5B;color:#FFFFFF;text-align:left;padding:10px 12px;font-weight:600;white-space:nowrap}
+.acaTab td{padding:9px 12px;border-top:1px solid #E6E2D8;vertical-align:top}
+.acaTab td small{display:block;color:#5A6478;font-size:12px;margin-top:2px}
+.acaTab .etat{margin-bottom:2px}.acaTab .etat.att{background:#FFE7C2;color:#8A4B00}
+.acaCode{display:inline-block;font:700 15px/1.3 "Courier New",monospace;letter-spacing:2px;color:#C8102E;background:#FDE8EB;border-radius:6px;padding:2px 8px}
+.acaCode.use{color:#5A6478;background:#EEF0F4;text-decoration:line-through}
+.acaSans{color:#5A6478;font-style:italic}
+.acaC .b{margin-top:6px;display:block;font-size:12.5px;padding:4px 10px}
+.acaKi{display:flex;gap:6px;flex-wrap:wrap}.acaKi input{flex:1 1 120px;min-width:110px;padding:6px 8px;border:1px solid #C9CFDA;border-radius:6px;font:inherit;font-size:13px}
+.acaKi .b{font-size:12.5px;padding:4px 10px}
+.acaVide{text-align:center;color:#5A6478;padding:22px!important}
+@media(max-width:1000px){.acaVoies{grid-template-columns:1fr}}
+/* inscription : code d'activation facultatif */
+#login .actz{margin:14px 0 4px;padding:12px 14px;border-radius:10px;background:#F4F2EC;border:1px solid #E1DCCD}
+#login .actz label{margin-top:0}
+#login .actz .aide{margin:6px 0 0;font-size:12.8px;line-height:1.45;color:#4A566E}
+#login .actz .env{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:12.8px;color:#4A566E}
+#login .actz .env[hidden]{display:none}
+#login .actz .env button{font:inherit;font-weight:600;color:#0B2A5B;background:#FFFFFF;border:1px solid #0B2A5B;border-radius:8px;padding:5px 10px;cursor:pointer}
+#login .actz .env button:disabled{opacity:.55;cursor:default}
+#login .okbox.actif{background:#E8F5EC;color:#14361F;border-left:5px solid #1E7A3C}#login .okbox.actif>b{color:#14361F}
+.acaTab .lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:#C8102E;text-decoration:underline;cursor:pointer}
+.acaC .b{display:inline-block;margin:6px 0 0}
+/* ---- v83 : corbeille des fiches (corbeille.js) ---- */
+.cbOv .cbInfo{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#FFFFFF;border-left:4px solid #0B2A5B;font-size:13.5px;color:#2B3954}
+.cbOv .b.dg{color:#C8102E;border-color:#C8102E}.cbOv .b.dg:hover:not(:disabled){background:#C8102E;color:#FFFFFF}
+.cbOv .b:disabled{opacity:.5;cursor:default}
+.cbOv th.ck,.cbOv td.ck{width:34px;text-align:center}.cbOv td.ck input,.cbOv th.ck input{width:17px;height:17px;cursor:pointer;accent-color:#C8102E}
+.cbOv tr.sel td{background:#FDE8EB}
+.cbOv .cbG{display:inline-block;font-weight:700;font-size:12px;border-radius:6px;padding:1px 8px;color:#FFFFFF;background:#0B2A5B}.cbOv .cbG.def{background:#C8102E}
+.cbOv .cbA .b{font-size:12.5px;padding:4px 10px;white-space:nowrap}
+
+/* v92 : envoi du code d'activation (WhatsApp / e-mail) */
+.acaEnv{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.acaEnv .b{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;font-size:12.5px}
+.acaEnv .b .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acaEnv .acaWa{border-color:#1f7a3a;color:#1f7a3a}.acaEnv .acaWa:hover{background:#1f7a3a;color:#fff}
+.acaEnvoye{display:block;color:#1f7a3a;margin-top:3px}

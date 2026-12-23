@@ -1,0 +1,365 @@
+{
+ "info": "Données FICTIVES du simulateur SIGE (tests seulement)",
+ "ecoles": [
+  {
+   "code_ecole": "SIGE-001",
+   "nom": "École Nationale de Croix-des-Bouquets (SIGE test)",
+   "departement": "Ouest",
+   "commune": "Croix-des-Bouquets",
+   "section_communale": "Varreux",
+   "adresse": "Rue principale, Croix-des-Bouquets",
+   "district_scolaire": "District de Croix-des-Bouquets",
+   "milieu": "Urbain",
+   "annee_fondation": 1962,
+   "vacation": "Double vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "École nationale",
+   "niveaux": [
+    "Fondamental complet (1er, 2e et 3e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Rose-Marie",
+    "nom": "Jean-Baptiste",
+    "telephone": "+50937001001",
+    "email": "directeur.sige01@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Croix-des-Bouquets",
+    "telephone": "+50938002001"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-002",
+   "nom": "Lycée National de Léogâne (SIGE test)",
+   "departement": "Ouest",
+   "commune": "Léogâne",
+   "section_communale": "Dessources",
+   "adresse": "Rue principale, Léogâne",
+   "district_scolaire": "District de Léogâne",
+   "milieu": "Urbain",
+   "annee_fondation": 1958,
+   "vacation": "Double vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "Lycée",
+   "niveaux": [
+    "Secondaire"
+   ],
+   "directeur": {
+    "prenom": "Pierre",
+    "nom": "Augustin",
+    "telephone": "+50937001002",
+    "email": "directeur.sige02@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Léogâne",
+    "telephone": "+50938002002"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-003",
+   "nom": "Collège Saint-Marc des Frères (SIGE test)",
+   "departement": "Artibonite",
+   "commune": "Saint-Marc",
+   "section_communale": "Inonder",
+   "adresse": "Rue principale, Saint-Marc",
+   "district_scolaire": "District de Saint-Marc",
+   "milieu": "Urbain",
+   "annee_fondation": 1931,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Congréganiste"
+   ],
+   "type": "Congréganiste",
+   "niveaux": [
+    "Fondamental complet (1er, 2e et 3e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Frère Jacques",
+    "nom": "Destin",
+    "telephone": "+50937001003",
+    "email": "directeur.sige03@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Saint-Marc",
+    "telephone": "+50938002003"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-004",
+   "nom": "École Communale de Limbé (SIGE test)",
+   "departement": "Nord",
+   "commune": "Limbé",
+   "section_communale": "Haut Limbé",
+   "adresse": "Rue principale, Limbé",
+   "district_scolaire": "District de Limbé",
+   "milieu": "Rural",
+   "annee_fondation": 1985,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "Communal",
+   "niveaux": [
+    "Préscolaire et fondamental"
+   ],
+   "directeur": {
+    "prenom": "Marlène",
+    "nom": "Joseph",
+    "telephone": "+50937001004",
+    "email": "directeur.sige04@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Limbé",
+    "telephone": "+50938002004"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-005",
+   "nom": "École Presbytérale d'Aquin (SIGE test)",
+   "departement": "Sud",
+   "commune": "Aquin",
+   "section_communale": "Macéan",
+   "adresse": "Rue principale, Aquin",
+   "district_scolaire": "District de Aquin",
+   "milieu": "Rural",
+   "annee_fondation": 1974,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Privé"
+   ],
+   "type": "Presbytéral",
+   "niveaux": [
+    "Fondamental (1er et 2e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Wilner",
+    "nom": "Pierre-Louis",
+    "telephone": "+50937001005",
+    "email": "directeur.sige05@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Aquin",
+    "telephone": "+50938002005"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-006",
+   "nom": "Institution Mixte Bon Berger de Mirebalais (SIGE test)",
+   "departement": "Centre",
+   "commune": "Mirebalais",
+   "section_communale": "Gascogne",
+   "adresse": "Rue principale, Mirebalais",
+   "district_scolaire": "District de Mirebalais",
+   "milieu": "Urbain",
+   "annee_fondation": 1999,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Privé"
+   ],
+   "type": "Privé laïc",
+   "niveaux": [
+    "Préscolaire et fondamental"
+   ],
+   "directeur": {
+    "prenom": "Nadège",
+    "nom": "Charles",
+    "telephone": "+50937001006",
+    "email": "directeur.sige06@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Mirebalais",
+    "telephone": "+50938002006"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-007",
+   "nom": "École Communautaire de Bainet (SIGE test)",
+   "departement": "Sud-Est",
+   "commune": "Bainet",
+   "section_communale": "Brésilienne",
+   "adresse": "Rue principale, Bainet",
+   "district_scolaire": "District de Bainet",
+   "milieu": "Rural",
+   "annee_fondation": 2004,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Privé"
+   ],
+   "type": "Communautaire",
+   "niveaux": [
+    "Fondamental (1er et 2e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Jean-Robert",
+    "nom": "Louis",
+    "telephone": "+50937001007",
+    "email": "directeur.sige07@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Bainet",
+    "telephone": "+50938002007"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-008",
+   "nom": "École Nationale de Jean-Rabel (SIGE test)",
+   "departement": "Nord-Ouest",
+   "commune": "Jean-Rabel",
+   "section_communale": "Lacoma",
+   "adresse": "Rue principale, Jean-Rabel",
+   "district_scolaire": "District de Jean-Rabel",
+   "milieu": "Rural",
+   "annee_fondation": 1968,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "École nationale",
+   "niveaux": [
+    "Fondamental (1er et 2e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Marie-Ange",
+    "nom": "Dorvil",
+    "telephone": "+50937001008",
+    "email": "directeur.sige08@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Jean-Rabel",
+    "telephone": "+50938002008"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-009",
+   "nom": "École Protestante Évangélique de Dame-Marie (SIGE test)",
+   "departement": "Grand'Anse",
+   "commune": "Dame-Marie",
+   "section_communale": "Bariadelle",
+   "adresse": "Rue principale, Dame-Marie",
+   "district_scolaire": "District de Dame-Marie",
+   "milieu": "Rural",
+   "annee_fondation": 1979,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Privé"
+   ],
+   "type": "Protestant",
+   "niveaux": [
+    "Fondamental complet (1er, 2e et 3e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Esaïe",
+    "nom": "Noël",
+    "telephone": "+50937001009",
+    "email": "directeur.sige09@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Dame-Marie",
+    "telephone": "+50938002009"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-010",
+   "nom": "Lycée Public d'Anse-à-Veau (SIGE test)",
+   "departement": "Nippes",
+   "commune": "Anse-à-Veau",
+   "section_communale": "Baconnois Grand Fond",
+   "adresse": "Rue principale, Anse-à-Veau",
+   "district_scolaire": "District de Anse-à-Veau",
+   "milieu": "Urbain",
+   "annee_fondation": 1983,
+   "vacation": "Double vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "Lycée",
+   "niveaux": [
+    "Secondaire"
+   ],
+   "directeur": {
+    "prenom": "Guerline",
+    "nom": "Michel",
+    "telephone": "+50937001010",
+    "email": "directeur.sige10@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Anse-à-Veau",
+    "telephone": "+50938002010"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-011",
+   "nom": "École Nationale de Trou-du-Nord (SIGE test)",
+   "departement": "Nord-Est",
+   "commune": "Trou-du-Nord",
+   "section_communale": "Garcin",
+   "adresse": "Rue principale, Trou-du-Nord",
+   "district_scolaire": "District de Trou-du-Nord",
+   "milieu": "Urbain",
+   "annee_fondation": 1955,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Public"
+   ],
+   "type": "École nationale",
+   "niveaux": [
+    "Fondamental complet (1er, 2e et 3e cycles)"
+   ],
+   "directeur": {
+    "prenom": "Fritz",
+    "nom": "Étienne",
+    "telephone": "+50937001011",
+    "email": "directeur.sige11@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Trou-du-Nord",
+    "telephone": "+50938002011"
+   },
+   "mis_a_jour": "2026-12-01"
+  },
+  {
+   "code_ecole": "SIGE-012",
+   "nom": "École Mixte Sainte-Hélène de Kenscoff (SIGE test)",
+   "departement": "Ouest",
+   "commune": "Kenscoff",
+   "section_communale": "Nouvelle Touraine",
+   "adresse": "Rue principale, Kenscoff",
+   "district_scolaire": "District de Kenscoff",
+   "milieu": "Rural",
+   "annee_fondation": 1990,
+   "vacation": "Simple vacation",
+   "secteur": [
+    "Congréganiste"
+   ],
+   "type": "Congréganiste",
+   "niveaux": [
+    "Préscolaire et fondamental"
+   ],
+   "directeur": {
+    "prenom": "Sœur Claudette",
+    "nom": "Baptiste",
+    "telephone": "+50937001012",
+    "email": "directeur.sige12@example.com"
+   },
+   "inspecteur": {
+    "nom": "Inspecteur Kenscoff",
+    "telephone": "+50938002012"
+   },
+   "mis_a_jour": "2026-12-01"
+  }
+ ]
+}

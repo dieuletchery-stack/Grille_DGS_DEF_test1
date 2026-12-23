@@ -1,0 +1,60 @@
+CONTRAT D'ÉCHANGE AVEC L'API SIGE (proposition, v106)
+=====================================================
+Plateforme DGS / DEF (MENFP) — ce que la plateforme d'évaluation attend de l'API SIGE.
+Le simulateur (dossier sige_simulateur/) répond exactement de cette façon. Quand l'équipe SIGE
+enverra la vraie API, comparer avec ce document : si les noms des champs sont différents, il
+suffira d'adapter UNE seule fonction dans api/index.php : sige_vers_fiche().
+
+1. AUTHENTIFICATION
+   Chaque requête envoie la clé API dans un en-tête HTTP :
+       Authorization: Bearer <clé>
+       X-API-Key: <clé>                (envoyé aussi, au cas où SIGE utilise ce nom)
+   La clé n'est jamais écrite dans le code ni dans les fichiers zip : l'administrateur la tape
+   dans Gestion comptes → « Connexion SIGE (API) » (elle est gardée dans api/sige.local.php).
+   Toujours utiliser HTTPS avec la vraie API.
+
+2. REQUÊTES (méthode GET, réponse JSON en UTF-8)
+   <url>?action=ping
+       → {"ok":true,"systeme":"SIGE","version":"1.0","nb_ecoles":12}
+   <url>?action=ecole&code=SIGE-001
+       → 200 {"ok":true,"ecole":{ ...voir 3... }}
+       → 404 {"ok":false,"erreur":"introuvable"}        (code inconnu dans SIGE)
+       → 401 {"ok":false,"erreur":"cle_invalide"}       (clé absente ou fausse)
+   <url>?action=ecoles&page=1&par_page=50[&departement=Ouest]
+       → {"ok":true,"total":12,"page":1,"par_page":50,"ecoles":[ {...}, ... ]}
+
+3. FORMAT D'UNE ÉCOLE                                   → champ de la fiche DGS / DEF
+   code_ecole          "SIGE-001"                        → code_ecole
+   nom                 "École Nationale de ..."          → nom_etab
+   departement         "Ouest"                           → departement
+   commune             "Croix-des-Bouquets"              → commune
+   section_communale   "Varreux"                         → section_communale
+   adresse             "Rue principale, ..."             → adresse
+   district_scolaire   "District de ..."                 → district
+   milieu              "Urbain" | "Rural"                → milieu
+   annee_fondation     1962                              → annee_fondation
+   vacation            "Simple vacation" | "Double vacation" → vacation
+   secteur             ["Public"] (UN seul : Public, Congréganiste ou Privé) → secteur
+   type                "École nationale", "Lycée", ...   → type_etab
+   niveaux             ["Fondamental (1er et 2e cycles)", ...] → niv_scol
+   directeur.prenom + directeur.nom                      → dir_nom (et nom proposé à l'inscription)
+   directeur.telephone "+50937001001"                    → dir_tel + téléphone de vérification (SMS)
+   directeur.email     "directeur@..."                   → e-mail de vérification (code de confirmation)
+   inspecteur.nom / inspecteur.telephone                 → insp_nom / insp_tel
+
+4. CE QUE FAIT LA PLATEFORME
+   - Création du compte directeur : le directeur tape le code de son école. La plateforme demande
+     l'école à SIGE ; si SIGE la confirme, l'école est enregistrée dans notre base avec ses
+     informations générales, et le code de confirmation part vers l'e-mail (ou le téléphone) du
+     directeur ENREGISTRÉ DANS SIGE. Le directeur ne tape ni son e-mail ni les informations de l'école.
+   - Nouvelle fiche DGS ou DEF : quand l'évaluateur ou le pédagogue tape le code de l'école,
+     les informations générales viennent de SIGE (seulement les cases encore vides).
+   - Administrateur : « Importer les écoles de SIGE » enregistre toutes les écoles d'un coup.
+   - Si SIGE ne répond pas, la plateforme continue avec les écoles déjà enregistrées chez nous.
+
+5. QUESTIONS À POSER À L'ÉQUIPE SIGE
+   - Adresse (URL) de l'API de test et de production ; HTTPS ?
+   - Nom de l'en-tête de la clé (Authorization: Bearer ou autre) ; durée de validité de la clé.
+   - Format exact du code école ; noms exacts des champs ; valeurs possibles (secteur, milieu, niveaux).
+   - Limite de requêtes par minute ; pagination de la liste des écoles.
+   - L'e-mail et le téléphone du directeur sont-ils à jour dans SIGE ?

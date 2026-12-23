@@ -1,0 +1,41 @@
+/* Adaptation de l'application (grilles DGS et DEF) à toutes les tailles d'écran d'ordinateur.
+   Chargé en dernier : ces règles complètent celles de la page. */
+@media screen{
+  /* titre : reste sur une ligne dès 1024 px */
+  .hwrap h1{font-size:clamp(22px,2.7vw,38px)}
+
+  /* 1100 à 1499 px (portables 1280, 1366, 1440) : la barre d'outils tient sur une seule ligne */
+  @media (min-width:1100px) and (max-width:1499px){
+    .bar .bwrap{gap:4px!important;padding-left:10px!important;padding-right:10px!important}
+    .bar .bwrap button.b:not(.ico){padding:0 7px!important;font-size:12.5px!important}
+    .bar .who{font-size:13px}
+  }
+  /* 1350 à 1499 px (ex. 1366, 1440) */
+  @media (min-width:1350px) and (max-width:1499px){
+    .bar .bwrap button.b:not(.ico){padding:0 6px!important;font-size:12px!important}
+    .bar .bwrap{gap:3px!important}
+  }
+  /* 1100 à 1349 px (ex. 1280) : encore un peu plus serré */
+  @media (min-width:1100px) and (max-width:1349px){
+    .bar .bwrap button.b:not(.ico){padding:0 5px!important;font-size:11.5px!important}
+    .bar .bwrap{gap:3px!important}
+    .bar .who b,.bar .who strong{font-size:12.5px}
+  }
+  /* « Déconnexion » toujours rangé à droite, même si la barre passe sur deux lignes */
+  .bar .bwrap #bOut{margin-left:auto}
+
+  /* grands écrans : le contenu s'élargit au lieu de rester une colonne étroite au milieu */
+  @media (min-width:1500px){.hwrap,.steps,#msg,main,#list,body>footer{max-width:1320px}}
+  @media (min-width:1900px){.hwrap,.steps,#msg,main,#list,body>footer{max-width:1580px}}
+  @media (min-width:2400px){.hwrap,.steps,#msg,main,#list,body>footer{max-width:1920px}}
+  /* fenêtre du rapport général : plus large sur grand écran */
+  @media (min-width:1700px){.rgB{width:min(1400px,100%)!important}}
+  @media (min-width:2400px){.rgB{width:min(1700px,100%)!important}}
+
+  /* écrans peu hauts (ex. 1366×768, 1280×720) : en-tête plus compact pour laisser place au travail */
+  @media (max-height:800px) and (min-width:700px){
+    .hwrap{padding-top:12px;padding-bottom:12px}
+    .hwrap img{width:70px;height:70px}
+    .hwrap h1{margin:2px 0}
+  }
+}
