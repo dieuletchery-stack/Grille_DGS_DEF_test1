@@ -1,0 +1,36 @@
+TESTS DE LA PLATEFORME DGS / DEF (v87)
+======================================
+Double-cliquez sur outils\TESTS_PLATEFORME.bat (Apache et MySQL démarrés dans XAMPP).
+Si votre adresse n'est pas http://localhost/dgs/, lancez à la main :
+   C:\xampp\php\php.exe outils\tests_plateforme.php tester --url=http://localhost:8080/dgs/
+
+1 - TESTER (automatique, environ 1 minute)
+   Le script se connecte comme chaque rôle (administrateur, directeur, évaluateur, ingénieur DGS,
+   pédagogue) et joue les cas suivants, pour la grille DGS et pour la grille DEF :
+     Cas 1  TST-901 : le directeur a rempli et signé AVANT les agents ;
+     Cas 2  TST-902 : AUCUN directeur, les agents remplissent, puis un directeur s'inscrit ;
+     Cas 3  TST-903 : le directeur a un compte mais n'a encore rien rempli ;
+     plus la sécurité générale (connexion, position, pages réservées à l'administrateur) et
+     l'administrateur (corbeille, validation, règles des comptes).
+   Chaque contrôle affiche [OK] ou [FAILLE]. Un rapport est enregistré dans outils\rapport_tests_DATE.txt.
+   Tout ce que le test a créé est effacé à la fin. Le mot de passe administrateur est demandé ;
+   les comptes temporaires ont un mot de passe jetable que personne ne connaît.
+
+2 - PRÉPARER (tests à la main dans le navigateur)
+   Crée les comptes essai.eval1, essai.eval2, essai.ing, essai.peda1, essai.peda2,
+   essai.dir201, essai.dir202, essai.dir203, essai.dir206, essai.dir207 (mot de passe fort : celui que vous saisissez)
+   et 8 écoles TST-201 à TST-208 dans des situations différentes (directeur qui a rempli, sans
+   directeur, tout terminé...). La liste avec « ce qu'il faut tester » est écrite dans
+   outils\ECOLES_DE_TEST.txt (elle contient aussi 2 codes d'activation : ne la publiez pas).
+
+3 - DÉMONSTRATION (12 écoles)
+   Crée les écoles TST-301 à TST-312 : congréganistes, lycées laïcs, lycée national, écoles nationales,
+   communale, presbytérale, protestante, communautaire, en milieu urbain et rural. Chaque étape est faite
+   par le bon rôle à travers la plateforme, avec des signatures dessinées : les règles sont donc respectées
+   (une fiche n'est « Terminée » que si tout est rempli, signé par les deux ET si « Terminer la fiche » a été cliqué).
+   Comptes demo.eval1, demo.eval2, demo.ing, demo.peda1, demo.peda2 et demo.dir301... (mot de passe saisi au lancement).
+   La liste avec la situation de chaque école est écrite dans outils\DEMO_ECOLES.txt.
+
+4 - NETTOYER
+   Retire tous les comptes essai.* et demo.* et toutes les fiches des écoles TST-2xx, TST-3xx et TST-9xx.
+   À faire avant la mise en service.

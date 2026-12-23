@@ -1,0 +1,68 @@
+# =====================================================================
+#  Render Blueprint - Plateforme DGS / DEF (MENFP)
+#  Render > New > Blueprint > choisir ce dépôt GitHub : les 2 services sont créés ensemble.
+#  - dgs-def   : le site (PHP + Apache, Docker). Plan « free » possible (il s'endort après 15 min sans visite).
+#  - dgs-base  : la base MariaDB, privée, avec un disque de 1 Go (plan payant obligatoire pour un disque).
+#  Les mots de passe de la base sont générés par Render : personne n'a besoin de les connaître.
+# =====================================================================
+services:
+  - type: web
+    name: dgs-def
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: virginia
+    healthCheckPath: /dgs/
+    envVars:
+      - key: DB_HOST
+        fromService:
+          name: dgs-base
+          type: pserv
+          property: host
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_NAME
+        value: dgs_evaluation
+      - key: DB_USER
+        value: dgs
+      - key: DB_PASSWORD
+        fromService:
+          name: dgs-base
+          type: pserv
+          envVarKey: MARIADB_PASSWORD
+      - key: DB_ADMIN_USER
+        value: root
+      - key: DB_ADMIN_PASSWORD
+        fromService:
+          name: dgs-base
+          type: pserv
+          envVarKey: MARIADB_ROOT_PASSWORD
+      - key: DGS_DEMO
+        value: "0"            # mettre "1" pour ajouter les 12 écoles de démonstration au premier démarrage
+      - key: POSITION_OBLIGATOIRE
+        value: "1"
+      - key: EMAIL_MODE
+        value: ""
+      - key: SMS_FOURNISSEUR
+        value: ""
+
+  - type: pserv
+    name: dgs-base
+    runtime: docker
+    dockerfilePath: ./render/mariadb/Dockerfile
+    dockerContext: ./render/mariadb
+    plan: 0.5c-512mb
+    region: virginia
+    disk:
+      name: donnees-mariadb
+      mountPath: /var/lib/mysql
+      sizeGB: 1
+    envVars:
+      - key: MARIADB_DATABASE
+        value: dgs_evaluation
+      - key: MARIADB_USER
+        value: dgs
+      - key: MARIADB_PASSWORD
+        generateValue: true
+      - key: MARIADB_ROOT_PASSWORD
+        generateValue: true

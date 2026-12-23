@@ -1,0 +1,107 @@
+LE PLUS SIMPLE (v99 / v101) : SANS OUVRIR api/config.php
+=========================================================
+Connecté comme administrateur : Gestion comptes -> « Configuration des e-mails et SMS ».
+SMS (v101) : même écran, partie « SMS » -> Twilio (Account SID, Auth Token, numéro d'envoi), Geo permissions : Haïti, puis « Envoyer le SMS de test ».
+E-mail :
+1. Choisir « Gmail (SMTP) ».
+2. Adresse Gmail + mot de passe d'application (16 lettres, créé sur myaccount.google.com/apppasswords
+   après avoir activé la validation en 2 étapes). Ce n'est pas le mot de passe normal du compte.
+3. « Enregistrer les réglages », puis « Envoyer le test » vers votre adresse.
+Les réglages sont gardés dans api/email.local.php (fichier secret, jamais dans les zip ni sur GitHub).
+Sur Render : utilisez plutôt les variables d'environnement (EMAIL_MODE=brevo, BREVO_CLE, SMTP_EXPEDITEUR).
+
+ENVOI DU CODE D'ACTIVATION PAR SMS OU PAR E-MAIL — plateforme DGS / DEF (v78)
+==========================================================================
+
+Principe : l'administrateur enregistre, pour chaque école, un téléphone et/ou
+une adresse e-mail de vérification (menu « Gestion comptes » > « Codes
+d'activation des écoles »). Quand le directeur crée son compte, il clique
+« Par SMS » ou « Par e-mail » : la plateforme envoie un code à 6 chiffres
+(valable 15 minutes). S'il le tape, son compte est activé tout de suite.
+
+Conditions pour que l'envoi fonctionne :
+  - le serveur (l'ordinateur où tourne XAMPP) doit avoir Internet ;
+  - un fournisseur d'envoi configuré dans api/config.php ;
+  - l'extension PHP « curl » active (pour les SMS ; active par défaut dans XAMPP).
+Sans cela, les boutons « Par SMS » / « Par e-mail » n'apparaissent pas : le
+directeur utilise le code d'activation imprimé, ou attend la validation.
+
+Ces réglages vont dans VOTRE fichier C:\xampp\htdocs\dgs\api\config.php
+(copiez les blocs 'sms' et 'email' depuis config.example.php s'ils n'y sont
+pas encore). Ne publiez jamais ce fichier : il contient des mots de passe.
+
+---------------------------------------------------------------
+0. ESSAYER SANS RIEN PAYER (mode essai)
+---------------------------------------------------------------
+    'sms'   => [ 'fournisseur' => 'journal', ... ],
+    'email' => [ 'mode' => 'journal', ... ],
+Aucun message n'est vraiment envoyé : le texte (avec le code) est écrit
+dans C:\xampp\htdocs\dgs\outils\envois_essai.log. Pratique pour tester
+le parcours complet. Remettez '' ou le vrai fournisseur ensuite.
+
+---------------------------------------------------------------
+1. E-MAIL AVEC GMAIL (gratuit)
+---------------------------------------------------------------
+a) Utilisez un compte Gmail du service (ex. plateforme.dgs@gmail.com).
+b) Activez la « Validation en deux étapes » du compte Google
+   (myaccount.google.com > Sécurité).
+c) Créez un « Mot de passe d'application » (myaccount.google.com >
+   Sécurité > Mots de passe des applications). Google affiche 16 lettres.
+d) Dans config.php :
+    'email' => [
+        'mode'              => 'smtp',
+        'smtp_hote'         => 'smtp.gmail.com',
+        'smtp_port'         => 465,
+        'smtp_securite'     => 'ssl',
+        'smtp_utilisateur'  => 'plateforme.dgs@gmail.com',
+        'smtp_mot_de_passe' => 'les 16 lettres, sans espaces',
+        'expediteur'        => 'plateforme.dgs@gmail.com',
+        'nom_expediteur'    => 'Plateforme DGS / DEF - MENFP',
+    ],
+   Le vrai mot de passe Gmail ne marche PAS : il faut le mot de passe
+   d'application. Une messagerie du ministère (Outlook, etc.) marche aussi :
+   demandez au service informatique l'hôte SMTP, le port et la sécurité.
+Limite Gmail : environ 500 e-mails par jour, largement suffisant.
+
+---------------------------------------------------------------
+1 bis. E-MAIL AVEC BREVO (gratuit, obligatoire sur Render gratuit)
+---------------------------------------------------------------
+Render gratuit bloque le SMTP (ports 25, 465, 587) : Gmail ne part pas. Brevo envoie par le web (port 443).
+a) Compte gratuit sur brevo.com (300 e-mails par jour).
+b) Senders > Add a sender : l'adresse d'envoi, puis valider le lien reçu.
+c) SMTP & API > API Keys > Generate : copier la clé xkeysib-...
+d) config.php : 'email' => [ 'mode' => 'brevo', 'brevo_cle' => 'xkeysib-...', 'expediteur' => 'adresse validée', ... ]
+   Sur Render : variables EMAIL_MODE=brevo, BREVO_CLE, SMTP_EXPEDITEUR.
+
+---------------------------------------------------------------
+2. SMS AVEC TWILIO (payant)
+---------------------------------------------------------------
+a) Créez un compte sur twilio.com, achetez un numéro d'envoi et du crédit
+   (un SMS vers Haïti coûte quelques centimes de dollar ; vérifiez le tarif
+   « Haiti » sur twilio.com/sms/pricing).
+b) Dans la console Twilio, copiez « Account SID » (commence par AC…) et
+   « Auth Token ».
+c) Dans config.php :
+    'sms' => [
+        'fournisseur'   => 'twilio',
+        'twilio_sid'    => 'AC...',
+        'twilio_jeton'  => 'votre Auth Token',
+        'twilio_numero' => '+1XXXXXXXXXX',   // numéro Twilio d'envoi
+    ],
+Un compte d'essai Twilio n'envoie qu'aux numéros vérifiés dans la console.
+Les opérateurs haïtiens (Digicel, Natcom) n'ont pas d'accès public simple
+pour les développeurs ; Twilio est la solution la plus directe.
+
+---------------------------------------------------------------
+3. VÉRIFIER
+---------------------------------------------------------------
+Connectez-vous en administrateur > « Gestion comptes » > « Codes
+d'activation des écoles » > « Tester l'envoi » : choisissez SMS ou e-mail,
+mettez VOTRE numéro ou VOTRE adresse, cliquez « Envoyer un message d'essai ».
+  - « Message d'essai envoyé » : tout fonctionne.
+  - « Échec : … » : le message dit pourquoi (mot de passe refusé, pas
+    d'Internet, crédit Twilio épuisé, numéro non vérifié…).
+
+Sécurité intégrée : au plus 1 envoi par minute et 3 envois par 30 minutes
+pour une même école ; 5 essais de code au maximum ; le code expire après
+15 minutes ; le directeur ne voit qu'une partie du numéro (+509 •••• ••56).

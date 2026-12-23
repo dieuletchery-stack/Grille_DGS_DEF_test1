@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="i18n_kr.js?v=99"></script><script src="i18n.js?v=71"></script><script src="theme.js?v=72"></script><script src="travail.js?v=4"></script><script src="mdp.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Grille DEF - Diagnostic initial des 101 écoles EFACAP - MENFP</title>
+<link rel="icon" href="{{LOGO_ICONE}}">
+<link href="polices/polices.css?v=1" rel="stylesheet">
+{{STYLES}}
+<style>
+/* ===== Grille DEF (v67) ===== */
+#chargement{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#F4F2EC;color:#0B2A5B;font-weight:700}
+#chargement[hidden]{display:none}
+.q{display:grid;grid-template-columns:64px 1fr;gap:6px 14px;padding:14px 0;border-bottom:1px solid rgba(11,42,91,.12)}
+.q:last-child{border-bottom:0}
+.q .code{display:inline-grid;place-items:center;height:30px;min-width:52px;padding:0 6px;border-radius:6px;background:#F4F2EC;border:1px solid rgba(11,42,91,.25);font-weight:700;font-size:13px;color:#0B2A5B;align-self:start}
+.q .ql{font-weight:600;font-size:15px;margin:3px 0 8px}
+.q .qr{display:flex;flex-direction:column;gap:8px}
+.q textarea{min-height:64px}
+.q input[type=text],.q input[type=date],.q select,.q textarea{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;font-size:15px}
+.q input.int{max-width:180px}
+.q .suf{font-weight:700;margin-left:8px}
+.q .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.q .duo2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.q .duo2 label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.q .act4{display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:8px}
+@media(max-width:760px){.q{grid-template-columns:1fr}.q .act4{grid-template-columns:1fr 1fr}}
+.q .act4 label{font-size:12.5px;font-weight:600;display:block;margin-bottom:3px}
+.q table.gf{border-collapse:collapse;font-size:14px}
+.q table.gf th,.q table.gf td{border:1px solid rgba(11,42,91,.18);padding:5px 8px;text-align:left}
+.q table.gf th{background:#F4F2EC;font-size:12.5px}
+.q table.gf input{width:90px;min-height:36px}
+.aide{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.aide select{width:auto!important;min-height:34px!important;font-size:13px!important;padding:4px 8px!important}
+.aide button{min-height:32px;padding:0 10px;border-radius:6px;border:1px solid rgba(11,42,91,.3);background:#FFFFFF;color:#0B2A5B;font:600 12.5px "Hanken Grotesk",sans-serif;cursor:pointer}
+.aide button:hover{border-color:#0B2A5B;background:#F4F2EC}
+.aide small{font-size:12px;color:rgba(11,42,91,.7)}
+.q.lecture{opacity:.8}
+/* v93 : champs en cases (grille DEF révisée) */
+.q .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 12px}
+.q .sf>label,.q .sf .sl{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.q .sf.full{grid-column:1/-1}
+.q .sf .opts{margin-top:2px}
+.q .sf .pre{display:flex;align-items:center;gap:6px}.q .sf .pre span{font-weight:700;font-size:14px}
+.q input.calc{background:#F4F2EC;font-weight:700;color:#0B2A5B;cursor:default}
+.q table.gf td.tot,.q table.gf tfoot td,.q table.gf tfoot th{font-weight:700;background:#F4F2EC}
+.q table.gf td.ins{font-weight:600;text-align:center}
+.q table.pres input{width:84px}
+.q table.pres input.calc{width:110px}
+.q .sub2{font-size:13.5px;font-weight:700;margin:4px 0 0}
+.q .g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.q .g3 label{font-size:12.5px;font-weight:600;display:block;margin-bottom:3px}
+.q .g3 input{width:100%}
+.q .dm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 8px;border:1px solid rgba(11,42,91,.15);border-radius:8px}
+.q .dm .chk{font-weight:700;min-width:150px;display:flex;align-items:center;gap:6px}
+.q .dm .niv{font-size:13px;align-items:center}.q .dm .niv>span{font-weight:600;margin-right:4px}
+.q .poste{border:1px solid rgba(11,42,91,.15);border-radius:8px;padding:8px 10px}
+.q .poste .ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.q .poste .ph b{min-width:170px}
+.q .poste .ph input[data-int]{width:70px}
+.q .poste .noms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-top:6px}
+.q .poste .noms:empty{display:none}
+.q .poste .noms label{font-size:12px;font-weight:600;display:block}
+.q .auto{font-size:12.5px;color:rgba(11,42,91,.75)}
+.q .ancien{font-size:12.5px;background:#F4F2EC;border-left:3px solid #C8102E;padding:6px 9px;border-radius:4px;white-space:pre-wrap}
+.q .ancien b{display:block;font-size:12px}
+.q .alerte{font-size:12.5px;color:#C8102E;font-weight:600}
+.q.retire{border-style:dashed}
+.q.lecture label::after{content:none}   /* le titre de la question dit déjà « lecture seule » */.q.cache{display:none!important}
+.q.lecture .ql::after{content:"  (lecture seule)";font-weight:500;font-size:12.5px;color:rgba(11,42,91,.6)}
+.echelle{margin:0 0 6px;padding:9px 12px;border-radius:8px;background:#F4F2EC;border-left:4px solid #0B2A5B;font-size:13.5px}
+.methode{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid rgba(11,42,91,.2);border-left:5px solid #C8102E;font-size:13.5px;color:#0B2A5B}
+.ann{border:1px solid rgba(11,42,91,.2);border-radius:10px;padding:12px 14px;margin:0 0 12px;background:#FFFFFF}
+.ann h4{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.ann h4 button{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:6px;border:1px solid #C8102E;color:#C8102E;background:#FFFFFF;cursor:pointer;font-weight:700}
+.ann .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 14px}
+.ann .g label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}
+.ann .g input,.ann .g textarea{width:100%;min-height:40px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14.5px}
+.ann .g textarea{min-height:56px}
+.annv{padding:14px;text-align:center;color:rgba(11,42,91,.7);font-size:14px;border:1px dashed rgba(11,42,91,.3);border-radius:10px;margin-bottom:12px}
+.sigs4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.sigs4 .box{border:1px solid rgba(11,42,91,.2);border-radius:12px;padding:14px 16px;background:#FFFFFF}
+.sigs4 .box h3{font-size:16px;margin:0 0 10px}
+.sigs4 .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.bar .who .role{white-space:nowrap}
+.titre-def{color:#FFFFFF}
+.ident{background:#FFFFFF;border:1px solid rgba(11,42,91,.15);border-radius:10px;padding:14px 16px;margin-bottom:6px}
+.ident h3{font-size:15px;margin:0 0 10px;color:#0B2A5B}
+.rech{display:inline-flex;gap:6px;align-items:center}
+.rech[hidden]{display:none}
+.rech input{height:40px;width:170px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font:15px "Hanken Grotesk",Arial,sans-serif;color:#0B2A5B}
+.rech input:focus{outline:none;border-color:#0B2A5B;box-shadow:0 0 0 3px rgba(11,42,91,.15)}
+.rech .b{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.rech .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rechres{background:#FFFFFF;border:1px solid rgba(11,42,91,.2);border-left:5px solid #0B2A5B;border-radius:12px;padding:14px 16px;margin:0 0 16px}
+.rechres[hidden]{display:none}
+.rechres h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rechres h3 button{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#0B2A5B}
+.rechres p{margin:0;font-size:14px}
+.rechres .ri{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(11,42,91,.12)}
+.rechres .ri:first-of-type{border-top:0}
+.rechres .ri small{display:block;color:rgba(11,42,91,.7);font-size:13px}
+.st.w{background:#FFFFFF;color:#C8102E;border:1px solid #C8102E}
+.parte{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;background:#F4F2EC;border:1px solid #0B2A5B;font-size:11.5px;font-weight:700;vertical-align:1px}
+.dash{background:#FFFFFF;border:1px solid rgba(11,42,91,.15);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.dash[hidden]{display:none}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.dhead h3{margin:0;font-size:18px;color:#0B2A5B}
+.dact{display:flex;gap:8px;flex-wrap:wrap}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+.dbox{border:1px solid rgba(11,42,91,.15);border-radius:10px;padding:12px 14px}
+.dbox h4{margin:0 0 10px;font-size:14px;color:#0B2A5B}
+.hb{display:grid;grid-template-columns:160px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:5px 0;color:#0B2A5B}
+.hb .tr{height:14px;background:#F4F2EC;border-radius:7px;overflow:hidden;display:flex}
+.hb .tr i{display:block;height:100%;background:#0B2A5B}
+.hb .tr i.br{background:#C8102E}
+.hb b{text-align:right}
+.hb.vide{opacity:.45}
+button.hb{width:100%;border:0;background:transparent;padding:2px 0;font:inherit;font-size:13px;color:#0B2A5B;cursor:pointer;text-align:left;border-radius:6px}
+button.hb:hover{background:#F4F2EC}
+.leg{display:flex;gap:14px;font-size:12.5px;margin-top:8px;color:#0B2A5B}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#0B2A5B;margin-right:5px;vertical-align:-1px}
+.leg i.br{background:#C8102E}
+.dprint{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid rgba(11,42,91,.12);font-size:14px;color:#0B2A5B}
+.dprint select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;font-size:14px}
+#pNb{font-size:13px;color:rgba(11,42,91,.75)}
+.wbt{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.b.fin{background:#1f7a3a;border-color:#1f7a3a;color:#fff}.b.fin:hover{background:#17602d}
+/* v94 : langue, mode sombre et déconnexion en icônes, dans le bandeau bleu en haut à droite */
+header.top{position:relative}
+.hact{display:flex;align-items:center;gap:8px;align-self:flex-start;margin-left:auto;order:9}
+.hbtn{all:unset;box-sizing:border-box;cursor:pointer;width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#FFFFFF;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.hbtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hbtn.out{background:#C8102E;border-color:#C8102E}
+.hbtn.out:hover{background:#A50D26;border-color:#FFFFFF}
+.hbtn:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.hact{position:absolute;top:14px;right:18px;margin:0}
+@media(min-width:900px){.hwrap .ref{margin-right:150px}}
+@media(max-width:520px){.hbtn,.langsw.icone button,.langsw.icone .themesw{width:38px!important;height:38px!important}}
+@media print{.hact{display:none!important}}
+</style>
+</head>
+<body class="mode-list">
+<div id="chargement">Chargement de la grille DEF…</div>
+<header class="top"><div class="hwrap">
+{{LOGO}}
+<span class="hsep" aria-hidden="true"></span>
+<div class="t">
+<h1>Grille nationale de diagnostic initial</h1>
+<small class="dir">Direction de l'Enseignement Fondamental (DEF) · 101 écoles à transformer en EFACAP</small></div>
+<div class="ref">N° de fiche : <b id="fiche">-</b><br>Créée le : <span id="cree">-</span></div>
+<div class="hact"><span data-lang-switch class="icone"></span><button class="hbtn out" type="button" id="bOut" title="Déconnexion" aria-label="Déconnexion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg></button></div>
+</div></header>
+
+<div class="bar"><div class="bwrap">
+<span class="who" id="who"></span>
+<div class="prog"><span id="pct">0 %</span><div class="track"><i id="pbar"></i></div><span id="saveSt" class="savest ed"></span></div>
+<span class="grp ls">
+<button class="b p" type="button" id="bNew" hidden>+ Nouvelle fiche DEF</button>
+<button class="b" type="button" id="bBlank" hidden title="Télécharger la grille DEF vierge (PDF à imprimer)">Fiche vierge</button>
+<span class="rech" id="rechW" hidden><input type="search" id="rechC" placeholder="Code de l'école" aria-label="Code de l'école du brouillon à rechercher" autocomplete="off" spellcheck="false"><button class="b p" type="button" id="rechGo" title="Rechercher les brouillons DEF de cette école"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Rechercher un brouillon</button></span>
+</span>
+<span class="grp ed">
+<button class="b" type="button" id="bPdf" title="Voir ou imprimer le PDF de cette fiche">PDF</button>
+<button class="b ico" type="button" id="bClose" title="Fermer la fiche" aria-label="Fermer la fiche"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</span>
+<button class="b" type="button" id="bMonTB" hidden title="Mon tableau de bord : mes fiches, ce qu'il me reste à faire, mon activité"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mon tableau de bord</button>
+<button class="b grl" type="button" id="bDgsAller" hidden title="Ouvrir la grille d'évaluation DGS">Grille DGS</button>
+<button class="b grl actif" type="button" id="bDefIci" hidden aria-current="page" title="Ouvrir la grille DEF - diagnostic des 101 écoles EFACAP">Grille DEF</button>
+<button class="b ico grl" type="button" id="bDgs" hidden title="Fermer la grille DEF et revenir à la grille DGS" aria-label="Fermer la grille DEF et revenir à la grille DGS"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<nav class="steps ed" id="steps" aria-label="Étapes de la fiche DEF"></nav></div>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+{{CFM}}
+<div id="ldBar" aria-hidden="true"><i></i></div>
+<div id="ldPill" role="status" aria-live="polite" hidden><span class="spin"></span><span id="ldTxt">Chargement des données…</span></div>
+
+<section id="list" aria-labelledby="lT">
+<div class="lh"><div><h2 id="lT">Fiches DEF</h2><p id="lCount">Chargement…</p></div>
+<div class="filt"><input type="search" id="lQ" placeholder="Rechercher : école, code, commune, N°…" aria-label="Rechercher une fiche DEF">
+<select id="lS" aria-label="Filtrer par statut"><option value="">Toutes</option><option value="Brouillon">Brouillons</option><option value="En attente">En attente</option><option value="Terminée">Terminées</option></select></div></div>
+<div class="dash" id="dash" hidden>
+<div class="dhead"><h3>Tableau de bord DEF</h3>
+<div class="dact"><button class="b" type="button" id="bRap" title="Rapport des fiches DEF : afficher, voir en PDF, imprimer">Rapport DEF</button>
+<button class="b" type="button" id="bRapG" title="Rapport général des fiches DGS et DEF : afficher, voir en PDF, imprimer">Rapport DGS + DEF</button>
+<button class="b" type="button" id="bXls" title="Toutes les fiches DEF dans un fichier Excel">Exporter en Excel</button></div></div>
+<div class="kpis" id="dK"></div>
+<div class="dgrid"><div class="dbox"><h4>Fiches par département</h4><div id="dDep"></div></div>
+<div class="dbox"><h4>Notes moyennes par domaine (I.1 à I.6, échelle 0 à 3)</h4><div id="dNotes"></div><h4 style="margin-top:14px">Avis technique (P5)</h4><div id="dAvis"></div></div></div>
+<div class="dprint"><b>Impression groupée :</b>
+<select id="pSt" aria-label="Fiches à imprimer"><option value="Terminée">Fiches terminées</option><option value="Brouillon">Brouillons</option><option value="">Toutes les fiches</option></select>
+<select id="pDep" aria-label="Département"><option value="">Tous les départements</option></select>
+<button class="b p" type="button" id="bLot">Imprimer en un seul PDF</button><span id="pNb"></span></div>
+</div>
+<div class="rechres" id="rechRes" hidden></div>
+<div class="lst" id="lBox"></div>
+<p class="note" id="lRights"></p>
+<p class="note">Grille nationale de diagnostic initial des 101 écoles destinées à devenir EFACAP (MENFP · DEF). Les fiches sont enregistrées dans la base de données du serveur (table « fiches », grille DEF).</p>
+</section>
+
+<main>
+<div class="dirinfo" id="dirInfo" hidden></div>
+<form id="F" novalidate autocomplete="off"></form>
+<div class="wnav"><button class="b" type="button" id="wPrev">← Retour</button><span id="wPos">Étape 1</span><span class="wbt"><button class="b fin" type="button" id="wFin" hidden>✓ Terminer la fiche</button><button class="b p" type="button" id="wNext">Suivant →</button></span></div>
+</main>
+<footer></footer>
+{{XLSX}}
+{{JSPDF}}
+<script>
+{
+'use strict';
+const $=s=>document.querySelector(s),F=$('#F');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const VERSION='67';
+const ARMOIRIES='{{ARMOIRIES}}';
+/* ======================================================================
+   GRILLE NATIONALE DE DIAGNOSTIC INITIAL DES 101 ÉCOLES À TRANSFORMER EN EFACAP (MENFP · DEF)
+   Type de réponse : txt (texte long) · line (texte court) · int (entier) · date · tri (Oui / Non / À vérifier + précision)
+   note (0 à 3) · radio · checks · duo (deux entiers) · gf (garçons / filles par cycle) · action (plan d'action)
+   ====================================================================== */
+const TRI=['Oui','Non','À vérifier'],NOTE=['0','1','2','3'],NOTE_L={0:'inexistant',1:'insuffisant',2:'partiel',3:'fonctionnel'};
+const CYCLES=['Préscolaire','1er cycle','2e cycle','3e cycle'];
+/* v93 : listes de choix de la grille révisée */
+const slugT=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const DISC=['Français','Créole','Mathématiques','Sciences expérimentales','Sciences sociales','Anglais','Espagnol','Éducation physique','Arts','Informatique'];
+const FONCTIONS=['Directeur(trice)','Directeur(trice) adjoint(e)','Censeur','Enseignant(e)','Secrétaire','Conseiller(ère) pédagogique','Inspecteur(trice)','Membre du comité de gestion','Autre (à préciser)'];
+const NIV_DIFF=['Faible','Moyenne','Élevée'];
+const POSTE_MAX=20;
+const tranche=t=>t===''||t==null||isNaN(t)?'':t>=90?'90 % et plus':t>=75?'75 à 89 %':t>=50?'50 à 74 %':'Moins de 50 %';
+const S=[
+ {id:'s0',b:'0',t:'Informations générales',ident:1,q:[
+  {c:'0.1',l:'Code unique de la fiche',t:'code'},
+  {c:'0.2',l:'Date de visite et équipe de collecte',t:'visite'},
+  {c:'0.3',l:'Répondant : nom, prénom et fonction',t:'grp',f:[{k:'nom',l:'Nom',t:'line'},{k:'prenom',l:'Prénom',t:'line'},{k:'fonction',l:'Fonction',t:'sel',o:FONCTIONS},{k:'fonction_autre',l:'Si « Autre », préciser la fonction',t:'line'}]}]},
+ {id:'sA',b:'A',t:'Identification, statut et couverture territoriale',q:[
+  {c:'A.1',l:'Nombre total d\'écoles dans la zone EFA',t:'int'},
+  {c:'A.2',l:'Distance et temps moyen d\'accès des écoles associées',t:'grp',f:[
+   {k:'distance',l:'Distance moyenne jusqu\'aux écoles associées',t:'radio',o:['Moins de 1 km','1 à 5 km','5 à 10 km','Plus de 10 km']},
+   {k:'temps',l:'Temps moyen d\'accès',t:'radio',o:['Moins de 15 min','15 à 30 min','30 min à 1 h','Plus de 1 h']},
+   {k:'moyens',l:'Moyens d\'accès (plusieurs choix possibles)',t:'checks',o:['À pied','Moto','Voiture','Bateau','Animal']},
+   {k:'route',l:'État de la route',t:'radio',o:['Bon','Moyen','Mauvais']},
+   {k:'pluie',l:'Accessible en saison pluvieuse',t:'radio',o:['Oui','Non','Partiellement']}]}]},
+ {id:'sB',b:'B',t:'Situation pédagogique et effectifs scolaires',q:[
+  {c:'B.1',l:'Classes ouvertes : préscolaire ; 1er cycle ; 2e cycle ; 3e cycle',t:'checks',o:CYCLES},
+  {c:'B.2',l:'Effectif élèves : garçons / filles par cycle',t:'gf'},
+  {c:'B.3',l:'Effectifs enseignants par cycle et par discipline',t:'ens'},
+  {c:'B.4',l:'Nombre de divisions, classes multigrades et ratio élèves/salle',t:'txt'},
+  {c:'B.5',l:'Taux de présence des élèves et des enseignants (période observée)',t:'presence',aide:'Saisissez le nombre de présents : le taux et la tranche sont calculés automatiquement à partir des effectifs B.2 (élèves) et B.3 (enseignants).'},
+  {c:'B.6',l:'Résultats aux examens officiels de 9e année fondamentale (9e AF)',t:'grp',f:[{k:'annee',l:'Année de l\'examen',t:'int',ml:4},{k:'inscrits',l:'Élèves inscrits',t:'int'},{k:'presentes',l:'Élèves présentés',t:'int'},{k:'admis',l:'Élèves admis',t:'int'},{k:'taux',l:'Taux de réussite (calculé)',t:'calc',suf:'%'}],aide:'Taux de réussite = admis ÷ présentés × 100 (calculé automatiquement).'},
+  {c:'B.7',l:'Difficultés principales des élèves : français, mathématiques, sciences',t:'diff',o:['Français','Mathématiques','Sciences']},
+  {c:'B.8',l:'Dispositifs de remédiation existants et bénéficiaires',t:'txt'},
+  {c:'B.9',l:'Disponibilité et utilisation des programmes et manuels',t:'txt'},
+  {c:'B.10',l:'Besoins pédagogiques signalés par le directeur et les enseignants',t:'txt'}]},
+ {id:'sC',b:'C',t:'Ressources humaines et gestion',q:[
+  {c:'C.1',l:'Directeur de l\'école : nom, contact, statut, profil et ancienneté',t:'grp',f:[
+   {k:'nom',l:'Nom',t:'line'},{k:'prenom',l:'Prénom',t:'line'},{k:'tel',l:'Téléphone',t:'tel'},{k:'email',l:'E-mail',t:'email'},
+   {k:'statut',l:'Statut',t:'radio',o:['Titulaire','Contractuel(le)','Intérimaire','Bénévole']},
+   {k:'profil',l:'Profil (diplôme le plus élevé)',t:'sel',o:['Normalien(ne)','Licence en sciences de l\'éducation','Autre licence','Master','Autre']},
+   {k:'anciennete',l:'Ancienneté comme directeur (années)',t:'int',ml:2,suf:'ans'}]},
+  {c:'C.2',l:'Personnel administratif : secrétaire, comptabilité, autres',t:'postes',o:[['secretaire','Secrétaire'],['comptable','Comptable'],['econome','Économe'],['censeur','Censeur'],['surveillant','Surveillant(e)'],['autre','Autre poste',1]],aide:'Saisissez le nombre de personnes pour chaque poste : autant de cases « Nom complet » apparaissent.'},
+  {c:'C.3',l:'Personnel de soutien : sécurité, entretien, cantine',t:'postes',o:[['securite','Agent(e) de sécurité'],['entretien','Agent(e) d\'entretien'],['cantine','Personnel de cantine']],aide:'Saisissez le nombre de personnes pour chaque poste : autant de cases « Nom complet » apparaissent.'},
+  {c:'C.4',l:'Enseignants qualifiés / titulaires du permis ou justificatifs',t:'grp',f:[{k:'total',l:'Nombre total d\'enseignants',t:'int'},{k:'permis',l:'Titulaires du permis d\'enseigner',t:'int'},{k:'normaliens',l:'Diplômés d\'une école normale',t:'int'},{k:'sans',l:'Sans justificatif de qualification',t:'int'}]},
+  {c:'C.5',l:'Besoins de formation initiale et continue par discipline (rubrique retirée)',t:'retire'},
+  {c:'C.6',l:'Équipe de pilotage locale et réunions pédagogiques',t:'grp',f:[{k:'existe',l:'Équipe de pilotage en place',t:'radio',o:['Oui','Non']},{k:'membres',l:'Nombre de membres',t:'int',ml:3},{k:'frequence',l:'Fréquence des réunions pédagogiques',t:'radio',o:['Hebdomadaire','Mensuelle','Trimestrielle','Rarement','Jamais']}]},
+  {c:'C.7',l:'Registres de personnel et documents administratifs à jour',t:'grp',f:[{k:'personnel',l:'Registre du personnel',t:'tri'},{k:'appel',l:'Registre d\'appel des élèves',t:'tri'},{k:'dossiers',l:'Dossiers individuels du personnel',t:'tri'},{k:'preparations',l:'Cahiers de préparation des enseignants',t:'tri'},{k:'pv',l:'Procès-verbaux des réunions',t:'tri'}]}]},
+ {id:'sD',b:'D',t:'Infrastructures, foncier et possibilités d\'extension',q:[
+  {c:'D.1',l:'Propriété / occupation du terrain ; titre ou pièce justificative',t:'txt'},
+  {c:'D.2',l:'Superficie du site et surface disponible pour extension (m²)',t:'duo',o:['Superficie du site (m²)','Surface disponible pour extension (m²)']},
+  {c:'D.3',l:'Nombre de bâtiments ; état général et année de construction',t:'txt'},
+  {c:'D.4',l:'Salles de classe : disponibles / fonctionnelles / à réhabiliter',t:'trio',o:['Disponibles','Fonctionnelles','À réhabiliter']},
+  {c:'D.5',l:'Bureaux direction, salle enseignants et locaux administratifs',t:'txt'},
+  {c:'D.6',l:'Bibliothèque / salle de lecture / laboratoire / dépôt',t:'txt'},
+  {c:'D.7',l:'Eau potable : source, stockage, capacité et fonctionnalité',t:'txt'},
+  {c:'D.8',l:'Sanitaires : nombre de cabines, séparation filles/garçons, accessibilité',t:'txt'},
+  {c:'D.9',l:'Électricité : réseau / groupe / batteries / panneaux solaires',t:'txt'},
+  {c:'D.10',l:'Mobilier scolaire : places disponibles et déficit estimé',t:'txt'},
+  {c:'D.11',l:'Clôture, accès, sécurité du site et prévention des risques',t:'txt'},
+  {c:'D.12',l:'Réparations urgentes et risques structurels observés',t:'txt'},
+  {c:'D.13',l:'Accessibilité pour personnes à mobilité réduite',t:'txt'}]},
+ {id:'sE',b:'E',t:'Équipements et connectivité',q:[
+  {c:'E.1',l:'Ordinateurs fixes : nombre total / fonctionnel',t:'duo',o:['Total','Fonctionnels']},
+  {c:'E.2',l:'Ordinateurs portables ou tablettes : total / fonctionnel',t:'duo',o:['Total','Fonctionnels']},
+  {c:'E.3',l:'Imprimante, photocopieur, scanner : total / fonctionnel',t:'duo',o:['Total','Fonctionnels']},
+  {c:'E.4',l:'Vidéoprojecteur, écran, sonorisation : total / fonctionnel',t:'duo',o:['Total','Fonctionnels']},
+  {c:'E.5',l:'Connexion Internet : opérateur et stabilité',t:'grp',f:[{k:'operateur',l:'Opérateur principal',t:'radio',o:['Natcom','Digicel','Starlink','Aucune connexion']},{k:'stabilite',l:'Stabilité de la connexion',t:'radio',o:['Stable','Moyenne','Instable']}]},
+  {c:'E.6',l:'Équipements pour visioconférence / formation hybride',t:'txt'},
+  {c:'E.7',l:'Dispositifs de stockage et protection des données',t:'txt'},
+  {c:'E.8',l:'Disponibilité des consommables et budget de maintenance',t:'txt'}]},
+ {id:'sF',b:'F',t:'Réseau d\'écoles associées et encadrement de proximité',q:[
+  {c:'F.1',l:'Nombre d\'écoles associées identifiées / à identifier',t:'duo',o:['Identifiées','À identifier']},
+  {c:'F.2',l:'Liste nominative annexée avec code, commune, effectifs',t:'txt',aide:'Voir aussi l\'Annexe 2 (cartographie des écoles associées).'},
+  {c:'F.3',l:'Cartographie des trajets et contraintes d\'accès / sécurité',t:'txt'},
+  {c:'F.4',l:'Nombre d\'enseignants potentiellement accompagnés',t:'int'},
+  {c:'F.5',l:'Visites pédagogiques réalisées durant les 12 derniers mois',t:'txt'},
+  {c:'F.6',l:'Personnel capable d\'assurer observation et rétroaction de classe',t:'txt'},
+  {c:'F.7',l:'Réunions de réseau / communautés de pratiques existantes',t:'txt'},
+  {c:'F.8',l:'Espace et capacité d\'accueil pour les formations présentielles',t:'txt'},
+  {c:'F.10',l:'Priorités d\'appui par école associée',t:'txt'}]},
+ {id:'sG',b:'G',t:'Préparation à la formation continue hybride',q:[
+  {c:'G.1',l:'Salle adaptée pour recevoir une session de formation',t:'tri'},
+  {c:'G.2',l:'Alimentation électrique fiable pendant les formations',t:'tri'},
+  {c:'G.3',l:'Connexion suffisante et matériel audiovisuel disponible',t:'tri'},
+  {c:'G.4',l:'Personnel référent numérique identifié',t:'tri'},
+  {c:'G.5',l:'Possibilité de former les enseignants des écoles associées',t:'tri'},
+  {c:'Gx.1',l:'Nombre estimé d\'enseignants à former sur 12 mois',t:'int'},
+  {c:'Gx.2',l:'Thèmes prioritaires : lecture / langues / mathématiques / sciences / évaluation',t:'checks',o:['Lecture','Langues','Mathématiques','Sciences','Évaluation']},
+  {c:'Gx.3',l:'Modalité réalisable : présentiel / distanciel / mixte',t:'radio',o:['Présentiel','Distanciel','Mixte']},
+  {c:'Gx.4',l:'Appui complémentaire requis (connectivité, équipements, tutorat)',t:'txt'}]},
+ {id:'sH',b:'H',t:'Gouvernance, partenariats et fonctionnement',q:[
+  {c:'H.1',l:'Projet d\'établissement ou plan d\'amélioration disponible',t:'tri'},
+  {c:'H.2',l:'Comité de gestion / conseil d\'école actif',t:'tri'},
+  {c:'H.3',l:'Registre de suivi pédagogique et tableaux de bord disponibles',t:'tri'},
+  {c:'H.4',l:'Convention ou protocole DDE-école existant',t:'tri'},
+  {c:'H.5',l:'Mécanisme de gestion et entretien des équipements',t:'tri'},
+  {c:'H.6',l:'Relations avec collectivités / associations de parents documentées',t:'tri'},
+  {c:'Hx.1',l:'Principaux partenaires et contributions',t:'txt'},
+  {c:'Hx.2',l:'Budget de fonctionnement connu et sources de financement',t:'txt'},
+  {c:'Hx.3',l:'Contraintes majeures de fonctionnement',t:'txt'},
+  {c:'Hx.4',l:'Engagements proposés de la DDE, du directeur et de l\'EFACAP',t:'txt'}]},
+ {id:'sI',b:'I',t:'Diagnostic des écarts et plan de mise à niveau',echelle:1,q:[
+  {c:'I.1',l:'Locaux et infrastructure / possibilité d\'extension',t:'note'},
+  {c:'I.2',l:'Ressources humaines et conseillers pédagogiques',t:'note'},
+  {c:'I.3',l:'Matériel pédagogique et numérique',t:'note'},
+  {c:'I.4',l:'Couverture et organisation des écoles associées',t:'note'},
+  {c:'I.5',l:'Capacité d\'encadrement et de formation hybride',t:'note'},
+  {c:'I.6',l:'Gestion, données et maintenance',t:'note'},
+  {c:'P1',l:'Action prioritaire 1 / responsable / échéance / coût estimatif',t:'action'},
+  {c:'P2',l:'Action prioritaire 2 / responsable / échéance / coût estimatif',t:'action'},
+  {c:'P3',l:'Action prioritaire 3 / responsable / échéance / coût estimatif',t:'action'},
+  {c:'P4',l:'Risque bloquant / mesure d\'atténuation',t:'txt'},
+  {c:'P5',l:'Avis technique : prêt pour première phase / à renforcer / travaux lourds',t:'radio',o:['Phase initiale','Renforcement','Travaux lourds']}]},
+ {id:'sJ',b:'J',t:'Pièces justificatives et validation',q:[
+  {c:'J.1',l:'Photographies géolocalisées des bâtiments et des salles',t:'tri'},
+  {c:'J.2',l:'Liste du personnel et pièces de qualification consultées',t:'tri'},
+  {c:'J.3',l:'Plan du site et preuves de disponibilité du terrain',t:'tri'},
+  {c:'J.4',l:'Inventaire du matériel et état de fonctionnement',t:'tri'},
+  {c:'J.5',l:'Liste et carte des écoles associées',t:'tri'},
+  {c:'J.6',l:'Derniers résultats d\'apprentissage disponibles',t:'tri'},
+  {c:'J.7',l:'Estimation des besoins et travaux prioritaires',t:'tri'}]}
+];
+/* Annexes (fiches à dupliquer) */
+const ANN1=[['nom','Nom / fonction / profil académique / qualification','txt'],['statut','Statut / date de nomination ou contrat / temps de travail','txt'],['zone','École ou zone couverte / matières ou classes','txt'],['besoins','Besoins de formation et remarques','txt']];
+const ANN2=[['ecole','EA-01 · École / code SIGE / statut public-privé','line'],['adresse','EA-02 · Adresse / BDS / distance et accès','line'],['effectifs','EA-03 · Effectif élèves / enseignants / cycles','line'],['besoins','EA-04 · Besoins pédagogiques / dernière visite','txt']];
+const ANN_MAX=40;
+const slugC=c=>c.toLowerCase().replace(/\./g,'_');
+const nomQ=c=>'d_'+slugC(c);
+const AVEC_SOURCE=q=>!['tri','note','action','radio','visite','code','retire'].includes(q.t)&&!/^0/.test(q.c)&&!/^P/.test(q.c);
+/* v93 : types en cases - la clé simple (ex. d_b_3) garde l'ancienne réponse libre, affichée en lecture seule */
+const COMPOSES=['grp','ens','presence','diff','postes','retire'];
+const POSTES=[];   // bases des postes (C.2, C.3) : d_c_2_secretaire → quantité d_c_2_secretaire_q et noms d_c_2_secretaire_1…
+/* ===== Départements → communes → sections communales (même liste que la grille DGS) ===== */
+const GEO={{GEO}};
+const DEPTS=Object.keys(GEO).sort((a,b)=>a.localeCompare(b,'fr'));
+const AUTRE='Autre (à préciser)';
+
+/* ===== Construction du formulaire ===== */
+const opt=(o,v,ph)=>'<option value="">'+esc(ph)+'</option>'+o.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('');
+const aide=(n,src,txt)=>'<div class="aide">'+(src?'<select name="'+n+'_src" aria-label="Source de l\'information"><option value="">Source…</option><option>Observé</option><option>Déclaré</option><option>Document vérifié</option></select>':'')+(txt?'<button type="button" data-so="'+n+'" title="Sans objet">S.O.</button><button type="button" data-nd="'+n+'" title="Donnée non disponible">N.D.</button>':'')+'</div>';
+const ia=(nm,lab,ml,extra)=>'<input type="text" class="int" data-int="1" inputmode="numeric" maxlength="'+(ml||6)+'" id="'+nm+'" name="'+nm+'" aria-label="'+esc(lab)+'"'+(extra||'')+'>';
+const sousChamp=(n,s)=>{const nm=n+'_'+s.k,lb='<label for="'+nm+'">'+esc(s.l)+'</label>';
+ switch(s.t){
+  case 'int':return '<div class="sf">'+lb+'<div class="pre">'+ia(nm,s.l,s.ml)+(s.suf?'<span>'+esc(s.suf)+'</span>':'')+'</div></div>';
+  case 'calc':return '<div class="sf">'+lb+'<div class="pre"><input type="text" class="calc" readonly tabindex="-1" id="'+nm+'" name="'+nm+'">'+(s.suf?'<span>'+esc(s.suf)+'</span>':'')+'</div></div>';
+  case 'tel':return '<div class="sf">'+lb+'<div class="pre"><span>+509</span><input type="text" data-int="1" inputmode="tel" maxlength="8" id="'+nm+'" name="'+nm+'" placeholder="8 chiffres"></div></div>';
+  case 'email':return '<div class="sf">'+lb+'<input type="text" inputmode="email" autocomplete="email" id="'+nm+'" name="'+nm+'" placeholder="nom@exemple.com"></div>';
+  case 'sel':return '<div class="sf">'+lb+'<select id="'+nm+'" name="'+nm+'">'+opt(s.o,'','- Choisir -')+'</select></div>';
+  case 'radio':case 'tri':case 'checks':{const o=s.t==='tri'?TRI:s.o,ty=s.t==='checks'?'checkbox':'radio';return '<div class="sf full"><span class="sl">'+esc(s.l)+'</span><div class="opts" role="group" aria-label="'+esc(s.l)+'">'+o.map(v=>'<label><input type="'+ty+'" name="'+nm+'" value="'+esc(v)+'">'+esc(v)+'</label>').join('')+'</div></div>'}
+  default:return '<div class="sf'+(s.full?' full':'')+'">'+lb+'<input type="text" id="'+nm+'" name="'+nm+'"></div>'}};
+const ancien=n=>'<div class="ancien" data-anc="'+n+'" hidden><b>Réponse saisie avant la révision de la grille (lecture seule) :</b><span></span></div><input type="hidden" name="'+n+'">';
+const champQ=q=>{const n=nomQ(q.c);let h='';
+ switch(q.t){
+  case 'code':h='<input type="text" name="'+n+'" readonly class="calc" aria-label="'+esc(q.c+' '+q.l)+'" placeholder="Attribué automatiquement (département et nom de l\'école)"><small class="auto">Généré par la plateforme : DEF - département - initiales de l\'école - numéro national (ex. DEF-CEN-ENH-012). Il ne change plus ensuite.</small>';break;
+  case 'grp':h='<div class="g2">'+q.f.map(s=>sousChamp(n,s)).join('')+'</div>'+aide(n,AVEC_SOURCE(q),0)+ancien(n);break;
+  case 'ens':h='<table class="gf ens"><thead><tr><th>Cycle</th><th>Hommes</th><th>Femmes</th><th>Total</th></tr></thead><tbody>'+CYCLES.map((c,i)=>'<tr><td>'+c+'</td><td>'+ia(n+'_'+(i+1)+'_h',c+' : enseignants hommes',4)+'</td><td>'+ia(n+'_'+(i+1)+'_f',c+' : enseignantes femmes',4)+'</td><td class="tot" data-tot="'+n+'_'+(i+1)+'"></td></tr>').join('')+'</tbody><tfoot><tr><th>Total</th><td data-tot="'+n+'_h"></td><td data-tot="'+n+'_f"></td><td data-tot="'+n+'_t"></td></tr></tfoot></table>'
+   +'<div class="sub2">Nombre d\'enseignants par discipline</div><div class="g3">'+DISC.map(d=>{const nm=n+'_disc_'+slugT(d);return '<div><label for="'+nm+'">'+esc(d)+'</label>'+ia(nm,'Enseignants de '+d,3)+'</div>'}).join('')+'</div>'+aide(n,AVEC_SOURCE(q),0)+ancien(n);break;
+  case 'presence':{const L=[['el_g','Élèves garçons'],['el_f','Élèves filles'],['el','Total élèves'],['ens','Enseignants']];
+   h='<div class="g2"><div class="sf full"><label for="'+n+'_periode">Période observée</label><input type="text" id="'+n+'_periode" name="'+n+'_periode" placeholder="ex. du 3 au 7 mars 2027"></div></div>'
+   +'<table class="gf pres"><thead><tr><th></th><th>Inscrits</th><th>Présents</th><th>Taux de présence</th><th>Tranche</th></tr></thead><tbody>'
+   +L.map(([k,l])=>'<tr><td>'+l+'</td><td class="ins" data-ins="'+n+'_'+k+'">-</td><td>'+(k==='el'?'<b data-ins="'+n+'_pres_el">-</b>':ia(n+'_'+k,l+' présents',5))+'</td><td><input type="text" class="calc" readonly tabindex="-1" name="'+n+'_taux_'+k+'" aria-label="Taux de présence : '+l+'"></td><td><input type="text" class="calc" readonly tabindex="-1" name="'+n+'_tr_'+k+'" aria-label="Tranche : '+l+'"></td></tr>').join('')
+   +'</tbody></table><div class="alerte" id="'+n+'_alerte" hidden></div>'+aide(n,AVEC_SOURCE(q),0)+ancien(n);break}
+  case 'diff':h=q.o.map(m=>'<div class="dm"><label class="chk"><input type="checkbox" name="'+n+'_mat" value="'+esc(m)+'">'+esc(m)+'</label><div class="opts niv" role="group" aria-label="Niveau de difficulté en '+esc(m)+'"><span>Niveau de difficulté :</span>'+NIV_DIFF.map(v=>'<label><input type="radio" name="'+n+'_niv_'+slugT(m)+'" value="'+v+'">'+v+'</label>').join('')+'</div></div>').join('')
+   +'<div class="g2"><div class="sf full"><label for="'+n+'_p">Précisions (classes ou compétences concernées)</label><input type="text" id="'+n+'_p" name="'+n+'_p"></div></div>'+aide(n,AVEC_SOURCE(q),0)+ancien(n);break;
+  case 'postes':h=q.o.map(([k,l,autre])=>{const b=n+'_'+k;POSTES.push(b);return '<div class="poste" data-poste="'+b+'"><div class="ph"><b>'+esc(l)+'</b>'+(autre?'<input type="text" name="'+b+'_lib" placeholder="Préciser le poste" aria-label="Préciser l\'autre poste">':'')+'<label for="'+b+'_q">Nombre</label>'+ia(b+'_q','Nombre : '+l,2,' data-q="'+b+'"')+'</div><div class="noms" id="noms_'+b+'"></div></div>'}).join('')+aide(n,AVEC_SOURCE(q),0)+ancien(n);break;
+  case 'retire':h=ancien(n);break;
+  case 'txt':h='<textarea name="'+n+'" rows="2" aria-label="'+esc(q.c+' '+q.l)+'"></textarea>'+aide(n,AVEC_SOURCE(q),1);break;
+  case 'line':h='<input type="text" name="'+n+'" aria-label="'+esc(q.c+' '+q.l)+'">'+aide(n,AVEC_SOURCE(q),1);break;
+  case 'int':h='<div class="row"><input type="text" class="int" data-int="1" inputmode="numeric" maxlength="6" name="'+n+'" aria-label="'+esc(q.c+' '+q.l)+'"'+(q.max?' data-max="'+q.max+'"':'')+'>'+(q.suf?'<span class="suf">'+esc(q.suf)+'</span>':'')+'</div>'+aide(n,AVEC_SOURCE(q),0);break;
+  case 'visite':h='<div class="duo2"><div><label for="'+n+'_date">Date de visite</label><input type="date" id="'+n+'_date" name="'+n+'_date"></div><div><label for="'+n+'_equipe">Équipe de collecte</label><input type="text" id="'+n+'_equipe" name="'+n+'_equipe"></div></div><small class="auto">La date de visite est fixée par la plateforme à la première ouverture de la fiche par le pédagogue (seul l\'administrateur peut la corriger). Dernière mise à jour de la fiche : <b id="majFiche">-</b></small>';break;
+  case 'duo':case 'trio':h='<div class="duo2">'+q.o.map((l,i)=>'<div><label for="'+n+'_'+(i+1)+'">'+esc(l)+'</label><input type="text" class="int" data-int="1" inputmode="numeric" maxlength="7" id="'+n+'_'+(i+1)+'" name="'+n+'_'+(i+1)+'"></div>').join('')+'</div>'+aide(n,AVEC_SOURCE(q),0);break;
+  case 'gf':h='<table class="gf"><thead><tr><th>Cycle</th><th>Garçons</th><th>Filles</th></tr></thead><tbody>'+CYCLES.map((c,i)=>'<tr><td>'+c+'</td><td><input type="text" data-int="1" inputmode="numeric" maxlength="5" name="'+n+'_'+(i+1)+'_g" aria-label="'+c+' : garçons"></td><td><input type="text" data-int="1" inputmode="numeric" maxlength="5" name="'+n+'_'+(i+1)+'_f" aria-label="'+c+' : filles"></td></tr>').join('')+'</tbody></table>'+aide(n,AVEC_SOURCE(q),0);break;
+  case 'tri':h='<div class="opts" role="group" aria-label="'+esc(q.c)+'">'+TRI.map(v=>'<label><input type="radio" name="'+n+'" value="'+v+'">'+v+'</label>').join('')+'</div><input type="text" name="'+n+'_p" placeholder="Précision" aria-label="'+esc(q.c)+' : précision">';break;
+  case 'note':h='<div class="opts" role="group" aria-label="'+esc(q.c)+'">'+NOTE.map(v=>'<label title="'+NOTE_L[v]+'"><input type="radio" name="'+n+'" value="'+v+'">'+v+' - '+NOTE_L[v]+'</label>').join('')+'</div>';break;
+  case 'radio':h='<div class="opts" role="group" aria-label="'+esc(q.c)+'">'+q.o.map(v=>'<label><input type="radio" name="'+n+'" value="'+esc(v)+'">'+esc(v)+'</label>').join('')+'</div>';break;
+  case 'checks':h='<div class="opts" role="group" aria-label="'+esc(q.c)+'">'+q.o.map(v=>'<label><input type="checkbox" name="'+n+'" value="'+esc(v)+'">'+esc(v)+'</label>').join('')+'</div>'+aide(n,AVEC_SOURCE(q),0);break;
+  case 'action':h='<div class="act4"><div><label for="'+n+'_action">Action</label><input type="text" id="'+n+'_action" name="'+n+'_action"></div><div><label for="'+n+'_resp">Responsable</label><input type="text" id="'+n+'_resp" name="'+n+'_resp"></div><div><label for="'+n+'_ech">Échéance</label><input type="date" id="'+n+'_ech" name="'+n+'_ech"></div><div><label for="'+n+'_cout">Coût estimatif (HTG)</label><input type="text" data-int="1" inputmode="numeric" maxlength="12" id="'+n+'_cout" name="'+n+'_cout"></div></div>';break}
+ return '<div class="q'+(q.t==='retire'?' retire cache':'')+'" data-c="'+esc(q.c)+'" data-n="'+n+'"><span class="code">'+esc(q.c)+'</span><div><div class="ql">'+esc(q.l)+'</div><div class="qr">'+h+(q.aide?'<small class="hint1">'+esc(q.aide)+'</small>':'')+'</div></div></div>'};
+const ident=()=>'<div class="ident"><h3>École diagnostiquée</h3><div class="grid">'
+ +'<div class="f"><label for="departement" class="req">a) Département</label><select id="departement" name="departement">'+opt(DEPTS,'','- Choisir -')+'</select></div>'
+ +'<div class="f"><label for="commune" class="req">b) Commune</label><select id="commune" name="commune" disabled><option value="">- Choisir d\'abord le département -</option></select></div>'
+ +'<div class="f" hidden><label for="commune_autre">Préciser la commune</label><input type="text" id="commune_autre" name="commune_autre"></div>'
+ +'<div class="f"><label for="section_communale">c) Section communale</label><select id="section_communale" name="section_communale" disabled><option value="">- Choisir d\'abord la commune -</option></select></div>'
+ +'<div class="f" hidden><label for="section_autre">Préciser la section communale</label><input type="text" id="section_autre" name="section_autre"></div>'
+ +'<div class="f full"><label for="adresse">d) Adresse / localité</label><input type="text" id="adresse" name="adresse"></div>'
+ +'<div class="f full"><label for="nom_etab" class="req">e) Nom de l\'école</label><input type="text" id="nom_etab" name="nom_etab"></div>'
+ +'<div class="f"><label for="code_ecole">f) Code de l\'école (SIGE)</label><input type="text" id="code_ecole" name="code_ecole"></div>'
+ +'</div></div>';
+const ECHELLE='<p class="echelle"><b>Notation indicative par domaine :</b> 0 = inexistant ; 1 = insuffisant ; 2 = partiel ; 3 = fonctionnel. Cette échelle sert à comparer les écarts ; ce n\'est pas une décision d\'accréditation ni un seuil national validé.</p>';
+const METHODE='<p class="methode"><b>Méthode de collecte :</b> distinguer « observé », « déclaré » et « document vérifié » (liste « Source »). Les rubriques non applicables portent « S.O. » et les données indisponibles « N.D. » (boutons sous chaque réponse). Les noms et contacts du personnel sont conservés dans des fichiers à accès restreint.</p>';
+let html='';
+for(const sec of S){html+='<section class="card" id="'+sec.id+'"><h2><b>'+(sec.b==='0'?'IG':sec.b)+'</b> '+esc(sec.t)+'</h2><div class="body">'+(sec.id==='s0'?METHODE+ident():'')+(sec.echelle?ECHELLE:'')+sec.q.map(champQ).join('')+'</div></section>'}
+html+='<section class="card" id="sAnn"><h2><b>An</b> Annexes</h2><div class="body">'
+ +'<h3 class="sub">Annexe 1 - Fiche nominative du personnel</h3><p class="hint">Une fiche par personne : directeur d\'école, responsable EFACAP, conseillers pédagogiques, enseignants préscolaire, fondamental 1-2 et fondamental 3, personnel administratif et de soutien.</p><div id="ann1"></div><button type="button" class="b" id="ann1Add">+ Ajouter une personne</button>'
+ +'<h3 class="sub" style="margin-top:26px">Annexe 2 - Fiche de cartographie des écoles associées</h3><p class="hint">Une fiche par école associée.</p><div id="ann2"></div><button type="button" class="b" id="ann2Add">+ Ajouter une école associée</button>'
+ +'<input type="hidden" name="ann1_n" value="0"><input type="hidden" name="ann2_n" value="0"></div></section>';
+const sigBox=(k,titre,pad)=>'<div class="box" data-sig="'+k+'"><h3>'+titre+'</h3><p class="sigro" id="ro_'+k+'" hidden>Partie réservée à ce signataire : vous la voyez en lecture seule.</p><div class="grid">'
+ +'<div class="f"><label for="sig_'+k+'_nom"'+(pad?' class="req ou"':'')+'>Nom et prénom</label><input type="text" id="sig_'+k+'_nom" name="sig_'+k+'_nom"></div>'
+ +'<div class="f"><label for="sig_'+k+'_date"'+(pad?' class="req ou"':'')+'>Date</label><input type="date" id="sig_'+k+'_date" name="sig_'+k+'_date"></div></div>'
+ +(pad?'<div class="spad" id="box_'+k+'"><canvas id="pad_'+k+'" role="img" aria-label="Zone de signature électronique : '+esc(titre)+'"></canvas><span class="sph">Signez ici avec la souris, le doigt ou un stylet</span></div><div class="sprow"><button type="button" class="b" id="clr_'+k+'">Effacer la signature</button><span id="info_'+k+'" aria-live="polite"></span></div><input type="hidden" name="sig_'+k+'_img" id="sig_'+k+'_img"><input type="hidden" name="sig_'+k+'_signe_le" id="sig_'+k+'_signe_le">'+(k==='ev'?'<input type="hidden" name="cloture" id="cloture">':''):'')+'</div>';
+html+='<section class="card" id="sSig"><h2><b>✓</b> Signatures et validation</h2><div class="body"><p class="sigregle" id="sigRegle">La fiche peut être <b>enregistrée sans signature</b> (brouillon). Quand le directeur a signé, elle passe à « <b>En attente</b> ». Elle passe à « <b>Terminée</b> » seulement avec <b>les deux signatures</b> : celle du directeur <b>et</b> celle du pédagogue (enquêteur), avec le département, la commune et le nom de l\'école, <b>et</b> quand on clique sur « <b>Terminer la fiche</b> ». Signer ne termine pas la fiche : tant que personne n\'a cliqué sur ce bouton, elle reste en brouillon ou en attente et peut encore être modifiée. <b>Chaque rôle signe uniquement sa propre partie.</b></p><div class="sigs4">'
+ +sigBox('ev','Enquêteur ou enquêtrice (pédagogue DEF)',1)+sigBox('dir','Directeur ou directrice de l\'école',1)+sigBox('dde','Représentant DDE / BDS',0)+sigBox('val','Validation technique DEF / UCEFACAP',0)+'</div></div></section>';
+F.innerHTML=html;
+const COURT={s0:'Informations générales',sA:'A. Territoire',sB:'B. Pédagogie',sC:'C. Ressources humaines',sD:'D. Infrastructures',sE:'E. Équipements',sF:'F. Écoles associées',sG:'G. Formation hybride',sH:'H. Gouvernance',sI:'I. Écarts et plan',sJ:'J. Pièces justificatives'};
+const STEPS=[...S.map(s=>[s.id,COURT[s.id]]),['sAnn','Annexes'],['sSig','Signatures']];
+
+/* ===== Saisie : entiers seulement ===== */
+F.addEventListener('keydown',e=>{const t=e.target;if(t.dataset&&t.dataset.int&&e.key&&e.key.length===1&&!/[0-9]/.test(e.key)&&!e.ctrlKey&&!e.metaKey)e.preventDefault()},true);
+F.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.int)return;let v=t.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+ if(t.dataset.max&&v&&+v>+t.dataset.max){v=t.dataset.max;toast({type:'err',titre:'Valeur trop grande',texte:'La valeur maximale est '+t.dataset.max+'.',duree:4000})}if(v!==t.value)t.value=v},true);
+F.addEventListener('click',e=>{const b=e.target.closest('button[data-so],button[data-nd]');if(!b)return;const n=b.dataset.so||b.dataset.nd,el=F.elements[n];if(!el||el.disabled)return;el.value=b.dataset.so?'S.O.':'N.D.';el.dispatchEvent(new Event('input',{bubbles:true}))});
+
+/* ===== Département → commune → section ===== */
+const remplir=(sel,list,val,ph)=>{sel.innerHTML='';const L=[...list];if(val&&val!==AUTRE&&!L.includes(val))L.push(val);sel.innerHTML=opt([...L,AUTRE],val,ph);sel.value=val||'';sel.disabled=false};
+const montrerAutre=()=>{for(const [s,t] of [['commune','commune_autre'],['section_communale','section_autre']]){const box=F.elements[t].closest('.f');const on=F.elements[s].value===AUTRE;box.hidden=!on;if(!on)F.elements[t].value=''}};
+const syncGeo=o=>{const dep=F.elements.departement.value,c=F.elements.commune,sc=F.elements.section_communale;
+ if(!dep){c.innerHTML='<option value="">- Choisir d\'abord le département -</option>';c.disabled=true;sc.innerHTML='<option value="">- Choisir d\'abord la commune -</option>';sc.disabled=true;montrerAutre();return}
+ const coms=GEO[dep]||{};remplir(c,Object.keys(coms),o.commune,'- Choisir la commune -');
+ if(!c.value){sc.innerHTML='<option value="">- Choisir d\'abord la commune -</option>';sc.disabled=true}else remplir(sc,coms[c.value]||[],o.section_communale,'- Choisir la section communale -');
+ if(o.commune_autre!=null)F.elements.commune_autre.value=o.commune_autre;if(o.section_autre!=null)F.elements.section_autre.value=o.section_autre;montrerAutre()};
+F.elements.departement.addEventListener('change',()=>{syncGeo({});droits()});
+F.elements.commune.addEventListener('change',()=>{syncGeo({commune:F.elements.commune.value});droits()});
+F.elements.section_communale.addEventListener('change',montrerAutre);
+
+/* ===== Annexes : fiches à dupliquer ===== */
+const annRendre=(k,n,o)=>{const box=$('#'+k),def=k==='ann1'?ANN1:ANN2;box.innerHTML='';
+ if(!n){box.innerHTML='<div class="annv">'+(k==='ann1'?'Aucune personne enregistrée.':'Aucune école associée enregistrée.')+'</div>'}
+ for(let i=1;i<=n;i++){const d=document.createElement('div');d.className='ann';d.innerHTML='<h4><span>'+(k==='ann1'?'Personne ':'École associée ')+i+'</span><button type="button" data-del="'+i+'">Retirer</button></h4><div class="g">'+def.map(([c,l,t])=>{const nm=k+'_'+i+'_'+c;return '<div'+(t==='txt'?' style="grid-column:1/-1"':'')+'><label for="'+nm+'">'+esc(l)+'</label>'+(t==='txt'?'<textarea id="'+nm+'" name="'+nm+'"></textarea>':'<input type="text" id="'+nm+'" name="'+nm+'">')+'</div>'}).join('')+'</div>';box.append(d)}
+ F.elements[k+'_n'].value=String(n);if(o)for(const el of box.querySelectorAll('[name]'))el.value=o[el.name]==null?'':o[el.name]};
+const annAjouter=k=>{const o=read(),n=+(o[k+'_n']||0);if(n>=ANN_MAX)return toast({type:'err',texte:'Au plus '+ANN_MAX+' fiches dans cette annexe.'});annRendre(k,n+1,o);droits();const last=$('#'+k).lastElementChild;if(last){last.scrollIntoView({block:'center'});const f=last.querySelector('input,textarea');if(f)f.focus()}majProg();autoSave()};
+const annRetirer=async(k,i)=>{const o=read(),n=+(o[k+'_n']||0);if(!await confirmer({titre:'Retirer cette fiche ?',texte:'Voulez-vous retirer la fiche n° '+i+' de l\'annexe ?',details:[],avert:'Les informations de cette fiche seront effacées de la grille.',ok:'Oui, retirer'}))return;
+ const def=k==='ann1'?ANN1:ANN2;for(let j=i;j<n;j++)for(const [c] of def)o[k+'_'+j+'_'+c]=o[k+'_'+(j+1)+'_'+c]||'';for(const [c] of def)o[k+'_'+n+'_'+c]='';annRendre(k,n-1,o);droits();majProg();autoSave()};
+$('#ann1Add').onclick=()=>annAjouter('ann1');$('#ann2Add').onclick=()=>annAjouter('ann2');
+for(const k of ['ann1','ann2'])$('#'+k).addEventListener('click',e=>{const b=e.target.closest('button[data-del]');if(b&&!b.disabled)annRetirer(k,+b.dataset.del)});
+
+/* ===== v93 : postes (C.2, C.3) - la quantité fait apparaître autant de cases « Nom complet » ===== */
+/* les noms déjà saisis sont gardés en mémoire : effacer puis retaper la quantité ne les perd pas */
+let POSTE_MEM={};
+const posteRendre=(b,q,o)=>{const box=$('#noms_'+b);if(!box)return;q=Math.max(0,Math.min(POSTE_MAX,+q||0));if(o)for(let i=1;i<=POSTE_MAX;i++)POSTE_MEM[b+'_'+i]=o[b+'_'+i]==null?'':String(o[b+'_'+i]);
+ if(!o)for(const el of box.querySelectorAll('input'))POSTE_MEM[el.name]=el.value;box.innerHTML='';
+ for(let i=1;i<=q;i++){const nm=b+'_'+i,d=document.createElement('div');d.innerHTML='<label for="'+nm+'">Nom complet '+i+'</label><input type="text" id="'+nm+'" name="'+nm+'">';d.querySelector('input').value=POSTE_MEM[nm]||'';box.append(d)}};
+F.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.q){let q=+t.value||0;if(q>POSTE_MAX){q=POSTE_MAX;t.value=String(q);toast({type:'err',texte:'Au plus '+POSTE_MAX+' personnes par poste.'})}posteRendre(t.dataset.q,q);droits()}},true);
+/* B.7 : choisir un niveau coche la matière */
+F.addEventListener('change',e=>{const t=e.target,m=t.name&&t.name.match(/^(d_b_7)_niv_/);if(m&&t.checked){const q=t.closest('.dm'),c=q&&q.querySelector('input[type=checkbox]');if(c&&!c.checked&&!c.disabled)c.checked=true}},true);
+/* Calculs automatiques : totaux B.3, taux de présence B.5 (et tranche), taux de réussite B.6 */
+const nb_=k=>{const x=F.elements[k];return x&&String(x.value).trim()!==''&&!isNaN(+x.value)?+x.value:null};
+const somme=L=>{const v=L.map(nb_).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0):null};
+const pc1=(a,b)=>a==null||!b?'':String(Math.round(a*1000/b)/10);
+const metCalc=(k,v)=>{const x=F.elements[k];if(x&&x.value!==v)x.value=v};
+const calculs=()=>{const ens='d_b_3',el='d_b_2',pr='d_b_5',ex='d_b_6';
+ const H=somme(CYCLES.map((c,i)=>ens+'_'+(i+1)+'_h')),Fm=somme(CYCLES.map((c,i)=>ens+'_'+(i+1)+'_f'));
+ CYCLES.forEach((c,i)=>{const td=F.querySelector('[data-tot="'+ens+'_'+(i+1)+'"]'),t=somme([ens+'_'+(i+1)+'_h',ens+'_'+(i+1)+'_f']);if(td)td.textContent=t==null?'':t});
+ const tt=(k,v)=>{const td=F.querySelector('[data-tot="'+k+'"]');if(td)td.textContent=v==null?'':v};tt(ens+'_h',H);tt(ens+'_f',Fm);tt(ens+'_t',H==null&&Fm==null?null:(H||0)+(Fm||0));
+ const G=somme(CYCLES.map((c,i)=>el+'_'+(i+1)+'_g')),Fi=somme(CYCLES.map((c,i)=>el+'_'+(i+1)+'_f'));const EL=G==null&&Fi==null?null:(G||0)+(Fi||0),EN=H==null&&Fm==null?null:(H||0)+(Fm||0);
+ const pg=nb_(pr+'_el_g'),pf=nb_(pr+'_el_f'),pe=nb_(pr+'_ens'),pt=pg==null&&pf==null?null:(pg||0)+(pf||0);
+ const ins={el_g:G,el_f:Fi,el:EL,ens:EN},pres={el_g:pg,el_f:pf,el:pt,ens:pe},trop=[];
+ for(const k in ins){const td=F.querySelector('[data-ins="'+pr+'_'+k+'"]');if(td)td.textContent=ins[k]==null?'-':ins[k];const t=pc1(pres[k],ins[k]);metCalc(pr+'_taux_'+k,t===''?'':t+' %');metCalc(pr+'_tr_'+k,t===''?'':tranche(+t));if(pres[k]!=null&&ins[k]!=null&&pres[k]>ins[k])trop.push(k)}
+ {const b=F.querySelector('[data-ins="'+pr+'_pres_el"]');if(b)b.textContent=pt==null?'-':pt}
+ {const a=$('#'+pr+'_alerte');if(a){const m=[];if((pg!=null||pf!=null)&&EL==null)m.push('remplissez d\'abord les effectifs élèves (B.2)');if(pe!=null&&EN==null)m.push('remplissez d\'abord les effectifs enseignants (B.3)');if(trop.length)m.push('le nombre de présents dépasse l\'effectif inscrit : vérifiez les chiffres');a.hidden=!m.length;a.textContent=m.length?'Attention : '+m.join(' ; ')+'.':''}}
+ const ad=nb_(ex+'_admis'),pz=nb_(ex+'_presentes');metCalc(ex+'_taux',pc1(ad,pz))};
+F.addEventListener('input',calculs,true);
+const montrerAnciens=o=>{for(const d of F.querySelectorAll('[data-anc]')){const v=String(o[d.dataset.anc]==null?'':o[d.dataset.anc]).trim();d.hidden=!v;d.querySelector('span').textContent=v;const q=d.closest('.q.retire');if(q)q.classList.toggle('cache',!v)}};
+
+/* ===== Lecture / écriture des réponses ===== */
+const read=()=>{const o={};for(const el of F.elements){if(!el.name)continue;
+ if(el.type==='checkbox'){if(!o[el.name])o[el.name]=[];if(el.checked)o[el.name].push(el.value)}
+ else if(el.type==='radio'){if(el.checked)o[el.name]=el.value;else if(!(el.name in o))o[el.name]=''}
+ else o[el.name]=el.value}for(const k in o)if(Array.isArray(o[k]))o[k]=o[k].join(' ; ');
+ /* une fiche d'annexe retirée efface ses anciennes clés */
+ for(const k of ['ann1','ann2']){const n=+(o[k+'_n']||0),def=k==='ann1'?ANN1:ANN2;for(let i=n+1;i<=ANN_MAX;i++)for(const [c] of def){const nm=k+'_'+i+'_'+c;if(BASE_CUR()&&BASE_CUR()[nm]!=null)o[nm]=''}}
+ for(const b of POSTES){const n=+(o[b+'_q']||0);for(let i=n+1;i<=POSTE_MAX;i++){const nm=b+'_'+i;if(BASE_CUR()&&BASE_CUR()[nm]!=null)o[nm]=''}}   /* postes : une quantité réduite efface les noms en trop */
+ return o};
+const write=o=>{annRendre('ann1',+(o.ann1_n||0),o);annRendre('ann2',+(o.ann2_n||0),o);for(const b of POSTES)posteRendre(b,o[b+'_q'],o);
+ for(const el of F.elements){if(!el.name)continue;const v=o[el.name];
+  if(el.type==='checkbox')el.checked=!!v&&String(v).split(' ; ').includes(el.value);else if(el.type==='radio')el.checked=v===el.value;else el.value=v==null?'':v}
+ syncGeo(o);montrerAnciens(o);calculs();PADS.forEach(p=>p.charger());droits();majSig()};
+
+/* ===== Notifications, chargement, confirmation ===== */
+const toast=({type='ok',titre='',texte='',detail='',duree})=>{const box=$('#toasts');const t=document.createElement('div');t.className='toast'+(type==='ok'?'':' '+type);t.setAttribute('role',type==='err'?'alert':'status');
+ const ic=document.createElement('span');ic.className='ti';ic.textContent=type==='err'?'!':type==='info'?'i':'✓';const c=document.createElement('div');if(titre){const b=document.createElement('b');b.textContent=titre;c.append(b)}const x=document.createElement('div');x.className='tx';x.textContent=texte;c.append(x);
+ if(detail){const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent='Détails techniques';const dv=document.createElement('div');dv.textContent=detail;d.append(sm,dv);c.append(d)}
+ const cl=document.createElement('button');cl.type='button';cl.className='tx-close';cl.setAttribute('aria-label','Fermer la notification');cl.textContent='×';const fermer=()=>{t.classList.add('out');setTimeout(()=>t.remove(),220)};cl.onclick=fermer;
+ t.append(ic,c,cl);box.prepend(t);while(box.children.length>4)box.lastChild.remove();let tm=setTimeout(fermer,duree||(type==='err'?11000:5000));t.addEventListener('mouseenter',()=>clearTimeout(tm));t.addEventListener('mouseleave',()=>{tm=setTimeout(fermer,3000)});return t};
+const sayErr=(x,titre)=>{if(!x||x.affiche)return;x.affiche=true;toast({type:'err',titre:x.titre||titre||'Opération impossible',texte:x.message,detail:x.detail||''})};
+let LD=0,LDT=null;
+const ldOn=t=>{LD++;$('#ldTxt').textContent=t||'Chargement des données…';clearTimeout(LDT);LDT=setTimeout(()=>{if(LD>0){$('#ldBar').classList.add('on');$('#ldPill').hidden=false}},180)};
+const ldOff=()=>{LD=Math.max(0,LD-1);if(!LD){clearTimeout(LDT);$('#ldBar').classList.remove('on');$('#ldPill').hidden=true}};
+let cfmRes=null;
+const confirmer=({titre,texte,details=[],avert,ok='Oui, supprimer',ico})=>new Promise(res=>{{const ic=document.querySelector('#cfm .cfm-ic svg');if(ic){if(!ic.dataset.base)ic.dataset.base=ic.innerHTML;ic.innerHTML=ico==='signer'?'<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>':ico==='ecole'?'<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/>':ic.dataset.base}}$('#cfmT').textContent=titre;$('#cfmX').textContent=texte;$('#cfmA').textContent=avert||'';$('#cfmA').hidden=!avert;$('#cfmOk').textContent=ok;
+ const dl=$('#cfmD');dl.innerHTML='';for(const [k,v] of details){const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v||'-';dl.append(dt,dd)}cfmRes=res;$('#cfm').hidden=false;$('#cfmNo').focus()});
+const cfmFin=v=>{if(!cfmRes)return;$('#cfm').hidden=true;const r=cfmRes;cfmRes=null;r(v)};
+$('#cfmOk').onclick=()=>cfmFin(true);$('#cfmNo').onclick=()=>cfmFin(false);$('#cfm').addEventListener('click',e=>{if(e.target.id==='cfm')cfmFin(false)});$('#cfm').addEventListener('keydown',e=>{if(e.key==='Escape')cfmFin(false)});
+
+/* ===== API (serveur PHP + base MySQL) ===== */
+const errApi=(titre,msg,detail,o={})=>{const e=new Error(msg);e.titre=titre;e.detail=detail;Object.assign(e,o);return e};
+const api=async(method,action,data,opt={})=>{const vis=!opt.bg&&action!=='fiche_save';if(vis)ldOn(opt.txt);
+ try{let r;try{r=await fetch('api/?action='+action+(opt.q||''),{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-DGS':'1'},body:data?JSON.stringify(data):undefined})}
+  catch(x){throw errApi('Connexion au serveur impossible','Le serveur ne répond pas. Vérifiez votre connexion, puis réessayez.','Action : '+action,{reseau:true})}
+  let j=null;try{j=JSON.parse(await r.text())}catch(x){}
+  if(r.status===401&&action!=='me'){location.href='index';throw errApi('Session terminée','Reconnectez-vous.','')}
+  if(!j)throw errApi('Erreur du serveur','L\'opération n\'a pas abouti (code '+r.status+'). Réessayez dans un instant.','Action : '+action,{serveur:true});
+  if(!j.ok)throw errApi(r.status===403?'Action non autorisée':r.status===422?'Valeur refusée':'Opération impossible',j.erreur||'Le serveur a refusé l\'opération.',j.detail||'',{status:r.status});
+  return j}finally{if(vis)ldOff()}};
+
+/* ===== Session et droits ===== */
+let me=null,CACHE={},BASE={},cur=null,step=0,meta={};
+/* accès pour les modules séparés (position.js) */
+window.DGS_moi=()=>me;window.DGS_api=(...a)=>api(...a);
+const BASE_CUR=()=>cur?BASE[cur]:null;
+const ROLE_NOM={admin:'Administrateur',evaluateur:'Évaluateur DGS',directeur:'Directeur d\'école',dgs:'Ingénieur DGS',pedagogue:'Pédagogue (DEF)',ingdef:'Ingénieur DEF'};
+const can=d=>!!(me&&(me.droits||[]).includes(d));
+const role=()=>me?me.role:'';
+const estDir=()=>role()==='directeur';
+const ficheNeuve=()=>!!cur&&!(CACHE[cur]&&CACHE[cur]._srv);
+/* Directeur (v84) : section A seulement ; l'identification et sa signature viennent de sa fiche commune (grille DGS). Pédagogue : tout sauf la signature du directeur. */
+const CHAMPS_DIR=new Set(['departement','commune','commune_autre','section_communale','section_autre','adresse','nom_etab','sig_dir_nom','sig_dir_date','sig_dir_img','sig_dir_signe_le']);
+/* v93 : mêmes règles que le serveur (api/index.php : RE_DEF_PEDA, RE_DEF_ING) */
+const RE_PEDA=/^(departement|commune|commune_autre|section_communale|section_autre|adresse|nom_etab|code_ecole|d_0_(?!1$|2_date$)[a-z0-9_]+|d_[bc]_[a-z0-9_]+|ann1_[a-z0-9_]+|sig_(ev|dde|val)_[a-z_]+|cloture)$/;
+const RE_ING=/^(d_([d-j]|gx|hx)_[a-z0-9_]+|d_p[0-9][a-z0-9_]*|ann2_[a-z0-9_]+)$/;
+const peutEcrire=n=>{const r=role();if(r==='admin')return n!=='d_0_1';
+ if(r==='directeur')return n.indexOf('d_a_')===0;
+ if(r==='pedagogue')return RE_PEDA.test(n);if(r==='ingdef')return RE_ING.test(n);return false};
+const droits=()=>{for(const el of F.elements){if(!el.name)continue;const ro=!peutEcrire(el.name);el.disabled=ro;const q=el.closest('.q,.f');if(q)q.classList.toggle('lecture',ro)}
+ for(const b of F.querySelectorAll('button[data-so],button[data-nd]'))b.disabled=!peutEcrire(b.dataset.so||b.dataset.nd);
+ for(const k of ['ann1','ann2']){const ok=peutEcrire(k+'_n');$('#'+k+'Add').hidden=!ok;$('#'+k).querySelectorAll('button[data-del]').forEach(b=>b.hidden=!ok)}
+ for(const k of ['ev','dir','dde','val']){const r=$('#ro_'+k);if(r)r.hidden=peutEcrire('sig_'+k+'_nom')}
+ const b=$('#dirInfo');b.hidden=!['directeur','pedagogue','ingdef'].includes(role());
+ if(role()==='pedagogue')b.innerHTML='<b>Vous êtes connecté comme pédagogue de la DEF.</b> Vous remplissez les <b>informations générales</b> (0.2 équipe, 0.3), la <b>section B</b> (pédagogie), la <b>section C</b> (ressources humaines), l\'<b>annexe 1</b> et votre <b>signature</b>. Le code 0.1 et la date de visite sont remplis par la plateforme. La section A revient au directeur ; les sections D à J et l\'annexe 2 à l\'ingénieur DEF : vous les voyez en lecture seule.';
+ if(role()==='ingdef')b.innerHTML='<b>Vous êtes connecté comme ingénieur DEF.</b> Vous remplissez les <b>sections D à J</b> (infrastructures, équipements, écoles associées, formation hybride, gouvernance, écarts et plan, pièces justificatives) et l\'<b>annexe 2</b>. Les autres parties (informations générales, A, B, C, signatures) sont en lecture seule.';
+ if(estDir())b.innerHTML='<b>Vous êtes connecté comme directeur ou directrice d\'école.</b> Ici, vous remplissez seulement la <b>section A</b>. L\'identification de l\'école et votre signature viennent de votre fiche commune (grille DGS) : modifiez-les là-bas. Les autres parties sont remplies par le pédagogue de la DEF : vous les voyez en lecture seule.'};
+const majSig=()=>{const o=read(),v=k=>String(o[k]||'').trim();$('#sigRegle').classList.toggle('ok',!!((v('sig_ev_nom')&&v('sig_ev_date')&&v('sig_ev_img'))||(v('sig_dir_nom')&&v('sig_dir_date'))))};
+/* v98 : cadre du pédagogue : son nom et la date du jour sont remplis automatiquement tant qu'il n'a pas signé (le serveur fait de même).
+   La fiche n'est signée que lorsque la signature est dessinée dans le cadre. */
+const autoSigPeda=()=>{if(!me||me.role!=='pedagogue'||!peutEcrire('sig_ev_nom'))return false;const r=cur&&CACHE[cur];if(r&&r.statut==='Terminée')return false;
+ if(String(F.elements.sig_ev_img.value||'').trim())return false;const d=new Date(),z=x=>String(x).padStart(2,'0'),j=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());let ch=false;
+ for(const [n,v] of [['sig_ev_nom',me.nom||''],['sig_ev_date',j]]){const e=F.elements[n];if(e){e.readOnly=true;e.title='Rempli automatiquement : votre nom et la date du jour';if(v&&e.value!==v){e.value=v;ch=true}}}
+ return ch};
+
+/* ===== Signatures électroniques (même correction que la grille DGS : taille réelle, pas de décalage) ===== */
+const padSignature=k=>{const pad=$('#pad_'+k),boite=$('#box_'+k),effacer=$('#clr_'+k),info=$('#info_'+k),champImg=$('#sig_'+k+'_img'),champDate=$('#sig_'+k+'_signe_le'),ph=boite.querySelector('.sph'),ctx=pad.getContext('2d');let trait=false,dernier=null;
+ const DPR=()=>Math.min(2,Math.max(1,window.devicePixelRatio||1));const libre=()=>!!me&&peutEcrire(champImg.name);
+ const etat=()=>{const v=!!champImg.value;boite.classList.toggle('ok',v);boite.classList.toggle('ro',!libre());info.className=v?'':'vide';info.textContent=v?'✓ Signé électroniquement'+(champDate.value?' le '+champDate.value:''):'Pas encore signé';effacer.disabled=!v||!libre();ph.textContent=libre()?'Signez ici avec la souris, le doigt ou un stylet':'Lecture seule - réservé au signataire'};
+ const vider=()=>ctx.clearRect(0,0,pad.width,pad.height);
+ const image=()=>{vider();const v=champImg.value;if(!v)return;const im=new Image();im.onload=()=>{if(champImg.value!==v)return;vider();const s=Math.min(pad.width/im.width,pad.height/im.height),w=im.width*s,h=im.height*s;ctx.drawImage(im,(pad.width-w)/2,(pad.height-h)/2,w,h)};im.src=v};
+ const ajuster=()=>{const w=Math.round(pad.clientWidth*DPR()),h=Math.round(pad.clientHeight*DPR());if(!w||!h||trait)return;if(pad.width!==w||pad.height!==h){pad.width=w;pad.height=h;image()}};
+ const point=e=>{const r=pad.getBoundingClientRect(),w=pad.clientWidth||r.width,h=pad.clientHeight||r.height;return {x:(e.clientX-r.left-(pad.clientLeft||0))*pad.width/w,y:(e.clientY-r.top-(pad.clientTop||0))*pad.height/h}};
+ pad.addEventListener('pointerdown',e=>{if(!libre())return;e.preventDefault();ajuster();try{pad.setPointerCapture(e.pointerId)}catch(x){}trait=true;boite.classList.add('encours');dernier=point(e);const d=DPR();ctx.lineWidth=2.6*d;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0B2A5B';ctx.fillStyle='#0B2A5B';ctx.beginPath();ctx.arc(dernier.x,dernier.y,1.3*d,0,Math.PI*2);ctx.fill()});
+ pad.addEventListener('pointermove',e=>{if(!trait)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(dernier.x,dernier.y);ctx.lineTo(p.x,p.y);ctx.stroke();dernier=p});
+ const fin=async()=>{if(!trait)return;trait=false;const d=new Date(),z=n=>String(n).padStart(2,'0'),img=pad.toDataURL('image/png');
+  if(!await avantSigner(k)){image();boite.classList.remove('encours');etat();return}
+  champImg.value=img;{const nm=F.elements['sig_'+k+'_nom'];if(nm&&!nm.value.trim()&&me&&me.nom)nm.value=me.nom}boite.classList.remove('encours');{const dd=F.elements['sig_'+k+'_date'];if(dd){dd.value=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());dd.dispatchEvent(new Event('input',{bubbles:true}))}}champDate.value=z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' à '+z(d.getHours())+':'+z(d.getMinutes());etat();champImg.dispatchEvent(new Event('input',{bubbles:true}))};
+ pad.addEventListener('pointerup',fin);pad.addEventListener('pointercancel',fin);pad.addEventListener('lostpointercapture',fin);
+ effacer.onclick=()=>{if(!libre())return;vider();champImg.value='';champDate.value='';{const dd=F.elements['sig_'+k+'_date'];if(dd&&me.role!=='admin')dd.value=''}if(k==='ev')autoSigPeda();boite.classList.remove('encours');etat();champImg.dispatchEvent(new Event('input',{bubbles:true}))};
+ if(window.ResizeObserver)new ResizeObserver(ajuster).observe(pad);else addEventListener('resize',ajuster);
+ return {charger:()=>{ajuster();image();boite.classList.remove('encours');etat()}}};
+const PADS=[padSignature('ev'),padSignature('dir')];
+/* v86 : le pédagogue signe seulement après avoir rempli sa partie (mêmes règles que le serveur) ; confirmation si la fiche passe « Terminée » */
+const SIG_EV_DEF={d_0_2_equipe:'équipe de collecte (0.2)'};   /* v93 : 0.1 et la date de visite sont automatiques */
+const nRep=(o,re)=>Object.keys(o).filter(x=>re.test(x)&&!/_src$/.test(x)&&String(o[x]||'').trim()!=='').length;
+async function avantSigner(k){if(me.role==='admin'||k!=='ev')return true;const o=read(),v=x=>String(o[x]||'').trim()!=='';
+ const m=Object.keys(SIG_EV_DEF).filter(x=>!v(x)).map(x=>SIG_EV_DEF[x]);
+ const n=nRep(o,/^d_[bc]_/);if(n<5)m.push('au moins 5 réponses dans les sections B et C ('+n+' pour l\'instant)');
+ if(m.length){toast({type:'err',titre:'Signature impossible pour l\'instant',texte:'Avant de signer, remplissez votre partie de la fiche. Il manque : '+m.join(', ')+'.'});return false}
+ if(v('sig_dir_nom')&&v('sig_dir_date')&&v('departement')&&v('commune')&&v('nom_etab'))
+  void 0;
+ setTimeout(()=>toast({type:'info',titre:'Signature ajoutée',texte:'La fiche reste en brouillon et modifiable. Quand tout est prêt, cliquez sur « Terminer la fiche ».'}),50);
+ return true}
+/* v87 : « Terminer la fiche » - action volontaire, refusée tant que les règles ne sont pas respectées (le serveur vérifie aussi) */
+function clotureManque(o){const v=x=>String(o[x]||'').trim()!=='',m=[];
+ for(const [k,l] of [['departement','département'],['commune','commune'],['nom_etab','nom de l\'école']])if(!v(k))m.push(l);
+ if(!(v('sig_dir_nom')&&v('sig_dir_date')))m.push('signature du directeur ou de la directrice (elle vient de la fiche DGS)');
+ if(!(v('sig_ev_nom')&&v('sig_ev_date')&&v('sig_ev_img')))m.push('signature du pédagogue');
+ const a=Object.keys(SIG_EV_DEF).filter(x=>!v(x)).map(x=>SIG_EV_DEF[x]);const n=nRep(o,/^d_[bc]_/);if(n<5)a.push('au moins 5 réponses dans les sections B et C ('+n+' pour l\'instant)');
+ if(a.length)m.push('partie du pédagogue : '+a.join(', '));
+ {const ni=nRep(o,/^d_([d-j]|p[0-9])/);if(ni<5)m.push('partie de l\'ingénieur DEF : au moins 5 réponses dans les sections D à J ('+ni+' pour l\'instant)')}
+ if(!v('d_0_1'))m.push('code unique de la fiche (0.1) : il est attribué dès que le département et le nom de l\'école sont enregistrés');return m}
+
+/* ===== Progression, étapes ===== */
+const majProg=()=>{const o=read(),cles=Object.keys(o).filter(k=>!/_(src|n|img|signe_le)$/.test(k));const pc=cles.length?Math.round(cles.filter(k=>o[k]!=='').length*100/cles.length):0;$('#pct').textContent=pc+' %';$('#pbar').style.width=pc+'%'};
+const stepFilled=i=>{const o=read();return [...$('#'+STEPS[i][0]).querySelectorAll('[name]')].some(el=>o[el.name]&&!/_n$/.test(el.name))};
+const renderSteps=()=>{const nav=$('#steps');if(nav.children.length!==STEPS.length){nav.innerHTML='';STEPS.forEach(([id,t],k)=>{const b=document.createElement('button');b.type='button';const n=document.createElement('i');b.append(n,document.createTextNode(t));b.onclick=()=>{saveCurrent();showStep(k)};nav.append(b)})}
+ STEPS.forEach((x,k)=>{const b=nav.children[k],ok=stepFilled(k);b.classList.toggle('on',k===step);if(k===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.classList.toggle('ok',ok);b.firstChild.textContent=ok&&k!==step?'✓':String(k+1)})};
+const showStep=i=>{step=Math.max(0,Math.min(STEPS.length-1,i));STEPS.forEach(([id],k)=>{$('#'+id).hidden=k!==step});renderSteps();
+ if(STEPS[step][0]==='sSig'){const d=new Date(),z=x=>String(x).padStart(2,'0'),j=d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());let mis=false;void j;   /* v86 : plus de signature automatique en ouvrant l'étape ; le nom et la date sont remplis quand on signe dans le cadre */for(const n of ['sig_ev_date','sig_dir_date']){const e=F.elements[n];if(e){e.readOnly=me.role!=='admin';e.title=e.readOnly?'Date remplie automatiquement (jour de la signature)':''}}if(autoSigPeda())mis=true;if(mis){majSig();autoSave()}PADS.forEach(p=>p.charger())}
+ $('#wPrev').disabled=step===0;$('#wNext').textContent=step===STEPS.length-1?'Enregistrer sans terminer':'Suivant →';$('#wFin').hidden=!(step===STEPS.length-1&&peutEcrire('cloture')&&(can('modifier')||can('creer')));$('#wPos').textContent='Étape '+(step+1)+' sur '+STEPS.length+' - '+STEPS[step][1];scrollTo(0,0)};
+$('#wPrev').onclick=()=>{saveCurrent();showStep(step-1)};
+$('#wFin').onclick=async()=>{const o0=read(),vv=k=>String(o0[k]||'').trim()!=='';
+ /* v97 : le pédagogue n'a pas encore signé → alerte claire et retour sur le cadre de signature */
+ if(role()!=='admin'&&!(vv('sig_ev_nom')&&vv('sig_ev_date')&&vv('sig_ev_img'))){const bx=$('#box_ev');if(bx){showStep(STEPS.length-1);bx.scrollIntoView({behavior:'smooth',block:'center'});bx.style.outline='3px solid #C8102E';bx.style.outlineOffset='3px';setTimeout(()=>{bx.style.outline='';bx.style.outlineOffset=''},4000)}
+  await confirmer({titre:'Signez d\'abord la fiche',texte:'Vous n\'avez pas encore signé cette fiche en tant que pédagogue. Dessinez votre signature dans le cadre « Signature du pédagogue », puis cliquez de nouveau sur « Terminer la fiche ».',avert:'Sans votre signature, la fiche ne peut pas être terminée. Elle reste enregistrée.',ok:'J\'ai compris, je signe',ico:'signer'});return}
+ const m=clotureManque(read());
+ if(m.length){toast({type:'err',titre:'La fiche ne peut pas encore être terminée',texte:'Il manque : '+m.join(' ; ')+'. Vous pouvez l\'enregistrer sans terminer (brouillon) et la compléter plus tard.'});return}
+ if(!await confirmer({titre:'Terminer la fiche ?',texte:'Toutes les règles sont respectées et les deux signatures sont présentes. La fiche va passer « Terminée ».',
+  avert:'Une fiche terminée ne peut plus être modifiée (seul l\'administrateur peut la corriger). Si vous voulez encore la revoir, choisissez « Annuler » puis « Enregistrer sans terminer ».',ok:'Oui, terminer la fiche',ico:'signer'}))return;
+ F.elements.cloture.value='1';saveCurrent();try{await chaine}catch(x){}
+ const r=CACHE[cur];if(r&&r.statut==='Terminée'){toast({texte:'Fiche « '+(F.elements.nom_etab.value||cur)+' » terminée.'});fermer()}
+ else{F.elements.cloture.value='';if(r&&r.data)r.data.cloture=''}};
+$('#wNext').onclick=()=>{if(step===0){const m=['departement','commune','nom_etab'].filter(n=>!F.elements[n].value.trim()&&peutEcrire(n));if(m.length&&ficheNeuve()){m.forEach(n=>F.elements[n].closest('.f').classList.add('bad'));toast({type:'err',titre:'Champs obligatoires',texte:'Remplissez d\'abord le département, la commune et le nom de l\'école.'});return}}
+ saveCurrent();if(step<STEPS.length-1){showStep(step+1);return}const r=CACHE[cur];toast({texte:'Fiche « '+(F.elements.nom_etab.value||cur)+' » enregistrée'+(r&&r.statut?' ('+r.statut.toLowerCase()+')':'')+'.'});fermer()};
+
+/* ===== Enregistrement (fusion champ par champ, comme la grille DGS) ===== */
+const v_=x=>x==null?'':String(x);
+const saveSt=(t,err)=>{const e=$('#saveSt');e.textContent=t;e.classList.toggle('err',!!err)};
+let chaine=Promise.resolve(),asT=null;
+const persist=id=>{chaine=chaine.then(async()=>{const r=CACHE[id];if(!r)return;saveSt('Enregistrement…');const loc=r.data||{},base=BASE[id];
+ const modifies=base?[...new Set([...Object.keys(loc),...Object.keys(base)])].filter(k=>v_(loc[k])!==v_(base[k])&&peutEcrire(k)):null;
+ if(modifies&&!modifies.length){saveSt('Enregistré dans la base ✓');return}
+ try{const j=await api('POST','fiche_save',modifies?{numero:id,grille:'DEF',donnees:loc,modifies}:{numero:id,grille:'DEF',donnees:loc});const f=j.fiche;
+  const ext=Object.keys(f.data||{}).filter(k=>!(modifies||Object.keys(loc)).includes(k)&&v_(f.data[k])!==v_(loc[k]));
+  r.data=Object.assign({},loc,f.data);BASE[id]=JSON.parse(JSON.stringify(f.data));Object.assign(r,{statut:f.statut,owner:f.owner,auteur:f.auteur,ts:f.ts,par:f.par,_srv:true});
+  const AUTO_SRV=['d_0_1','d_0_2_date'],extH=ext.filter(k=>!AUTO_SRV.includes(k));
+  if(cur===id){for(const k of AUTO_SRV)if(F.elements[k]&&f.data[k]!=null&&F.elements[k].value!==v_(f.data[k]))F.elements[k].value=v_(f.data[k]);majFiche()}   /* code 0.1 et date 0.2 attribués par la plateforme */
+  if(extH.length&&cur===id){write(r.data);majProg();toast({type:'info',titre:'Fiche mise à jour',texte:ext.length+' champ(s) modifié(s) entre-temps par l\'autre membre du binôme ont été repris dans votre fiche.'})}
+  saveSt('Enregistré dans la base ✓');if(!cur)renderList()}
+ catch(x){saveSt('Non enregistré',1);sayErr(x,'Fiche non enregistrée')}});return chaine};
+const saveCurrent=()=>{if(!cur||!(can('modifier')||can('creer')))return;const o=read(),old=CACHE[cur]||{};
+ const net=x=>JSON.stringify(Object.keys(x||{}).sort().reduce((r,k)=>{if(x[k]!==''&&x[k]!=null)r[k]=x[k];return r},{}));
+ if(old._srv&&net(o)===net(old.data))return;
+ if(!old._srv&&!['departement','commune','nom_etab'].every(n=>String(o[n]||'').trim()))return saveSt('Brouillon local : remplissez département, commune et nom de l\'école',1);
+ if(estDir()&&ficheNeuve()&&!(me.ecoles||[]).includes(String(o.code_ecole||'').trim()))return saveSt('Non enregistré : code école',1);
+ CACHE[cur]=Object.assign(old,{id:cur,grille:'DEF',meta:Object.assign({},meta),data:o,owner:old.owner||me.u,auteur:old.auteur||me.nom,statut:old.statut||'Brouillon',ts:Date.now(),_srv:!!old._srv});persist(cur)};
+const autoSave=()=>{clearTimeout(asT);asT=setTimeout(saveCurrent,500)};
+F.addEventListener('input',()=>{majProg();majSig();autoSave()});F.addEventListener('change',e=>{const b=e.target.closest&&e.target.closest('.f');if(b)b.classList.remove('bad');majProg();majSig();autoSave()});
+
+/* ===== Liste des fiches DEF ===== */
+const fmt=ts=>{try{return new Date(ts).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(x){return ''}};
+let page=1;const PAR=10,SEL=new Set();
+const charger=async()=>{const j=await api('GET','fiches',null,{q:'&grille=DEF',txt:'Chargement des fiches DEF…'});const old=CACHE;CACHE={};for(const id in old)if(old[id]._partage)CACHE[id]=old[id];for(const f of j.fiches){f._srv=true;if(me&&f.owner&&f.owner!==me.u&&(me.role==='pedagogue'||me.role==='ingdef'))f._partage=true;CACHE[f.id]=f;if(f.id!==cur||!BASE[f.id])BASE[f.id]=JSON.parse(JSON.stringify(f.data||{}))}if(cur&&old[cur]&&!CACHE[cur])CACHE[cur]=old[cur]};
+const commune=d=>d.commune===AUTRE?d.commune_autre:d.commune;
+const renderList=()=>{try{if(!cur)renderDash()}catch(x){}const q=$('#lQ').value.trim().toLowerCase(),st=$('#lS').value;const rows=Object.values(CACHE).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ const shown=rows.filter(r=>{const d=r.data||{};return (!st||r.statut===st)&&(!q||[r.id,d.nom_etab,d.code_ecole,commune(d),d.departement,r.auteur].join(' ').toLowerCase().includes(q))});
+ const nt=rows.filter(r=>r.statut==='Terminée').length;$('#lCount').textContent=rows.length?(()=>{const na=rows.filter(r=>r.statut==='En attente').length,nb=rows.length-nt-na;return rows.length+' fiche'+(rows.length>1?'s':'')+' DEF · '+nt+' terminée'+(nt>1?'s':'')+' · '+na+' en attente · '+nb+' brouillon'+(nb>1?'s':'')})():'Aucune fiche DEF enregistrée.';
+ const box=$('#lBox');box.innerHTML='';for(const id of [...SEL])if(!CACHE[id])SEL.delete(id);
+ if(!shown.length){box.innerHTML='<div class="empty"><p>'+(rows.length?'Aucune fiche ne correspond à la recherche.':estDir()?'Aucune fiche DEF pour votre école. Elle est créée automatiquement quand vous enregistrez vos informations générales dans la grille DGS, ou par le pédagogue.':'Aucune fiche DEF pour le moment. Commencez un nouveau diagnostic.')+'</p></div>';
+  if(!rows.length&&can('creer')&&!estDir()){const b=document.createElement('button');b.type='button';b.className='b p';b.textContent='+ Nouvelle fiche DEF';b.onclick=nouvelle;box.firstChild.append(b)}return}
+ const SELOK=can('supprimer');
+ if(SELOK){const n=SEL.size,bar=document.createElement('div');bar.className='selbar'+(n?' on':'');const t=document.createElement('span');t.textContent=n?n+' fiche'+(n>1?'s':'')+' sélectionnée'+(n>1?'s':''):'Cochez des fiches pour les supprimer ensemble, ou utilisez « Tout sélectionner ».';bar.append(t);
+  const tout=document.createElement('button');tout.type='button';tout.className='b';tout.textContent='Tout sélectionner ('+shown.length+')';tout.disabled=shown.every(r=>SEL.has(r.id));tout.onclick=()=>{shown.forEach(r=>SEL.add(r.id));renderList()};bar.append(tout);
+  if(n){const an=document.createElement('button');an.type='button';an.className='b';an.textContent='Désélectionner';an.onclick=()=>{SEL.clear();renderList()};const del=document.createElement('button');del.type='button';del.className='b del';del.textContent='Supprimer la sélection ('+n+')';del.onclick=()=>supprimerSel(del);bar.append(an,del)}box.append(bar)}
+ const nb=Math.max(1,Math.ceil(shown.length/PAR));page=Math.min(Math.max(1,page),nb);const vue=shown.slice((page-1)*PAR,page*PAR);
+ const t=document.createElement('table');t.innerHTML='<thead><tr>'+(SELOK?'<th class="sel"><input type="checkbox" id="selAll" title="Tout sélectionner" aria-label="Tout sélectionner"></th>':'')+'<th>École</th><th>Commune / Département</th><th>Enquêteur</th><th>Modifiée le</th><th>Statut</th><th style="text-align:right">Actions</th></tr></thead>';
+ if(SELOK){const sa=t.querySelector('#selAll'),k=shown.filter(r=>SEL.has(r.id)).length;sa.checked=k&&k===shown.length;sa.indeterminate=k>0&&k<shown.length;sa.onchange=()=>{shown.forEach(r=>sa.checked?SEL.add(r.id):SEL.delete(r.id));renderList()}}
+ const tb=document.createElement('tbody');
+ for(const r of vue){const d=r.data||{},tr=document.createElement('tr');if(SEL.has(r.id))tr.className='choisie';
+  if(SELOK){const c=document.createElement('td');c.className='sel';const cb=document.createElement('input');cb.type='checkbox';cb.checked=SEL.has(r.id);cb.setAttribute('aria-label','Sélectionner '+(d.nom_etab||r.id));cb.onchange=()=>{cb.checked?SEL.add(r.id):SEL.delete(r.id);renderList()};c.append(cb);tr.append(c)}
+  const td=(x,cl)=>{const c=document.createElement('td');if(cl)c.className=cl;if(x instanceof Node)c.append(x);else c.textContent=x;tr.append(c);return c};
+  const n1=document.createElement('div');const b=document.createElement('b');b.textContent=d.nom_etab||'(sans nom)';if(r._partage){const pt=document.createElement('span');pt.className='parte';pt.textContent='partagé';b.append(pt)}const sm=document.createElement('small');sm.textContent='N° '+r.id+(d.code_ecole?' · code '+d.code_ecole:'')+(d.d_0_1?' · '+d.d_0_1:'');n1.append(b,sm);td(n1,'n');
+  td([commune(d),d.departement].filter(Boolean).join(', ')||'-');td(r.auteur||'-');const c4=td(fmt(r.ts));if(r.par){const pq=document.createElement('span');pq.className='parq';pq.textContent='par '+r.par;c4.append(pq)}
+  const sp=document.createElement('span');sp.className='st '+(r.statut==='Terminée'?'t':r.statut==='En attente'?'w':'d');sp.textContent=r.statut;td(sp);
+  const ac=document.createElement('div');ac.className='acts';const mk=(txt,fn,cl,ico)=>{const x=document.createElement('button');x.type='button';x.className='b'+(cl?' '+cl:'');x.title=txt;x.setAttribute('aria-label',txt);if(ico){x.classList.add('ico');x.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ico+'</svg>'}else x.textContent=txt;x.onclick=fn;ac.append(x);return x};
+  {const bm=mk(can('modifier')?'Modifier':'Ouvrir',async()=>{try{await charger()}catch(x){}ouvrir(r.id)},'p mod','<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M14 6l4 4"/>');
+   if(role()!=='admin'&&r.statut==='Terminée'){bm.disabled=true;bm.classList.add('grise');bm.title='Fiche terminée : vous pouvez seulement la consulter avec « Voir le PDF ».';bm.setAttribute('aria-label',bm.title)}}
+  mk('Voir le PDF',()=>pdfDe(r),'p voir','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>');
+  if(can('supprimer'))mk('Supprimer',async()=>{if(!await confirmer({titre:'Supprimer cette fiche DEF ?',texte:'Voulez-vous vraiment supprimer la fiche suivante ?',details:[['École',d.nom_etab],['Fiche N°',r.id],['Commune',commune(d)],['Statut',r.statut]],avert:'La fiche va dans la corbeille : l\'administrateur peut la restaurer (Grille DGS → Gestion comptes → Corbeille des fiches).'}))return;try{await api('POST','fiche_delete',{numero:r.id},{txt:'Suppression…'});delete CACHE[r.id];renderList();toast({texte:'Fiche « '+(d.nom_etab||r.id)+' » placée dans la corbeille.'})}catch(x){sayErr(x,'Suppression impossible')}},'p del','<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/>');
+  td(ac);tb.append(tr)}
+ t.append(tb);box.append(t);
+ const pg=document.createElement('div');pg.className='pager';pg.innerHTML='<span class="pinfo">Page '+page+' sur '+nb+' · fiches '+((page-1)*PAR+1)+' à '+((page-1)*PAR+vue.length)+' sur '+shown.length+' ('+PAR+' par page)</span>';
+ const nav=document.createElement('div');nav.className='pnav';const bt=(x,p,c)=>{const b=document.createElement('button');b.type='button';b.className='b'+(c?' p':'');b.textContent=x;b.disabled=!c&&(p<1||p>nb);b.onclick=()=>{if(!c&&p>=1&&p<=nb){page=p;renderList()}};nav.append(b)};
+ bt('‹ Précédent',page-1);for(let i=1;i<=nb;i++)if(i===1||i===nb||Math.abs(i-page)<=1)bt(String(i),i,i===page);bt('Suivant ›',page+1);pg.append(nav);box.append(pg)};
+$('#lQ').addEventListener('input',()=>{page=1;renderList()});$('#lS').addEventListener('change',()=>{page=1;renderList()});
+const supprimerSel=async btn=>{const ids=[...SEL].filter(id=>CACHE[id]);if(!ids.length)return;
+ if(!await confirmer({titre:'Supprimer '+ids.length+' fiche'+(ids.length>1?'s':'')+' DEF ?',texte:'Voulez-vous vraiment supprimer les fiches sélectionnées ?',details:[['Nombre',String(ids.length)],['Fiches',ids.slice(0,5).map(id=>(CACHE[id].data||{}).nom_etab||id).join(' · ')+(ids.length>5?' · …':'')]],avert:'Les fiches vont dans la corbeille : l\'administrateur peut les restaurer (Grille DGS → Gestion comptes → Corbeille des fiches).',ok:'Oui, supprimer '+ids.length+' fiche'+(ids.length>1?'s':'')}))return;
+ btn.disabled=true;try{const j=await api('POST','fiche_delete_multi',{numeros:ids},{txt:'Suppression…'});ids.forEach(id=>{delete CACHE[id];SEL.delete(id)});renderList();toast({texte:j.supprimees+' fiche'+(j.supprimees>1?'s':'')+' placée'+(j.supprimees>1?'s':'')+' dans la corbeille.'})}catch(x){btn.disabled=false;sayErr(x,'Suppression impossible')}};
+
+/* ===== Pédagogue : brouillons partagés, retrouvés uniquement par le code de l'école ===== */
+const rechercher=async(code,auto)=>{code=String(code||'').trim();const box=$('#rechRes');
+ if(code.length<2){if(!auto){toast({type:'err',texte:'Saisissez le code de l\'école (au moins 2 caractères).'});$('#rechC').focus()}return []}
+ let L=[];try{L=(await api('GET','brouillons_code',null,{q:'&code='+encodeURIComponent(code),txt:'Recherche des brouillons…'})).fiches||[]}catch(x){sayErr(x,'Recherche impossible');return []}
+ if(auto)return L;
+ box.hidden=false;box.innerHTML='';const h=document.createElement('h3');h.innerHTML='<span>Fiches DEF à compléter pour le code « '+esc(code)+' »</span><button type="button" aria-label="Fermer les résultats">×</button>';h.lastChild.onclick=()=>{box.hidden=true};box.append(h);
+ if(!L.length){const p=document.createElement('p');p.textContent='Aucune fiche DEF en brouillon ou en attente pour ce code. Vérifiez le code ; une fiche déjà terminée n\'apparaît pas ici.';box.append(p);return L}
+ for(const f of L){const d=f.data||{},it=document.createElement('div');it.className='ri';const t=document.createElement('div');const b=document.createElement('b');b.textContent=d.nom_etab||'(sans nom)';const sb=document.createElement('span');sb.className='st '+(f.statut==='En attente'?'w':'d');sb.textContent=f.statut;sb.style.marginLeft='8px';b.append(sb);const sm=document.createElement('small');sm.textContent='N° '+f.id+' · code '+(d.code_ecole||'-')+' · '+([commune(d),d.departement].filter(Boolean).join(', ')||'-')+' · créée par '+(f.auteur||'-')+' · modifiée le '+fmt(f.ts)+(f.par?' par '+f.par:'');t.append(b,sm);
+  const o=document.createElement('button');o.type='button';o.className='b p';o.textContent='Ouvrir et compléter';o.onclick=()=>ouvrirPartage(f);it.append(t,o);box.append(it)}
+ return L};
+const ouvrirPartage=f=>{f._srv=true;f._partage=f.owner!==me.u;CACHE[f.id]=f;BASE[f.id]=JSON.parse(JSON.stringify(f.data||{}));$('#rechRes').hidden=true;ouvrir(f.id);
+ toast({type:'info',titre:'Brouillon partagé',texte:'Vous complétez le brouillon « '+((f.data||{}).nom_etab||f.id)+' ». Seuls les champs que vous modifiez sont enregistrés : le travail des autres pédagogues est conservé.'})};
+$('#rechGo').onclick=()=>rechercher($('#rechC').value);
+$('#rechC').addEventListener('keydown',e=>{if(e.key==='Enter')rechercher($('#rechC').value)});
+/* nouvelle fiche : si un brouillon existe déjà pour ce code, on propose de l'ouvrir (une seule fiche DEF par code) */
+/* v106 : informations générales de l'école depuis SIGE (seulement les cases vides d'une nouvelle fiche) */
+const remplirSige=async c=>{let j;try{j=await api('GET','sige_ecole',null,{q:'&code='+encodeURIComponent(c),bg:1})}catch(x){return}
+ const nc=t=>String(t||'').replace(/\s+/g,'').toLowerCase();
+ if(!j||!j.actif||!j.trouve||!j.fiche||nc(F.elements.code_ecole.value)!==nc(c))return;const f=j.fiche,o=read();
+ const vides=Object.keys(f).filter(k=>k!=='code_ecole'&&F.elements[k]&&String(o[k]||'').trim()==='');if(!vides.length)return;
+ if(!await confirmer({titre:'École trouvée dans SIGE',texte:'Remplir les informations générales avec les données de SIGE ? Seules les cases encore vides seront remplies.',details:[['École',f.nom_etab],['Commune',f.commune],['Département',f.departement]].filter(x=>x[1]),ok:'Remplir avec SIGE',ico:'ecole'}))return;
+ for(const k of vides)o[k]=f[k];write(o);F.elements.code_ecole.dispatchEvent(new Event('input',{bubbles:true}));toast({type:'ok',texte:vides.length+' information(s) remplie(s) depuis SIGE.'})};
+F.elements.code_ecole.addEventListener('change',async()=>{if(!me||me.role!=='pedagogue'||!ficheNeuve())return;const c=F.elements.code_ecole.value.trim();if(c.length<2)return;
+ const L=await rechercher(c,true);if(!L.length)return remplirSige(c);const f=L[0],d=f.data||{};
+ if(await confirmer({titre:'Un brouillon existe déjà pour ce code',texte:'Une seule fiche DEF est permise par code école. Voulez-vous ouvrir le brouillon existant pour le compléter ?',details:[['École',d.nom_etab],['Fiche N°',f.id],['Créée par',f.auteur]],avert:'La nouvelle fiche en cours (non enregistrée) sera abandonnée.',ok:'Ouvrir le brouillon'})){delete CACHE[cur];cur=null;ouvrirPartage(f)}
+ else{F.elements.code_ecole.value='';F.elements.code_ecole.focus()}});
+
+/* ===== Ouvrir / nouvelle / fermer ===== */
+const setMode=m=>{document.body.classList.toggle('mode-list',m==='list');document.body.classList.toggle('mode-edit',m==='edit')};
+const montrerMeta=()=>{$('#fiche').textContent=meta.fiche||'-';$('#cree').textContent=meta.cree||'-'};
+const vider=()=>{F.reset();for(const el of F.querySelectorAll('input[type=hidden]'))el.value=el.name.endsWith('_n')?'0':'';annRendre('ann1',0);annRendre('ann2',0);for(const b of POSTES)posteRendre(b,0,{});montrerAnciens({});syncGeo({});F.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'))};
+const majFiche=()=>{const e=$('#majFiche');if(!e)return;const r=cur&&CACHE[cur];e.textContent=r&&r._srv?fmt(r.ts)+(r.par?' par '+r.par:''):'fiche pas encore enregistrée'};
+/* v93 : date de visite fixée à la première ouverture de la fiche par le pédagogue (le serveur met la date du jour) */
+const datePremiere=id=>{const r=CACHE[id];if(!r||!r._srv||role()!=='pedagogue'||r.statut==='Terminée'||String((r.data||{}).d_0_2_date||'').trim())return;
+ chaine=chaine.then(async()=>{try{const j=await api('POST','fiche_save',{numero:id,grille:'DEF',donnees:{},modifies:[]},{bg:1});const f=j.fiche;r.data=Object.assign({},r.data,{d_0_1:f.data.d_0_1,d_0_2_date:f.data.d_0_2_date});BASE[id]=JSON.parse(JSON.stringify(f.data));Object.assign(r,{statut:f.statut,ts:f.ts,par:f.par});
+  if(cur===id){for(const k of ['d_0_1','d_0_2_date'])if(F.elements[k])F.elements[k].value=v_(f.data[k]);majFiche()}}catch(x){}})};
+/* v95 : « Ouvrir » depuis Mon tableau de bord */
+window.addEventListener('dgs-ouvrir-fiche',e=>{const id=e.detail&&e.detail.id;if(CACHE[id])ouvrir(id);else toast({type:'err',texte:'Fiche introuvable dans la liste : actualisez la page.'})});
+$('#bMonTB').onclick=()=>{if(window.DGS_travail)DGS_travail.ouvrir()};
+const ouvrir=id=>{const r=CACHE[id];if(!r)return toast({type:'err',texte:'Fiche introuvable.'});cur=id;vider();meta=Object.assign({},r.meta);write(r.data||{});montrerMeta();majFiche();setMode('edit');showStep(0);majProg();datePremiere(id);if(autoSigPeda()&&r._srv)autoSave()};
+const nouvelle=()=>{if(!can('creer'))return toast({type:'err',titre:'Action refusée',texte:'Votre rôle ne permet pas de créer une fiche DEF.'});vider();const d=new Date(),p=x=>String(x).padStart(2,'0');
+ meta={fiche:'DEF-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds()),cree:d.toLocaleString('fr-FR')};cur=meta.fiche;
+ if(peutEcrire('sig_ev_nom'))F.elements.sig_ev_nom.value=me.nom;autoSigPeda();
+ if(estDir()){const ec=me.ecoles||[];F.elements.code_ecole.value=ec.length===1?ec[0]:'';F.elements.sig_dir_nom.value=me.nom;const dl=document.createElement('datalist');dl.id='dirEc';dl.innerHTML=ec.map(c=>'<option value="'+esc(c)+'">').join('');document.body.append(dl);F.elements.code_ecole.setAttribute('list','dirEc')}
+ montrerMeta();majFiche();droits();PADS.forEach(x=>x.charger());setMode('edit');showStep(0);majProg()};
+const fermer=async()=>{if(cur){clearTimeout(asT);saveCurrent();if(!(CACHE[cur]&&CACHE[cur]._srv)&&CACHE[cur]&&!CACHE[cur]._srv)delete CACHE[cur]}cur=null;setMode('list');try{await chaine}catch(x){}renderList();scrollTo(0,0)};
+$('#bNew').onclick=nouvelle;$('#bClose').onclick=fermer;
+$('#bOut').onclick=async()=>{if(cur)await fermer();try{await api('POST','logout',null,{txt:'Déconnexion…'})}catch(x){}location.href='index'};
+/* « Grille DGS » : comme « Grille DEF » sur la page DGS, il ouvre l'autre grille (même traitement que ✕) */
+$('#bDgsAller').onclick=()=>$('#bDgs').onclick();
+$('#bDgs').onclick=async()=>{if(cur)await fermer();location.href='index'};
+/* « Grille DEF » : comme « Grille DGS », il enregistre la fiche ouverte puis ouvre la page de la grille DEF */
+$('#bDefIci').onclick=async()=>{if(cur)await fermer();location.href='def'};
+
+/* ===== PDF (jsPDF + AutoTable) ===== */
+/* v93 : texte des champs en cases (PDF) */
+const valSous=(n,s,o)=>{const v=String(o[n+'_'+s.k]==null?'':o[n+'_'+s.k]).trim();if(!v)return '';return s.l+' : '+(s.t==='tel'?'+509 '+v:v)+(s.suf&&s.t!=='tel'?' '+s.suf:'')};
+const valCompose=(q,o)=>{const n=nomQ(q.c),v=k=>String(o[k]==null?'':o[k]).trim(),L=[];
+ switch(q.t){
+  case 'grp':q.f.forEach(s=>{const x=valSous(n,s,o);if(x)L.push(x)});break;
+  case 'ens':{CYCLES.forEach((c,i)=>{const h=v(n+'_'+(i+1)+'_h'),f=v(n+'_'+(i+1)+'_f');if(h||f)L.push(c+' : H '+(h||0)+' / F '+(f||0)+' = '+((+h||0)+(+f||0)))});
+   const d=DISC.map(x=>v(n+'_disc_'+slugT(x))?x+' '+v(n+'_disc_'+slugT(x)):'').filter(Boolean);if(d.length)L.push('Par discipline : '+d.join(', '));break}
+  case 'presence':{if(v(n+'_periode'))L.push('Période : '+v(n+'_periode'));for(const [k,l] of [['el_g','Élèves garçons'],['el_f','Élèves filles'],['el','Total élèves'],['ens','Enseignants']]){const t=v(n+'_taux_'+k);if(t||v(n+'_'+k))L.push(l+' : '+(k==='el'?'':v(n+'_'+k)+' présents · ')+(t||'-')+(v(n+'_tr_'+k)?' ('+v(n+'_tr_'+k)+')':''))}break}
+  case 'diff':{const m=v(n+'_mat');q.o.forEach(x=>{const nv=v(n+'_niv_'+slugT(x));if(m.split(' ; ').includes(x)||nv)L.push(x+(nv?' : difficulté '+nv.toLowerCase():''))});if(v(n+'_p'))L.push('Précisions : '+v(n+'_p'));break}
+  case 'postes':q.o.forEach(([k,l,autre])=>{const b=n+'_'+k,qte=+v(b+'_q')||0;if(!qte)return;const noms=[];for(let i=1;i<=qte;i++)if(v(b+'_'+i))noms.push(v(b+'_'+i));L.push((autre&&v(b+'_lib')?l+' ('+v(b+'_lib')+')':l)+' : '+qte+(noms.length?' - '+noms.join(', '):''))});break}
+ if(v(n))L.push('Ancienne réponse : '+v(n));return L.join('\n')};
+const valTxt=(q,o)=>{const n=nomQ(q.c),v=k=>String(o[k]==null?'':o[k]).trim();let r='';
+ switch(q.t){
+  case 'grp':case 'ens':case 'presence':case 'diff':case 'postes':case 'retire':r=valCompose(q,o);break;case 'tri':r=v(n)+(v(n+'_p')?' - '+v(n+'_p'):'');break;case 'note':r=v(n)!==''?v(n)+' = '+NOTE_L[v(n)]:'';break;
+  case 'visite':r=[v(n+'_date')?v(n+'_date').split('-').reverse().join('/'):'',v(n+'_equipe')].filter(Boolean).join(' · ');break;
+  case 'duo':case 'trio':r=q.o.map((l,i)=>v(n+'_'+(i+1))?l+' : '+v(n+'_'+(i+1)):'').filter(Boolean).join(' · ');break;
+  case 'gf':r=CYCLES.map((c,i)=>(v(n+'_'+(i+1)+'_g')||v(n+'_'+(i+1)+'_f'))?c+' : G '+(v(n+'_'+(i+1)+'_g')||0)+' / F '+(v(n+'_'+(i+1)+'_f')||0):'').filter(Boolean).join('\n');break;
+  case 'action':r=[v(n+'_action'),v(n+'_resp')?'Resp. : '+v(n+'_resp'):'',v(n+'_ech')?'Échéance : '+v(n+'_ech').split('-').reverse().join('/'):'',v(n+'_cout')?'Coût : '+Number(v(n+'_cout')).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,' ')+' HTG':''].filter(Boolean).join(' · ');break;
+  default:r=v(n)}
+ if(o[n+'_src'])r+=(r?'\n':'')+'Source : '+o[n+'_src'];return r};
+const valVierge=q=>{switch(q.t){
+  case 'code':return 'DEF - ____ - ______ - ____';
+  case 'grp':return q.f.filter(s=>s.t!=='calc').map(s=>s.t==='radio'||s.t==='checks'||s.t==='tri'?s.l+' : '+(s.t==='tri'?TRI:s.o).map(x=>'[  ] '+x).join('  '):s.l+' : ____________').join('\n');
+  case 'ens':return CYCLES.map(c=>c+' : H ____ / F ____').join('\n')+'\nPar discipline : '+DISC.join(' ___ , ')+' ___';
+  case 'presence':return 'Période : ____________\nÉlèves garçons présents : ____ / inscrits ____\nÉlèves filles présentes : ____ / inscrites ____\nEnseignants présents : ____ / total ____';
+  case 'diff':return q.o.map(x=>'[  ] '+x+' - difficulté : [  ] faible  [  ] moyenne  [  ] élevée').join('\n')+'\nPrécisions : ';
+  case 'postes':return q.o.map(([k,l])=>l+' : nombre ____ - noms : ______________________').join('\n');case 'tri':return '[   ] Oui    [   ] Non    [   ] À vérifier\nPrécision : ';case 'note':return '0 [   ]    1 [   ]    2 [   ]    3 [   ]';case 'radio':case 'checks':return q.o.map(x=>'[   ] '+x).join('    ');case 'int':return q.suf?'________ '+q.suf:'';case 'duo':case 'trio':return q.o.map(l=>l+' : ______').join('    ');case 'gf':return CYCLES.map(c=>c+' : G ____ / F ____').join('\n');case 'action':return 'Action :\nResponsable :              Échéance :              Coût :';case 'visite':return 'Date :                    Équipe :';default:return ''}};
+const makePdf=(o,vierge,lot)=>{if(!window.jspdf){toast({type:'err',texte:'Module PDF indisponible.'});return null}const {jsPDF}=window.jspdf;let doc;if(lot&&lot.doc){doc=lot.doc;doc.addPage()}else doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=14,BL=[11,42,91],RD=[200,16,46];
+ /* En-tête : même présentation que la fiche PDF de la grille DGS (logo à gauche, titre, n° de fiche à droite, filet rouge) */
+ try{doc.addImage($('header img').src,'JPEG',M,9,24,24)}catch(e){}
+ doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...BL);doc.text("Ministère de l'Éducation Nationale et de la Formation Professionnelle",M+28,14);
+ doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Grille nationale de diagnostic initial',M+28,22);
+ doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text("Direction de l'Enseignement Fondamental (DEF)",M+28,28);
+ doc.setFontSize(8.5);doc.text('101 écoles à transformer en EFACAP',M+28,33);
+ if(vierge){doc.setFont('helvetica','bold');doc.text('FICHE VIERGE',W-M,13,{align:'right'});doc.setFont('helvetica','normal');doc.text('Fiche N° : ____________________',W-M,28,{align:'right'});doc.text('Date : ____ / ____ / ________',W-M,32.5,{align:'right'})}
+ else{doc.text('Fiche N° '+(lot?lot.id:(meta.fiche||'')),W-M,28,{align:'right'});doc.text('Créée le '+(lot?((lot.meta||{}).cree||''):(meta.cree||'')),W-M,32.5,{align:'right'})}
+ doc.setDrawColor(...RD);doc.setLineWidth(1.2);doc.line(M,37,W-M,37);
+ let y=43;
+ const base={margin:{left:M,right:M,top:16,bottom:16},theme:'grid',styles:{font:'helvetica',fontSize:8.4,cellPadding:1.6,lineColor:BL,lineWidth:.08,textColor:BL,valign:'top',minCellHeight:vierge?9:0},headStyles:{fillColor:BL,textColor:[255,255,255],fontStyle:'bold'}};
+ const T=(head,body,extra={})=>{doc.autoTable(Object.assign({},base,{startY:y,head:head?[head]:undefined,body},extra));y=doc.lastAutoTable.finalY+4};
+ const H=t=>{if(y>262){doc.addPage();y=16}doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...BL);doc.text(t,M,y+3);y+=6};
+ const v=k=>String(o[k]==null?'':o[k]);const com=v('commune')===AUTRE?v('commune_autre'):v('commune'),sect=v('section_communale')===AUTRE?v('section_autre'):v('section_communale');
+ H("École diagnostiquée");T(null,[['Département',vierge?'':v('departement')],['Commune',vierge?'':com],['Section communale',vierge?'':sect],['Adresse / localité',vierge?'':v('adresse')],["Nom de l'école",vierge?'':v('nom_etab')],["Code de l'école (SIGE)",vierge?'':v('code_ecole')]],{columnStyles:{0:{cellWidth:55,fontStyle:'bold',fillColor:[244,242,236]}}});
+ for(const s of S){H((s.b==='0'?'':s.b+'. ')+s.t);if(s.echelle){doc.setFont('helvetica','italic');doc.setFontSize(7.8);doc.text('Notation indicative : 0 = inexistant ; 1 = insuffisant ; 2 = partiel ; 3 = fonctionnel (sert à comparer les écarts ; pas une décision d\'accréditation).',M,y+1,{maxWidth:W-2*M});y+=6}
+  T(['Code','Informations à renseigner / constats','Réponse / observation'],s.q.filter(q=>q.t!=='retire'||(!vierge&&String(o[nomQ(q.c)]||'').trim())).map(q=>[q.c,q.l,vierge?valVierge(q):valTxt(q,o)]),{columnStyles:{0:{cellWidth:13,fontStyle:'bold'},1:{cellWidth:72}}})}
+ for(const [k,titre,def] of [['ann1','ANNEXE 1 - Fiche nominative du personnel',ANN1],['ann2','ANNEXE 2 - Fiche de cartographie des écoles associées',ANN2]]){H(titre);const n=vierge?1:+(o[k+'_n']||0);
+  if(!n){T(null,[['Aucune fiche enregistrée.']]);continue}for(let i=1;i<=n;i++)T([String(i),k==='ann1'?'Personne '+i:'École associée '+i],def.map(([c,l],j)=>[String(k==='ann1'?j+1:'EA-0'+(j+1)),l.replace(/^EA-0\d · /,'')+(vierge?'':' :\n'+(o[k+'_'+i+'_'+c]||''))]),{columnStyles:{0:{cellWidth:13,fontStyle:'bold'}}})}
+ H('Signatures et validation');if(y>230){doc.addPage();y=16}
+ const bw=(W-2*M-8)/2,dj=d=>d?d.split('-').reverse().join('/'):'';
+ [['Enquêteur ou enquêtrice','ev'],["Directeur de l'école",'dir'],['Représentant DDE / BDS','dde'],['Validation technique DEF / UCEFACAP','val']].forEach(([t,k],i)=>{const x=M+(i%2)*(bw+8),yy=y+Math.floor(i/2)*40;doc.setDrawColor(...BL);doc.setLineWidth(.3);doc.roundedRect(x,yy,bw,36,2,2);
+  doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(t,x+3,yy+6);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Nom : '+(vierge?'':v('sig_'+k+'_nom')),x+3,yy+12);doc.text('Date : '+(vierge?'':dj(v('sig_'+k+'_date'))),x+3,yy+18);
+  const im=!vierge&&o['sig_'+k+'_img'];if(im){try{const pr=doc.getImageProperties(im),s=Math.min(44/pr.width,13/pr.height);doc.addImage(im,'PNG',x+bw-3-pr.width*s,yy+19+(13-pr.height*s),pr.width*s,pr.height*s)}catch(e){}}
+  doc.line(x+3,yy+33,x+bw-3,yy+33);doc.setFontSize(7.2);doc.text('Signature',x+3,yy+35.5)});
+ y+=84;doc.setFont('helvetica','italic');doc.setFontSize(7.5);if(y>282){doc.addPage();y=16}doc.text('Méthode de collecte : distinguer « observé », « déclaré » et « document vérifié ». Rubriques non applicables : « S.O. » ; données indisponibles : « N.D. ».',M,y,{maxWidth:W-2*M});
+ if(lot)return doc;piedPages(doc,'Grille de travail');
+ doc.setProperties({title:'Grille DEF - '+(vierge?'fiche vierge':(o.nom_etab||meta.fiche)),creator:'Application DGS / DEF - MENFP'});return doc};
+const piedPages=(doc,t)=>{const np=doc.getNumberOfPages();for(let i=1;i<=np;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(120);doc.text('MENFP · DEF - Diagnostic initial des 101 écoles destinées à devenir EFACAP | '+t+' · page '+i+' / '+np,105,291,{align:'center'})}};
+const ouvrirPdf=(doc,nom)=>{try{const url=doc.output('bloburl');if(window.__lotOnglet){location.href=url;return}   /* onglet ouvert par le rapport : le PDF s'affiche ici */const w=window.open(url,'_blank');if(!w)doc.save(nom);else toast({texte:'Le PDF « '+nom+' » s\'ouvre dans un nouvel onglet (imprimer ou enregistrer depuis cet onglet).'})}catch(e){try{doc.save(nom)}catch(x){toast({type:'err',texte:'Le PDF n\'a pas pu être ouvert.'})}}};
+const nomPdf=o=>'Grille_DEF_'+String(o.nom_etab||'ecole').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_'+(meta.fiche||'')+'.pdf';
+const pdfDe=r=>{const garde=cur,gm=meta;meta=Object.assign({},r.meta);const pc=cur;cur=r.id;const doc=makePdf(r.data||{},false);cur=pc;const nom=nomPdf(r.data||{});meta=gm;cur=garde;if(doc)ouvrirPdf(doc,nom)};
+$('#bPdf').onclick=()=>{saveCurrent();const o=read(),doc=makePdf(o,false);if(doc)ouvrirPdf(doc,nomPdf(o))};
+$('#bBlank').onclick=()=>{const gm=meta;meta={};const doc=makePdf({},true);meta=gm;if(doc){try{doc.save('Grille_DEF_EFACAP_fiche_vierge.pdf');toast({texte:'Fiche vierge « Grille_DEF_EFACAP_fiche_vierge.pdf » téléchargée.'})}catch(e){ouvrirPdf(doc,'Grille_DEF_EFACAP_fiche_vierge.pdf')}}};
+
+/* ======================================================================
+   ADMINISTRATEUR : tableau de bord, rapport PDF, export Excel, impression groupée (fiches DEF)
+   ====================================================================== */
+const NOTES_Q=S.find(x=>x.id==='sI').q.filter(q=>q.t==='note');
+const AVIS=['Phase initiale','Renforcement','Travaux lourds'];
+const fichesDEF=()=>Object.values(CACHE).filter(r=>r._srv);
+const stats=L=>{const dep={};for(const d of DEPTS)dep[d]={t:0,f:0,b:0};let sans=0;
+ for(const r of L){const d=(r.data||{}).departement;if(!dep[d]){sans++;continue}dep[d].t++;r.statut==='Terminée'?dep[d].f++:dep[d].b++}
+ const notes=NOTES_Q.map(q=>{const v=L.map(r=>(r.data||{})[nomQ(q.c)]).filter(x=>x!==''&&x!=null).map(Number);return {q,n:v.length,m:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}});
+ const avis=AVIS.map(a=>[a,L.filter(r=>(r.data||{}).d_p5===a).length]);
+ const pieces=S.find(x=>x.id==='sJ').q.map(q=>[q,L.filter(r=>(r.data||{})[nomQ(q.c)]==='Oui').length]);
+ const t=L.length,f=L.filter(r=>r.statut==='Terminée').length;return {t,f,b:t-f,dep,sans,notes,avis,pieces,touches:DEPTS.filter(d=>dep[d].t).length}};
+const nf=x=>x==null?'-':x.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const renderDash=()=>{const box=$('#dash');box.hidden=!can('comptes');if(box.hidden)return;const L=fichesDEF(),st=stats(L);
+ const k=(v,l,sm)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
+ $('#dK').innerHTML=k(st.t,'fiches DEF','sur 101 écoles prévues')+k(st.f,'terminées',st.t?Math.round(st.f*100/st.t)+' % des fiches':'')+k(st.b,'brouillons','à compléter')+k(st.touches+' / '+DEPTS.length,'départements','ont au moins une fiche');
+ const mx=Math.max(1,...DEPTS.map(d=>st.dep[d].t));const dd=$('#dDep');dd.innerHTML='';
+ for(const d of DEPTS){const x=st.dep[d],b=document.createElement('button');b.type='button';b.className='hb'+(x.t?'':' vide');b.title=x.t?'Voir les '+x.t+' fiche(s) de '+d+' ('+x.f+' terminée(s), '+x.b+' brouillon(s))':'Aucune fiche pour '+d;
+  b.innerHTML='<span>'+esc(d)+'</span><span class="tr"><i style="width:'+(x.f*100/mx)+'%"></i><i class="br" style="width:'+(x.b*100/mx)+'%"></i></span><b>'+x.t+'</b>';b.onclick=()=>{$('#lQ').value=x.t?d:'';page=1;renderList();$('#lBox').scrollIntoView({behavior:'smooth'})};dd.append(b)}
+ const lg=document.createElement('div');lg.className='leg';lg.innerHTML='<span><i></i>Terminées</span><span><i class="br"></i>Brouillons</span>'+(st.sans?'<span>'+st.sans+' fiche(s) sans département</span>':'');dd.append(lg);
+ $('#dNotes').innerHTML=st.notes.map(x=>'<div class="hb'+(x.n?'':' vide')+'" title="'+esc(x.q.l)+' : '+(x.n?x.n+' fiche(s) notée(s)':'aucune note')+'"><span>'+x.q.c+' '+({'I.1':'Infrastructure','I.2':'Ressources humaines','I.3':'Matériel','I.4':'Écoles associées','I.5':'Formation hybride','I.6':'Gestion et données'}[x.q.c]||'')+'</span><span class="tr"><i style="width:'+((x.m||0)*100/3)+'%"></i></span><b>'+nf(x.m)+'</b></div>').join('');
+ const ma=Math.max(1,...st.avis.map(a=>a[1]));$('#dAvis').innerHTML=st.avis.map(([a,n])=>'<div class="hb'+(n?'':' vide')+'"><span>'+a+'</span><span class="tr"><i class="'+(a==='Travaux lourds'?'br':'')+'" style="width:'+(n*100/ma)+'%"></i></span><b>'+n+'</b></div>').join('');
+ const pd=$('#pDep'),v=pd.value;pd.innerHTML='<option value="">Tous les départements</option>'+DEPTS.filter(d=>st.dep[d].t).map(d=>'<option'+(d===v?' selected':'')+'>'+esc(d)+'</option>').join('');majLot()};
+const lotFiches=()=>{const s_=$('#pSt').value,d=$('#pDep').value;return fichesDEF().filter(r=>(!s_||r.statut===s_)&&(!d||(r.data||{}).departement===d)).sort((a,b)=>String((a.data||{}).departement||'').localeCompare(String((b.data||{}).departement||''),'fr')||String((a.data||{}).nom_etab||'').localeCompare(String((b.data||{}).nom_etab||''),'fr'))};
+const majLot=()=>{const n=lotFiches().length;$('#pNb').textContent=n+' fiche'+(n>1?'s':'')+' à imprimer';$('#bLot').disabled=!n};
+$('#pSt').onchange=majLot;$('#pDep').onchange=majLot;
+const attendre=()=>new Promise(r=>setTimeout(r,0));
+/* Impression groupée : une fiche DEF complète par école, dans un seul PDF */
+const pageListe=(L,titre)=>{   /* page de garde : la liste des écoles (avec la section communale) */
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),BL=[11,42,91],RD=[200,16,46],M=14,W=210,d=new Date(),z=n=>String(n).padStart(2,'0');
+ try{doc.addImage($('header img').src,'JPEG',M,9,24,24)}catch(e){}
+ doc.setTextColor(...BL);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text("Ministère de l'Éducation Nationale et de la Formation Professionnelle",M+28,14);
+ doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text(titre+' ('+L.length+')',M+28,22);doc.setFont('helvetica','normal');doc.setFontSize(9);
+ doc.text("Direction de l'Enseignement Fondamental (DEF) - Diagnostic EFACAP · Imprimé le "+z(d.getDate())+'/'+z(d.getMonth()+1)+'/'+d.getFullYear()+' par '+(me?me.nom:''),M+28,27.5,{maxWidth:W-M-(M+28)});
+ doc.setDrawColor(...RD);doc.setLineWidth(1.2);doc.line(M,36,W-M,36);
+ const sec=x=>(/^Autre/.test(x.section_communale||'')?x.section_autre:x.section_communale)||'-',com=x=>(/^Autre/.test(x.commune||'')?x.commune_autre:x.commune)||'-',dt=t=>{if(!t)return '-';const e=new Date(t);return z(e.getDate())+'/'+z(e.getMonth()+1)+'/'+e.getFullYear()+' '+z(e.getHours())+':'+z(e.getMinutes())};
+ doc.autoTable({startY:42,margin:{left:M,right:M,bottom:18},theme:'grid',styles:{font:'helvetica',fontSize:8.3,cellPadding:1.6,textColor:BL,lineColor:BL,lineWidth:.08},headStyles:{fillColor:BL,textColor:255},
+  head:[['N°','N° de fiche','École','Section communale','Commune','Département','Enquêteur','Statut','Modifiée le']],
+  body:L.map((r,i)=>{const x=r.data||{};return [String(i+1),r.id,x.nom_etab||'-',sec(x),com(x),x.departement||'-',r.auteur||r.owner||'-',r.statut||'-',dt(r.ts)]})});
+ return doc};
+const imprimerDEF=async(L,lib,btn,titre)=>{if(!L.length)return toast({type:'info',texte:'Aucune fiche DEF pour ce choix.'});if(btn)btn.disabled=true;ldOn('Préparation du PDF ('+L.length+' fiches)…');
+ try{let doc=pageListe(L,titre||'Fiches DEF');for(const r of L){const x=makePdf(r.data||{},false,{doc,id:r.id,meta:r.meta,statut:r.statut});if(!x)return;doc=x;await attendre()}
+  piedPages(doc,'Impression groupée');
+  ouvrirPdf(doc,'Grille_DEF_fiches_'+lib+'_'+new Date().toISOString().slice(0,10)+'.pdf')}
+ catch(x){toast({type:'err',titre:'PDF impossible',texte:'Le PDF groupé n\'a pas pu être créé.',detail:String(x)})}finally{ldOff();if(btn)btn.disabled=false}};
+const sansAccent=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_');
+$('#bLot').onclick=()=>{const s_=$('#pSt').value,d_=$('#pDep').value,lib=(s_?(s_==='Terminée'?'terminees':'brouillons'):'toutes')+(d_?'_'+sansAccent(d_):'');
+ imprimerDEF(lotFiches(),lib,$('#bLot'),(d_?'Département '+d_+' - ':'')+(s_==='Terminée'?'Fiches DEF terminées':s_?'Fiches DEF en brouillon':'Toutes les fiches DEF'))};
+/* Rapport général : impression des fiches détaillées choisies (par commune, section communale…) */
+const trierDEF=L=>L.sort((a,b)=>[(a.data||{}).departement,(a.data||{}).commune,(a.data||{}).section_communale,(a.data||{}).nom_etab].join('|').localeCompare([(b.data||{}).departement,(b.data||{}).commune,(b.data||{}).section_communale,(b.data||{}).nom_etab].join('|'),'fr'));
+window.DGS_LOT_DEF=(ids,titre)=>imprimerDEF(trierDEF(fichesDEF().filter(r=>ids.includes(r.id))),sansAccent(titre||'selection'),null,titre);
+{const q=new URLSearchParams(location.search);if(q.get('lot')==='1'){let n=0;const t=setInterval(()=>{let L=null;try{L=JSON.parse(sessionStorage.getItem('dgsLotDEF')||'null')}catch(x){}
+  if(!L||++n>60){clearInterval(t);return}if(me&&fichesDEF().length){clearInterval(t);sessionStorage.removeItem('dgsLotDEF');history.replaceState(null,'',location.pathname);window.__lotOnglet=true;window.DGS_LOT_DEF(L.ids,L.titre)}},500)}}
+/* Rapports : rapport.js (afficher à l'écran, voir en PDF, imprimer) */
+window.DGS_MOI=()=>me?me.nom:'';window.DGS_TOAST=o=>toast(o);
+const rapport=g=>{if(!can('comptes'))return;if(window.RapportGeneral)RapportGeneral.ouvrir({grille:g});else toast({type:'err',titre:'Rapport indisponible',texte:'Le fichier rapport.js est absent du dossier dgs.'})};
+$('#bRap').onclick=()=>rapport('DEF');$('#bRapG').onclick=()=>rapport('TOUT');
+/* Export Excel : une ligne par fiche, une colonne par réponse */
+$('#bXls').onclick=async()=>{if(!window.XLSX)return toast({type:'err',texte:'Module Excel indisponible.'});try{await charger();renderList()}catch(x){}const L=fichesDEF();if(!L.length)return toast({type:'err',texte:'Aucune fiche DEF à exporter.'});
+ ldOn('Préparation du fichier Excel…');try{await attendre();
+ const cols=[['N° fiche',r=>r.id],['Statut',r=>r.statut],['Enquêteur (compte)',r=>r.auteur],['Modifiée le',r=>fmt(r.ts)],['Département',r=>r.data.departement],['Commune',r=>commune(r.data)],['Section communale',r=>r.data.section_communale===AUTRE?r.data.section_autre:r.data.section_communale],['Adresse',r=>r.data.adresse],["Nom de l'école",r=>r.data.nom_etab],['Code école',r=>r.data.code_ecole]];
+ const num=x=>/^\d+$/.test(String(x||''))?Number(x):(x==null?'':x);
+ for(const sec of S)for(const q of sec.q){const n=nomQ(q.c),L_=q.c+' '+q.l;
+  if(q.t==='visite'){cols.push([q.c+' Date de visite',r=>r.data[n+'_date']],[q.c+' Équipe',r=>r.data[n+'_equipe']])}
+  else if(q.t==='grp')q.f.forEach(s=>cols.push([q.c+' '+s.l,r=>s.t==='int'||s.t==='calc'?num(r.data[n+'_'+s.k]):r.data[n+'_'+s.k]]));
+  else if(q.t==='ens'){CYCLES.forEach((c,i)=>cols.push([q.c+' '+c+' hommes',r=>num(r.data[n+'_'+(i+1)+'_h'])],[q.c+' '+c+' femmes',r=>num(r.data[n+'_'+(i+1)+'_f'])]));DISC.forEach(d=>cols.push([q.c+' '+d,r=>num(r.data[n+'_disc_'+slugT(d)])]))}
+  else if(q.t==='presence'){cols.push([q.c+' Période',r=>r.data[n+'_periode']]);for(const [k,l] of [['el_g','élèves garçons'],['el_f','élèves filles'],['el','total élèves'],['ens','enseignants']]){if(k!=='el')cols.push([q.c+' Présents '+l,r=>num(r.data[n+'_'+k])]);cols.push([q.c+' Taux '+l+' (%)',r=>{const x=String(r.data[n+'_taux_'+k]||'').replace(/\s*%$/,'');return x===''?'':Number(x)}],[q.c+' Tranche '+l,r=>r.data[n+'_tr_'+k]])}}
+  else if(q.t==='diff'){q.o.forEach(m=>cols.push([q.c+' '+m,r=>String(r.data[n+'_mat']||'').split(' ; ').includes(m)?'Oui':''],[q.c+' '+m+' niveau',r=>r.data[n+'_niv_'+slugT(m)]]));cols.push([q.c+' Précisions',r=>r.data[n+'_p']])}
+  else if(q.t==='postes')q.o.forEach(([k,l,autre])=>{const b=n+'_'+k;if(autre)cols.push([q.c+' '+l+' (poste)',r=>r.data[b+'_lib']]);cols.push([q.c+' '+l+' (nombre)',r=>num(r.data[b+'_q'])],[q.c+' '+l+' (noms)',r=>{const x=[];for(let i=1;i<=(+r.data[b+'_q']||0);i++)if(r.data[b+'_'+i])x.push(r.data[b+'_'+i]);return x.join(' ; ')}])});
+  else if(q.t==='duo'||q.t==='trio')q.o.forEach((l,i)=>cols.push([q.c+' '+l,r=>num(r.data[n+'_'+(i+1)])]));
+  else if(q.t==='gf')CYCLES.forEach((c,i)=>{cols.push([q.c+' '+c+' garçons',r=>num(r.data[n+'_'+(i+1)+'_g'])],[q.c+' '+c+' filles',r=>num(r.data[n+'_'+(i+1)+'_f'])])});
+  else if(q.t==='action')cols.push([q.c+' Action',r=>r.data[n+'_action']],[q.c+' Responsable',r=>r.data[n+'_resp']],[q.c+' Échéance',r=>r.data[n+'_ech']],[q.c+' Coût (HTG)',r=>num(r.data[n+'_cout'])]);
+  else if(q.t==='tri')cols.push([L_,r=>r.data[n]],[q.c+' Précision',r=>r.data[n+'_p']]);
+  else cols.push([L_,r=>q.t==='int'||q.t==='note'?num(r.data[n]):r.data[n]]);
+  if(COMPOSES.includes(q.t)&&q.t!=='retire')cols.push([q.c+' Ancienne réponse (avant révision)',r=>r.data[n]]);
+  if(AVEC_SOURCE(q))cols.push([q.c+' Source',r=>r.data[n+'_src']])}
+ for(const k of ['ev','dir','dde','val'])cols.push(['Signature '+{ev:'enquêteur',dir:'directeur',dde:'DDE / BDS',val:'validation DEF'}[k]+' - nom',r=>r.data['sig_'+k+'_nom']],['Signature '+{ev:'enquêteur',dir:'directeur',dde:'DDE / BDS',val:'validation DEF'}[k]+' - date',r=>r.data['sig_'+k+'_date']]);
+ const rows=[cols.map(c=>c[0]),...L.map(r=>{const x=Object.assign({},r,{data:r.data||{}});return cols.map(c=>{const v=c[1](x);return v==null?'':v})})];
+ const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=cols.map((c,i)=>({wch:i<10?18:Math.min(40,Math.max(12,c[0].length*0.6))}));ws['!autofilter']={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:rows.length-1,c:cols.length-1}})};XLSX.utils.book_append_sheet(wb,ws,'Fiches DEF');
+ const ann=[['N° fiche',"École",'Annexe','N°',...ANN1.map(a=>a[1])]];for(const r of L){const o=r.data||{};for(let i=1;i<=+(o.ann1_n||0);i++)ann.push([r.id,o.nom_etab||'','1 - Personnel',i,...ANN1.map(([c])=>o['ann1_'+i+'_'+c]||'')])}
+ const ws2=XLSX.utils.aoa_to_sheet(ann);ws2['!cols']=[{wch:22},{wch:28},{wch:14},{wch:5},{wch:40},{wch:40},{wch:40},{wch:40}];XLSX.utils.book_append_sheet(wb,ws2,'Annexe 1 personnel');
+ const an2=[['N° fiche',"École",'N°',...ANN2.map(a=>a[1])]];for(const r of L){const o=r.data||{};for(let i=1;i<=+(o.ann2_n||0);i++)an2.push([r.id,o.nom_etab||'',i,...ANN2.map(([c])=>o['ann2_'+i+'_'+c]||'')])}
+ const ws3=XLSX.utils.aoa_to_sheet(an2);ws3['!cols']=[{wch:22},{wch:28},{wch:5},{wch:40},{wch:40},{wch:40},{wch:40}];XLSX.utils.book_append_sheet(wb,ws3,'Annexe 2 écoles assoc.');
+ const st=stats(L),res=[['Département','Total','Terminées','Brouillons'],...DEPTS.map(d=>[d,st.dep[d].t,st.dep[d].f,st.dep[d].b]),[],['Domaine','Fiches notées','Moyenne (0 à 3)'],...st.notes.map(x=>[x.q.c+' '+x.q.l,x.n,x.m==null?'':Math.round(x.m*100)/100]),[],['Avis P5','Fiches'],...st.avis]
+ const ws4=XLSX.utils.aoa_to_sheet(res);ws4['!cols']=[{wch:60},{wch:14},{wch:16},{wch:12}];XLSX.utils.book_append_sheet(wb,ws4,'Résumé');
+ const nom='Export_DEF_fiches_'+new Date().toISOString().slice(0,10)+'.xlsx';XLSX.writeFile(wb,nom);toast({texte:'« '+nom+' » téléchargé : '+L.length+' fiche'+(L.length>1?'s':'')+', '+cols.length+' colonnes.'})}
+ catch(x){toast({type:'err',titre:'Export impossible',texte:'Le fichier Excel n\'a pas pu être créé.',detail:String(x)})}finally{ldOff()}};
+
+
+/* ===== Bouton « Retour » du navigateur : on ne quitte pas la plateforme en restant connecté =====
+   Connecté, le retour demande confirmation, déconnecte puis ramène à la page d'accueil ;
+   ainsi « Accéder à la plateforme » redemande le nom d'utilisateur et le mot de passe. */
+let gardeRetour=false;
+function armerRetour(){if(gardeRetour)return;gardeRetour=true;try{history.pushState({dgsGarde:1},'',location.href)}catch(x){}}
+/* Chrome ignore une entrée d'historique ajoutée sans geste de l'utilisateur (ex. juste après un rechargement) :
+   on en ajoute une au premier clic ou à la première touche, pour que « Retour » affiche toujours le message. */
+let gesteRetour=false;
+const gesteArme=()=>{if(gesteRetour||!me)return;gesteRetour=true;try{history.pushState({dgsGarde:2},'',location.href)}catch(x){}gardeRetour=true};
+addEventListener('pointerdown',gesteArme,true);addEventListener('keydown',gesteArme,true);
+{const f=()=>{armerRetour();removeEventListener('pointerdown',f,true);removeEventListener('keydown',f,true)};addEventListener('pointerdown',f,true);addEventListener('keydown',f,true)}
+window.addEventListener('popstate',async()=>{gardeRetour=false;
+ if(!me){history.back();return}                       // déjà déconnecté : retour normal
+ const ic=document.querySelector('#cfm .cfm-ic svg'),icOld=ic?ic.innerHTML:'';if(ic)ic.innerHTML='<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>';   // icône « sortie »
+ const ok=await confirmer({titre:'Quitter la plateforme ?',texte:'Vous allez être déconnecté et revenir à la page d\'accueil. Votre travail déjà saisi est enregistré.',ok:'Se déconnecter et quitter'});if(ic)ic.innerHTML=icOld;
+ if(!ok){armerRetour();return}
+ if(cur)await fermer();try{await api('POST','logout',null,{txt:'Déconnexion…'})}catch(x){}
+ location.replace('./')});
+
+/* ===== Déconnexion automatique après inactivité (tous les comptes sauf le superadmin) =====
+   Durée donnée par le serveur (me.inactivite, réglée dans api/config.php). Avertissement 2 minutes avant,
+   avec compte à rebours et bouton « Rester connecté ». L'activité d'un onglet compte pour les autres. */
+let inactDer=Date.now(),inactEnvoi=0,inactT=null,inactBox=null;
+const inactMin=()=>me&&me.inactivite>0?me.inactivite:0;
+const inactLire=()=>{let v=inactDer;try{v=Math.max(v,+localStorage.getItem('dgsActivite')||0)}catch(x){}return v};
+const inactNoter=()=>{inactDer=Date.now();try{localStorage.setItem('dgsActivite',String(inactDer))}catch(x){}
+ if(inactMin()&&Date.now()-inactEnvoi>60000){inactEnvoi=Date.now();api('POST','activite',{},{bg:1}).catch(()=>{})}};
+const inactActivite=()=>{if(!me||(inactBox&&!inactBox.hidden))return;inactNoter()};   // pendant l'avertissement, seul le bouton compte
+['pointerdown','keydown','wheel','touchstart','input'].forEach(e=>addEventListener(e,inactActivite,{capture:true,passive:true}));
+const inactBoite=()=>{if(inactBox)return inactBox;const b=document.createElement('div');b.id='inactW';b.hidden=true;b.setAttribute('role','alertdialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-labelledby','inactT');
+ b.innerHTML='<div class="inact-box"><div class="inact-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div><h2 id="inactT">Toujours là ?</h2><p>Sans activité, vous serez déconnecté automatiquement dans</p><div class="inact-s" aria-live="polite">2:00</div><p class="inact-n">Votre travail déjà saisi est enregistré.</p><div class="inact-a"><button type="button" class="inact-q">Se déconnecter</button><button type="button" class="inact-r">Rester connecté</button></div></div>';
+ const st=document.createElement('style');st.textContent='#inactW{position:fixed;inset:0;z-index:100000;background:rgba(11,42,91,.45);display:grid;place-items:center;padding:16px}#inactW[hidden]{display:none!important}#inactW .inact-box{background:#FFFFFF;border-radius:14px;max-width:420px;width:100%;padding:26px 24px;text-align:center;color:#0B2A5B;box-shadow:0 20px 50px rgba(11,42,91,.3);font-family:inherit}#inactW .inact-ic{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:#F4F2EC;display:grid;place-items:center}#inactW .inact-ic svg{width:28px;height:28px;fill:none;stroke:#C8102E;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#inactW h2{margin:0 0 6px;font-size:20px}#inactW p{margin:4px 0;font-size:14.5px;color:#0B2A5B}#inactW .inact-n{font-size:13px;opacity:.75}#inactW .inact-s{font-size:40px;font-weight:800;color:#C8102E;margin:6px 0 4px;font-variant-numeric:tabular-nums}#inactW .inact-a{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}#inactW button{font:inherit;font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:8px;cursor:pointer;border:1.5px solid #0B2A5B}#inactW .inact-q{background:#FFFFFF;color:#0B2A5B}#inactW .inact-r{background:#0B2A5B;color:#FFFFFF}';
+ document.head.append(st);document.body.append(b);
+ b.querySelector('.inact-r').onclick=()=>{b.hidden=true;inactEnvoi=0;inactNoter()};
+ b.querySelector('.inact-q').onclick=()=>{b.hidden=true;inactQuitter(false)};
+ inactBox=b;return b};
+const inactQuitter=async auto=>{clearInterval(inactT);if(inactBox)inactBox.hidden=true;const n=inactMin();
+ const txt=auto?'Vous avez été déconnecté après '+n+' minutes d\'inactivité. Reconnectez-vous pour continuer.':'Vous êtes déconnecté.';
+ if(auto)try{sessionStorage.setItem('dgsInactif',txt)}catch(x){}if(cur)await fermer();try{await api('POST','logout',null,{txt:'Déconnexion…'})}catch(x){}location.replace('index');};
+const inactTic=()=>{if(!me||!inactMin()){clearInterval(inactT);if(inactBox)inactBox.hidden=true;return}
+ const reste=inactMin()*60000-(Date.now()-inactLire());
+ if(reste<=0){inactQuitter(true);return}
+ const b=inactBoite();
+ if(reste<=120000){if(b.hidden){b.hidden=false;b.querySelector('.inact-r').focus()}const s=Math.ceil(reste/1000);b.querySelector('.inact-s').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ else if(!b.hidden)b.hidden=true};                      // activité dans un autre onglet
+function inactDemarrer(){clearInterval(inactT);inactEnvoi=Date.now();inactDer=Date.now();try{localStorage.setItem('dgsActivite',String(inactDer))}catch(x){}if(inactMin())inactT=setInterval(inactTic,1000)}
+/* ===== Démarrage : session ouverte sur index.html ? ===== */
+const demarrer=async()=>{let j;try{j=await api('GET','me',null,{bg:1})}catch(x){location.replace('index'+(x&&/mise à jour/i.test(x.message||'')?'#maj':''));return}me=j.user;
+ if(!(me.grilles||[]).includes('DEF')){location.replace('index');return}armerRetour();inactDemarrer();if(window.I18N)I18N.compte(me.langue);
+ $('#chargement').hidden=true;
+ const w=$('#who');w.innerHTML='';const b=document.createElement('b');b.textContent=me.nom;const l2=document.createElement('span');l2.className='l2';const el=document.createElement('span');el.className='enl';const dt=document.createElement('span');dt.className='dot on';el.append(dt,'Connecté');const rl=document.createElement('span');rl.className='role';rl.textContent=ROLE_NOM[me.role]||me.role;l2.append(el,rl);w.append(b,l2);
+ $('#bNew').hidden=!can('creer')||estDir();$('#bBlank').hidden=!can('exporter');$('#rechW').hidden=me.role!=='pedagogue';$('#bMonTB').hidden=!(window.DGS_travail&&DGS_travail.roles.includes(me.role));$('#bDgs').hidden=!(me.grilles||[]).includes('DGS');$('#bDgsAller').hidden=$('#bDgs').hidden;$('#bDefIci').hidden=$('#bDgs').hidden;
+ $('#lT').textContent=can('tout_voir')?'Toutes les fiches DEF':estDir()?'Fiches DEF de mon école':'Mes fiches DEF';
+ $('#lRights').textContent='Rôle : '+(ROLE_NOM[me.role]||me.role)+(me.role==='pedagogue'?' · vous remplissez les informations générales, les sections B et C, l\'annexe 1 et votre signature. Pour compléter le brouillon d\'un autre pédagogue, saisissez le code de l\'école dans « Rechercher un brouillon ».':me.role==='ingdef'?' · vous remplissez les sections D à J et l\'annexe 2 de toutes les fiches DEF.':estDir()?' · section A de la fiche DEF de votre école (identification et signature : dans la grille DGS).':' · accès complet.');
+ droits();setMode('list');$('#lBox').innerHTML='<div class="charge"><span class="spin g"></span><span>Chargement des fiches DEF…</span></div>';
+ try{await charger();renderList();if(window.DGS_travail)DGS_travail.ouvrirDepuisAdresse()}catch(x){$('#lBox').innerHTML='';sayErr(x,'Impossible de charger les fiches DEF')}
+ /* v84 : ouverture directe depuis la grille DGS (def?ouvrir=N° ou def?voir=N°) */
+ {const q=new URLSearchParams(location.search),no=q.get('ouvrir')||q.get('voir');
+  if(no){history.replaceState(null,'',location.pathname);const r=CACHE[no];
+   if(!r)toast({type:'err',texte:'Fiche DEF '+no+' introuvable ou non autorisée.'});
+   else if(q.get('voir')||(role()!=='admin'&&r.statut==='Terminée'))pdfDe(r);else ouvrir(no)}}
+ setInterval(()=>{if(!cur){api('GET','me',null,{bg:1}).catch(()=>{});charger().then(()=>{if(!cur)renderList()}).catch(()=>{})}},45000)};
+showStep(0);setMode('list');demarrer();
+}
+</script>
+<script src="rapport.js?v=76"></script>
+<link rel="stylesheet" href="ecrans.css?v=4">
+<link rel="stylesheet" href="carte.css?v=8">
+<script src="position.js?v=4"></script>
+<script src="securite.js?v=2"></script>
+</body>
+</html>

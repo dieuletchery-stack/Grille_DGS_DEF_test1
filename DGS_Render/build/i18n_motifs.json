@@ -1,0 +1,736 @@
+[
+ [
+  "Direction de l'Enseignement Fondamental \\(DEF\\) - Diagnostic EFACAP · Imprimé le (\\S+) par (.+)",
+  "Direksyon Ansèyman Fondamantal (DEF) - Dyagnostik EFACAP · Enprime le $1 pa $2"
+ ],
+ [
+  "Direction du Génie Scolaire \\(DGS\\) - Grille d'évaluation · Imprimé le (\\S+) par (.+)",
+  "Direksyon Jeni Lekòl (DGS) - Griy evalyasyon · Enprime le $1 pa $2"
+ ],
+ [
+  "Département (.+) - (.+)",
+  "Depatman $1 - {2}",
+  "x"
+ ],
+ [
+  "Imprimer les fiches détaillées \\((\\d+)\\)",
+  "Enprime fich detaye yo ($1)"
+ ],
+ [
+  "Fiches détaillées - (.+)",
+  "Fich detaye - {1}"
+ ],
+ [
+  "Les fiches (DGS|DEF) \\((\\d+)\\) s'ouvrent dans un nouvel onglet pour l'impression\\.",
+  "Fich $1 yo ($2) ap louvri nan yon nouvo onglè pou enprime."
+ ],
+ [
+  "Autorisez les fenêtres \\(pop-up\\) pour ouvrir l'impression des fiches (DGS|DEF)\\.",
+  "Pèmèt fenèt yo (pop-up) pou louvri enpresyon fich $1 yo."
+ ],
+ [
+  "\\[ \\] ([^\\[]+?)(?=\\s*\\[|$)",
+  "[ ] {1}"
+ ],
+ [
+  "Période : du (\\S+) au (\\S+)",
+  "Peryòd : soti $1 rive $2"
+ ],
+ [
+  "Édité le (\\S+) à (\\S+) par (.+)",
+  "Pibliye le $1 a $2 pa $3"
+ ],
+ [
+  "Édité le (\\S+) à (\\S+)",
+  "Pibliye le $1 a $2"
+ ],
+ [
+  "Sélectionner la fiche (.+)",
+  "Chwazi fich $1",
+  "x"
+ ],
+ [
+  "Session fermée après (\\d+) minutes d'inactivité : reconnectez-vous\\.",
+  "Sesyon an fèmen apre $1 minit san aktivite : konekte ankò."
+ ],
+ [
+  "Vous avez été déconnecté après (\\d+) minutes d'inactivité\\. Reconnectez-vous pour continuer\\.",
+  "Ou te dekonekte apre $1 minit san aktivite. Konekte ankò pou kontinye."
+ ],
+ [
+  "Trop de tentatives échouées\\. Réessayez dans (\\d+) minutes\\.",
+  "Twòp tantativ ki echwe. Eseye ankò nan $1 minit."
+ ],
+ [
+  "Accès refusé : votre rôle n'a pas accès à la grille (\\w+)\\.",
+  "Aksè refize : wòl ou pa gen aksè ak griy $1 la."
+ ],
+ [
+  "Une fiche existe déjà pour l'école de code « ([^»]+) » \\(fiche N° ([^)]+)\\)",
+  "Gen yon fich deja pou lekòl ki gen kòd « $1 » (fich N° $2)"
+ ],
+ [
+  "Une fiche (DGS|DEF) existe déjà pour le code « ([^»]+) » \\(fiche N° ([^,]+), ([^)]+)\\)",
+  "Gen yon fich $1 deja pou kòd « $2 » (fich N° $3, $4)"
+ ],
+ [
+  " : utilisez « Rechercher » avec ce code pour la compléter\\.",
+  " : sèvi ak « Chèche » ak kòd sa a pou konplete l."
+ ],
+ [
+  "Un seul administrateur est autorisé : « ([^»]+) » est déjà administrateur\\.",
+  "Yon sèl administratè otorize : « $1 » se administratè deja."
+ ],
+ [
+  "Choisissez un autre rôle \\(([^)]+)\\)",
+  "Chwazi yon lòt wòl ($1)"
+ ],
+ [
+  "Ce compte possède (\\d+) fiche\\(s\\)",
+  "Kont sa a gen $1 fich"
+ ],
+ [
+  "Champs obligatoires avant de signer : (.+)\\.",
+  "Chan obligatwa anvan ou siyen : $1."
+ ],
+ [
+  "(\\d+) fiche\\(s\\)",
+  "$1 fich"
+ ],
+ [
+  "(\\d+) fiches?",
+  "$1 fich"
+ ],
+ [
+  "Fiche (\\d+) sur (\\d+)",
+  "Fich $1 sou $2"
+ ],
+ [
+  "Étape (\\d+) sur (\\d+)",
+  "Etap $1 sou $2"
+ ],
+ [
+  "Page (\\d+) sur (\\d+)",
+  "Paj $1 sou $2"
+ ],
+ [
+  "Page (\\d+) / (\\d+)",
+  "Paj $1 / $2"
+ ],
+ [
+  "(\\d+) élèves?",
+  "$1 elèv"
+ ],
+ [
+  "(\\d+) écoles?",
+  "$1 lekòl"
+ ],
+ [
+  "(\\d+) comptes?",
+  "$1 kont"
+ ],
+ [
+  "(\\d+) minutes?",
+  "$1 minit"
+ ],
+ [
+  "(\\d+) jours?",
+  "$1 jou"
+ ],
+ [
+  "élèves garçons",
+  "elèv tigason"
+ ],
+ [
+  "élèves filles",
+  "elèv tifi"
+ ],
+ [
+  "professeurs hommes",
+  "pwofesè gason"
+ ],
+ [
+  "professeurs femmes",
+  "pwofesè fanm"
+ ],
+ [
+  "personnel administratif et de soutien",
+  "pèsonèl administratif ak sipò"
+ ],
+ [
+  "nom du directeur ou de la directrice",
+  "non direktè oswa direktris la"
+ ],
+ [
+  "(\\d+) terminées?",
+  "$1 fini"
+ ],
+ [
+  "(\\d+) brouillons?",
+  "$1 brouyon"
+ ],
+ [
+  "(\\d+) en attente",
+  "$1 ann atant"
+ ],
+ [
+  "terminée\\(s\\)",
+  "fini"
+ ],
+ [
+  "brouillon\\(s\\)",
+  "brouyon"
+ ],
+ [
+  "(\\d+) cette semaine",
+  "$1 semèn sa a"
+ ],
+ [
+  "(\\d+) départements? sur (\\d+) ont commencé à enregistrer des fiches",
+  "$1 depatman sou $2 kòmanse anrejistre fich"
+ ],
+ [
+  "(\\d+) départements?",
+  "$1 depatman"
+ ],
+ [
+  "(\\d+) a au moins une fiche terminée",
+  "$1 gen omwen yon fich ki fini"
+ ],
+ [
+  "(\\d+) ont au moins une fiche terminée",
+  "$1 gen omwen yon fich ki fini"
+ ],
+ [
+  "(\\d+) fiches? sans département",
+  "$1 fich san depatman"
+ ],
+ [
+  "fiches (\\d+) à (\\d+) sur (\\d+) \\((\\d+) par page\\)",
+  "fich $1 rive $2 sou $3 ($4 pa paj)"
+ ],
+ [
+  "Voir les (\\d+) fiches?",
+  "Wè $1 fich"
+ ],
+ [
+  "Voir les (\\d+) fich",
+  "Wè $1 fich"
+ ],
+ [
+  "les (\\d+) fich(?:es)? affichées par la recherche",
+  "$1 fich rechèch la afiche yo"
+ ],
+ [
+  "Rôle : ([^·]+?) · ",
+  "Wòl : {1} · "
+ ],
+ [
+  "Droits : ",
+  "Dwa : "
+ ],
+ [
+  "\\blire ses fiches\\b",
+  "li fich pa l yo"
+ ],
+ [
+  "\\bvoir toutes les fiches\\b",
+  "wè tout fich yo"
+ ],
+ [
+  "\\bsaisir\\b",
+  "ranpli"
+ ],
+ [
+  "\\bmodifier\\b",
+  "modifye"
+ ],
+ [
+  "\\bimporter\\b",
+  "enpòte"
+ ],
+ [
+  "\\bsupprimer\\b",
+  "efase"
+ ],
+ [
+  "Il y a (\\d+) min",
+  "Sa gen $1 min"
+ ],
+ [
+  "il y a (\\d+) min",
+  "sa gen $1 min"
+ ],
+ [
+  "([A-Z])\\. État physique - (.+)",
+  "$1. Eta fizik - {2}",
+  "d"
+ ],
+ [
+  "par (.+)",
+  "pa $1",
+  "x"
+ ],
+ [
+  "Sélectionner (.+)",
+  "Chwazi $1",
+  "x"
+ ],
+ [
+  "Supprimer (.+) \\?",
+  "Efase $1 ?",
+  "x"
+ ],
+ [
+  "(\\d+)\\. (.+)",
+  "$1. {2}",
+  "d"
+ ],
+ [
+  "(\\d+)\\) (.+)",
+  "$1) {2}",
+  "d"
+ ],
+ [
+  "([a-z])\\) (.+)",
+  "$1) {2}",
+  "d"
+ ],
+ [
+  "([A-Z][a-z]?x?\\.\\d+|P\\d|\\d\\.\\d+) (.+)",
+  "$1 {2}",
+  "d"
+ ],
+ [
+  "(.+?) : (.+)",
+  "{1} : {2}",
+  "d"
+ ],
+ [
+  "(.+?) - (.+)",
+  "{1} - {2}",
+  "d"
+ ],
+ [
+  "(.+?) \\((.+)\\)",
+  "{1} ({2})",
+  "d"
+ ],
+ [
+  "Mis à jour le (\\S+) à (\\S+)",
+  "Mizajou le $1 a $2",
+  "x"
+ ],
+ [
+  "fiches terminées · (\\d+) %",
+  "fich ki fini · $1 %",
+  "x"
+ ],
+ [
+  "Répartition par commune · (.+)",
+  "Repatisyon pa komin · $1",
+  "x"
+ ],
+ [
+  "État des fiches (DGS|DEF)",
+  "Eta fich $1",
+  "x"
+ ],
+ [
+  "fiches (DGS|DEF)",
+  "fich $1",
+  "x"
+ ],
+ [
+  "Photo (\\d+)",
+  "Foto $1",
+  "x"
+ ],
+ [
+  "(\\d+) sur (\\d+)",
+  "$1 sou $2",
+  "x"
+ ],
+ [
+  "Nom d'utilisateur changé : « (.+) » se connecte maintenant avec « (.+) » \\(même mot de passe\\)\\.",
+  "Non itilizatè a chanje : « $1 » ap konekte kounye a ak « $2 » (menm modpas la).",
+  "x"
+ ],
+ [
+  "Le nom d'utilisateur « (.+) » est déjà pris par un autre compte\\. Choisissez-en un autre\\.",
+  "Non itilizatè « $1 » a deja pran pa yon lòt kont. Chwazi yon lòt.",
+  "x"
+ ],
+ [
+  "Compte « (.+) » modifié dans la base\\. Ancien nom d'utilisateur : « (.+) »\\.",
+  "Kont « $1 » modifye nan baz la. Ansyen non itilizatè : « $2 ».",
+  "x"
+ ],
+ [
+  "(.+) · En ligne maintenant \\((\\d+)\\)",
+  "{1} · An liy kounye a ($2)",
+  "x"
+ ],
+ [
+  "En ligne maintenant \\((\\d+)\\)",
+  "An liy kounye a ($1)",
+  "x"
+ ],
+ [
+  "Mis à jour à (\\S+)",
+  "Mizajou a $1",
+  "x"
+ ],
+ [
+  "actif il y a (\\d+) min",
+  "aktif sa gen $1 min",
+  "d"
+ ],
+ [
+  "il y a (\\d+) min",
+  "sa gen $1 min",
+  "x"
+ ],
+ [
+  "il y a (\\d+) h",
+  "sa gen $1 è",
+  "x"
+ ],
+ [
+  "Aucun compte en ligne pour le moment\\.",
+  "Pa gen okenn kont an liy pou kounye a.",
+  "x"
+ ],
+ [
+  "Aucun compte en ligne dans ce département pour le moment\\.",
+  "Pa gen okenn kont an liy nan depatman sa a pou kounye a.",
+  "x"
+ ],
+ [
+  "(\\d+) en ligne",
+  "$1 an liy",
+  "x"
+ ],
+ [
+  "le (\\d\\d/\\d\\d/\\d{4}) à (\\d\\d:\\d\\d)",
+  "le $1 a $2",
+  "x"
+ ],
+ [
+  "Nouveau mot de passe : au moins (\\d+) caractères, avec des lettres et des chiffres\\.",
+  "Nouvo modpas : omwen $1 karaktè, ak lèt ak chif.",
+  "x"
+ ],
+ [
+  "Au moins (\\d+) caractères",
+  "Omwen $1 karaktè",
+  "x"
+ ],
+ [
+  "Compte « (.+) » validé : le directeur peut se connecter\\.",
+  "Kont « $1 » valide : direktè a ka konekte.",
+  "x"
+ ],
+ [
+  "Compte « (.+) » refusé et supprimé\\.",
+  "Kont « $1 » refize epi efase.",
+  "x"
+ ],
+ [
+  "Le compte « (.+) » \\((.+)\\) sera supprimé\\. Le code de l'école redeviendra libre pour le vrai directeur\\.",
+  "Kont « $1 » ($2) ap efase. Kòd lekòl la ap vin lib ankò pou vrè direktè a.",
+  "x"
+ ],
+ [
+  "Compte directeur à valider : (.+)",
+  "Kont direktè pou valide : $1",
+  "x"
+ ],
+ [
+  "Trop de tentatives échouées depuis cet ordinateur\\. Réessayez dans (\\d+) minutes\\.",
+  "Twòp tantativ ki echwe sou òdinatè sa a. Eseye ankò nan $1 minit.",
+  "x"
+ ],
+ [
+  "Avec ce code, votre compte est activé tout de suite\\. Sans code, laissez la case vide : l'administrateur validera votre compte \\(au plus tard dans (\\d+) h\\)\\.",
+  "Avèk kòd sa a, kont ou aktive touswit. San kòd, kite kaz la vid : administratè a ap valide kont ou (pi ta nan $1 è).",
+  "x"
+ ],
+ [
+  "Avec ce code, votre compte est activé tout de suite\\. Sans code, laissez la case vide : l'administrateur validera votre compte\\.",
+  "Avèk kòd sa a, kont ou aktive touswit. San kòd, kite kaz la vid : administratè a ap valide kont ou.",
+  "x"
+ ],
+ [
+  "Par SMS \\((.+)\\)",
+  "Pa SMS ($1)",
+  "x"
+ ],
+ [
+  "Par e-mail \\((.+)\\)",
+  "Pa imèl ($1)",
+  "x"
+ ],
+ [
+  "Code envoyé par SMS au (.+)\\. Tapez-le dans « Code d'activation » \\(valable 15 (?:minutes|minit)\\)\\.",
+  "Kòd la voye pa SMS sou $1. Tape l nan « Kòd aktivasyon » (li bon pandan 15 minit).",
+  "x"
+ ],
+ [
+  "Code envoyé par e-mail à (.+)\\. Tapez-le dans « Code d'activation » \\(valable 15 (?:minutes|minit)\\)\\.",
+  "Kòd la voye pa imèl bay $1. Tape l nan « Kòd aktivasyon » (li bon pandan 15 minit).",
+  "x"
+ ],
+ [
+  "Sans refus de l'administrateur, votre compte sera validé automatiquement le (.+)\\.",
+  "Si administratè a pa refize l, kont ou ap valide otomatikman le $1.",
+  "x"
+ ],
+ [
+  "(Erreur : )?Votre compte a bien été créé, mais il attend la validation de l'administrateur\\. Vous pourrez vous connecter dès qu'il l'aura validé \\(au plus tard le (.+), s'il n'est pas refusé\\)\\.",
+  "Kont ou byen kreye, men li ap tann administratè a valide l. W ap ka konekte depi li valide l (pi ta le $2, si li pa refize l).",
+  "x"
+ ],
+ [
+  "Validation automatique le (.+)",
+  "Validasyon otomatik le $1",
+  "x"
+ ],
+ [
+  "Créé le (\\d.+)",
+  "Kreye le $1",
+  "x"
+ ],
+ [
+  "Utilisé le (\\d.+)",
+  "Sèvi le $1",
+  "x"
+ ],
+ [
+  "Le compte attend votre validation dans Gestion des comptes\\. Sans refus de votre part, il est validé automatiquement après (\\d+) h\\.",
+  "Kont lan ap tann ou valide l nan Jesyon kont yo. Si ou pa refize l, li valide otomatikman apre $1 è.",
+  "x"
+ ],
+ [
+  "Le directeur reçoit un code à 6 chiffres sur le téléphone ou l'e-mail enregistré ici pour son école\\. (.+)",
+  "Direktè a resevwa yon kòd 6 chif sou telefòn oswa imèl ki anrejistre isit la pou lekòl li. {1}",
+  "x"
+ ],
+ [
+  "SMS : (.+) · E-mail : (.+) \\(réglage : api/config\\.php\\)\\.",
+  "SMS : {1} · Imèl : {2} (konfigirasyon : api/config.php).",
+  "x"
+ ],
+ [
+  "mode essai \\(aucun envoi réel\\)",
+  "mòd tès (pa gen vrè voye)",
+  "x"
+ ],
+ [
+  "actif",
+  "aktif",
+  "x"
+ ],
+ [
+  "non configuré",
+  "pa konfigire",
+  "x"
+ ],
+ [
+  "Contact de vérification enregistré pour (.+)\\.",
+  "Kontak verifikasyon anrejistre pou $1.",
+  "x"
+ ],
+ [
+  "(\\d+) code\\(s\\) d'activation créé\\(s\\)\\.",
+  "$1 kòd aktivasyon kreye.",
+  "x"
+ ],
+ [
+  "Le code (.+) de (.+) ne fonctionnera plus\\. Remettez le nouveau code au directeur\\.",
+  "Kòd $1 pou $2 p ap mache ankò. Bay direktè a nouvo kòd la.",
+  "x"
+ ],
+ [
+  "Code envoyé par (SMS|e-mail) au (.+)",
+  "Kòd la voye sou $2",
+  "x"
+ ],
+ [
+  "Échec : (.+)",
+  "Echèk : $1",
+  "x"
+ ],
+ [
+  "Compte directeur activé \\((.+)\\) : (.+)",
+  "Kont direktè aktive ($1) : $2",
+  "x"
+ ],
+ [
+  "Compte directeur validé automatiquement \\((\\d+) h sans refus\\) : (.+)",
+  "Kont direktè valide otomatikman ($1 è san refi) : $2",
+  "x"
+ ],
+ [
+  "le code « (.+) » ou « (.+) »",
+  "kòd « $1 » oswa « $2 »",
+  "x"
+ ],
+ [
+  "(\\d+) événement\\(s\\) sélectionné\\(s\\)",
+  "$1 evènman chwazi",
+  "x"
+ ],
+ [
+  "Supprimer la sélection \\((\\d+)\\)",
+  "Efase sa ou chwazi yo ($1)",
+  "x"
+ ],
+ [
+  "Supprimer les (\\d+) événements filtrés( \\?)?",
+  "Efase $1 evènman ki filtre yo$2",
+  "x"
+ ],
+ [
+  "Supprimer tout l'historique affiché \\((\\d+)\\)( \\?)?",
+  "Efase tout istorik ki parèt la ($1)$2",
+  "x"
+ ],
+ [
+  "(\\d+) événement\\(s\\) seront effacés définitivement de l'historique\\. Une ligne « historique : … supprimé\\(s\\) » restera dans le journal pour garder la trace de cette action\\.",
+  "$1 evènman ap efase nèt nan istorik la. Yon liy « historique : … supprimé(s) » ap rete nan jounal la pou kenbe tras aksyon sa a.",
+  "x"
+ ],
+ [
+  "(\\d+) événement\\(s\\) supprimé\\(s\\) de l'historique\\.",
+  "$1 evènman efase nan istorik la.",
+  "x"
+ ],
+ [
+  "Restaurer la sélection \\((\\d+)\\)",
+  "Remete sa ou chwazi yo ($1)",
+  "x"
+ ],
+ [
+  "Supprimer définitivement \\((\\d+)\\)",
+  "Efase nèt ($1)",
+  "x"
+ ],
+ [
+  "(\\d+) fiche\\(s\\) dans la corbeille\\. Elles y restent tant que vous ne les supprimez pas définitivement\\.",
+  "$1 fich nan kòbèy la. Yo rete la toutotan ou pa efase yo nèt.",
+  "x"
+ ],
+ [
+  "(\\d+) fiche\\(s\\) dans la corbeille\\. Elles sont effacées automatiquement après (\\d+) jours\\.",
+  "$1 fich nan kòbèy la. Yo efase otomatikman apre $2 jou.",
+  "x"
+ ],
+ [
+  "(\\d+) fiche\\(s\\) seront effacées pour toujours\\. Elles ne pourront plus être restaurées\\.",
+  "$1 fich ap efase pou tout tan. Ou p ap ka remete yo ankò.",
+  "x"
+ ],
+ [
+  "(\\d+) fiche\\(s\\) restaurée\\(s\\) : elles sont de nouveau dans la liste des fiches\\.",
+  "$1 fich remete : yo nan lis fich yo ankò.",
+  "x"
+ ],
+ [
+  "(\\d+) fiche\\(s\\) supprimée\\(s\\) définitivement\\.",
+  "$1 fich efase nèt.",
+  "x"
+ ],
+ [
+  "Non restaurée - (.+)",
+  "Pa remete - $1",
+  "x"
+ ],
+ [
+  "Fiche « (.+) » placée dans la corbeille\\.",
+  "Fich « $1 » nan kòbèy la.",
+  "x"
+ ],
+ [
+  "(\\d+) fiches? placées? dans la corbeille\\.",
+  "$1 fich nan kòbèy la.",
+  "x"
+ ],
+ [
+  "Impossible de charger la corbeille : (.+)",
+  "Pa ka chaje kòbèy la : $1",
+  "x"
+ ],
+ [
+  "(\\d+) écoles enregistrées : seule (.+) est utilisée\\. Modifiez le compte pour garder la bonne\\.",
+  "$1 lekòl anrejistre : se $2 sèlman ki sèvi. Modifye kont lan pou kenbe bon lekòl la.",
+  "x"
+ ],
+ [
+  "Un directeur n'a qu'une seule école : gardez un seul code \\(par exemple (.+)\\)\\.",
+  "Yon direktè gen yon sèl lekòl : kenbe yon sèl kòd (pa egzanp $1).",
+  "x"
+ ],
+ [
+  "L'école (.+) a déjà un compte directeur : (.+)\\.",
+  "Lekòl $1 deja gen yon kont direktè : $2.",
+  "x"
+ ],
+ [
+  "Fiche DEF (.+) introuvable ou non autorisée\\.",
+  "Fich DEF $1 pa jwenn oswa ou pa gen dwa.",
+  "x"
+ ],
+ [
+  "Mot de passe pas assez fort : il manque (.+)\\. Un mot de passe fort a au moins (\\d+) caractères, avec une majuscule, une minuscule, un chiffre et un caractère spécial\\.",
+  "Modpas la pa fò ase : li manke $1. Yon modpas fò gen omwen $2 karaktè, ak yon lèt majiskil, yon lèt miniskil, yon chif ak yon karaktè espesyal."
+ ],
+ [
+  "Mot de passe (moyen|faible) - il manque : (.+)",
+  "Modpas $1 - li manke : $2"
+ ],
+ [
+  "Avant de signer, remplissez votre partie de la fiche\\. Il manque : (.+)",
+  "Anvan ou siyen, ranpli pati pa w nan fich la. Li manke : $1"
+ ],
+ [
+  "Avant de signer, remplissez les effectifs\\. Il manque : (.+)",
+  "Anvan ou siyen, ranpli efektif yo. Li manke : $1"
+ ],
+ [
+  "Signature refusée : remplissez d'abord votre partie de la fiche\\. Il manque : (.+)",
+  "Siyati a refize : ranpli pati pa w nan fich la anvan. Li manke : $1"
+ ],
+ [
+  "Il manque : (.+)\\. Vous pouvez l'enregistrer sans terminer \\(brouillon\\) et la compléter plus tard\\.",
+  "Li manke : $1. Ou ka anrejistre l san fini (brouyon) epi konplete l pita."
+ ],
+ [
+  "Impossible de terminer la fiche : (.+)\\. Elle reste enregistrée en brouillon\\.",
+  "Ou pa ka fini fich la : $1. Li rete anrejistre an brouyon."
+ ],
+ [
+  "Fiche « (.+) » terminée\\.",
+  "Fich « $1 » fini."
+ ],
+ [
+  "Imprimer les fiches complètes \\((\\d+)\\)",
+  "Enprime fich konplè yo ($1)"
+ ],
+ [
+  "2\\. Les fiches, école par école \\((\\d+)\\)",
+  "2. Fich yo, lekòl pa lekòl ($1)"
+ ],
+ [
+  "(\\d+)\\. Connexions à l'application \\((.+)\\)",
+  "$1. Koneksyon nan aplikasyon an ($2)"
+ ],
+ [
+  "(\\d+)\\. Connexions par compte \\((\\d+)\\)",
+  "$1. Koneksyon pa kont ($2)"
+ ],
+ [
+  "connexions sur la période · (\\d+) comptes?",
+  "koneksyon pandan peryòd la · $1 kont"
+ ]
+]

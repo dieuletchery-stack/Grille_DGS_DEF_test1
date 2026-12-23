@@ -1,0 +1,81 @@
+KOPI SOVGAD BAZ DGS / DEF SOU SUPABASE — chak jou
+==================================================
+
+Kisa zouti a fè : li li tout tab MySQL yo (XAMPP) epi li ranplase kopi ki nan
+schéma « dgs » sou Supabase. Platfòm nan kontinye travay ak MySQL nòmalman.
+Si kopi a echwe (pa gen Entènèt, move modpas…), Supabase kenbe kopi anvan an.
+
+KONDISYON
+- Ou te deja enpòte fichye 01 a 10 yo (Supabase_DGS_10_parties.zip) yon fwa.
+- Òdinatè XAMPP la gen Entènèt lè kopi a ap fèt.
+- XAMPP (MySQL) limen.
+
+----------------------------------------------------------------
+1. JWENN ENFÒMASYON KONEKSYON SUPABASE YO
+----------------------------------------------------------------
+supabase.com > pwojè w > bouton « Connect » anwo a (oswa Project Settings >
+Database). Chwazi « Session pooler » (li mache sou tout rezo, IPv4).
+W ap wè yon bagay konsa :
+   postgresql://postgres.abcdefghijklmnop:[YOUR-PASSWORD]@aws-0-us-east-1.pooler.supabase.com:5432/postgres
+                └──── utilisateur ────┘                 └──────────── hote ────────────┘  port   base
+Modpas la se « Database password » ou te chwazi lè w te kreye pwojè a.
+Si w bliye l : Project Settings > Database > « Reset database password ».
+
+----------------------------------------------------------------
+2. METE YO NAN C:\xampp\htdocs\dgs\api\config.php
+----------------------------------------------------------------
+Si blòk 'supabase' a poko la, kopye l soti nan config.example.php, epi ranpli l :
+    'supabase' => [
+        'hote'         => 'aws-0-us-east-1.pooler.supabase.com',
+        'port'         => 5432,
+        'base'         => 'postgres',
+        'utilisateur'  => 'postgres.abcdefghijklmnop',
+        'mot_de_passe' => 'modpas baz Supabase la',
+        'ssl'          => 'require',
+    ],
+Pa janm voye config.php bay pèsonn, pa mete l sou GitHub.
+
+----------------------------------------------------------------
+3. ESEYE L
+----------------------------------------------------------------
+Double-klike C:\xampp\htdocs\dgs\outils\sync_supabase.bat
+- « Copie terminée : … ligne(s) » : sa mache.
+- « ERREUR : … » : mesaj la di poukisa (gade tablo anba a).
+Pou konpare san kopye : ouvri yon fenèt « cmd » epi tape
+    C:\xampp\htdocs\dgs\outils\sync_supabase.bat --verifier
+
+----------------------------------------------------------------
+4. FÈ L KOURI CHAK JOU (Planificateur de tâches Windows)
+----------------------------------------------------------------
+1. Bouton Démarrer > tape « Planificateur de tâches » > louvri l.
+2. À droite : « Créer une tâche de base… ».
+3. Non : « Sauvegarde DGS vers Supabase » > Suivant.
+4. Déclencheur : « Tous les jours », lè : pa egzanp 18:00 (lè òdinatè a limen) > Suivant.
+5. Action : « Démarrer un programme » > Suivant.
+6. Programme : C:\xampp\htdocs\dgs\outils\sync_supabase.bat
+   Ajouter des arguments : --silencieux
+   Commencer dans : C:\xampp\htdocs\dgs\outils
+7. Terminer.
+Ou ka mete li de fwa pa jou (pa egzanp 12:00 ak 18:00) ak de tach.
+Chak kopi ekri nan C:\xampp\htdocs\dgs\outils\sync_supabase.log.
+
+----------------------------------------------------------------
+PWOBLÈM KI KONN RIVE
+----------------------------------------------------------------
+« Pilote PHP pdo_pgsql absent »
+    Lanse zouti a toujou ak sync_supabase.bat (li aktive pilòt la).
+    Si erè a rete : louvri C:\xampp\php\php.ini, chèche « ;extension=pdo_pgsql »,
+    retire « ; » devan an, anrejistre, epi eseye ankò.
+« Connexion Supabase impossible »
+    Verifye Entènèt, hote, utilisateur (ak .abcdef… a), modpas.
+    Itilize « Session pooler », pa « Direct connection ».
+« Le schéma dgs n'existe pas »
+    Enpòte fichye 01 a 10 yo anvan.
+« Connexion MySQL impossible »
+    Limen MySQL nan panno XAMPP la.
+« colonne … absente de Supabase »
+    Yon nouvo vèsyon platfòm nan ajoute yon kolòn : mande yon nouvo fichye
+    estrikti pou Supabase. Lòt kolòn yo kopye kanmenm.
+
+Done Supabase yo pwoteje : schéma « dgs » pa ouvè pou API piblik la, e sekirite
+pa liy (RLS) aktive. Se ou sèl ak modpas baz la ki ka li yo.
